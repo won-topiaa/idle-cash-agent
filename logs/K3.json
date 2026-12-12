@@ -1,0 +1,25 @@
+{
+  "step": "K3",
+  "today": "2026-12-14",
+  "event": "krw_answer",
+  "story": "사용자가 거절. 기억해둠.",
+  "expected": "hold",
+  "got": "hold",
+  "pick": null,
+  "pass": true,
+  "message_to_user": "알겠어, 예수금 그대로 둘게. 확실히 더 나은 조건이 나오기 전엔 다시 안 물어볼게.",
+  "result": {
+    "decision": "hold",
+    "declined": "krw:cma_note"
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {
+      "krw:cma_note": {
+        "exp": 3.0,
+        "date": "2026-12-14"
+      }
+    },
+    "position": null
+  }
+}

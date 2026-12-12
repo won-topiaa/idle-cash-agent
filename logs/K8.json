@@ -1,0 +1,23 @@
+{
+  "step": "K8",
+  "today": "2026-12-14",
+  "event": "krw_check",
+  "story": "사용자가 그 사이 예수금으로 주식을 삼. 지난 제안을 지우고 조용히.",
+  "expected": "silent",
+  "got": "silent",
+  "pick": null,
+  "pass": true,
+  "message_to_user": null,
+  "result": {
+    "today": "2026-12-14",
+    "decision": "silent",
+    "details": {
+      "resolved": "예수금이 200,000원으로 줄어서(직접 썼거나 옮김) 제안을 지웠어"
+    }
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {},
+    "position": null
+  }
+}

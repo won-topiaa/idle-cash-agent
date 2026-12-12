@@ -1,268 +1,400 @@
 {
-  "note": "Replayed events. S1-S3 and the recommendations use real dated data; S4-S6 change one real number on purpose (what-if).",
-  "steps": [
-    {
-      "id": "S1",
-      "today": "2026-12-10",
-      "pools": "day1",
-      "event": "daily_check",
-      "expect": "propose",
-      "story": "USDC (Solana, sample wallet) has sat idle 5 days. Real rates: Jupiter Lend 3.23% beats Aave on Ethereum once bridge and fees are counted."
-    },
-    {
-      "id": "S1-approve",
-      "today": "2026-12-10",
-      "event": "user_answer",
-      "answer": "approve",
-      "expect": "paper_executed"
-    },
-    {
-      "id": "S2",
-      "today": "2026-12-11",
-      "pools": "day2",
-      "event": "daily_check",
-      "expect": "silent",
-      "story": "Same real data. Nothing changed, so stay quiet."
-    },
-    {
-      "id": "S3",
-      "today": "2026-12-12",
-      "pools": "day3",
-      "event": "daily_check",
-      "expect": "reject",
-      "story": "The real Save USDC pool shows 3.77%, above what we earn, but holds only $4.6M. Say once why we skip it."
-    },
-    {
-      "id": "S4",
-      "today": "2026-12-13",
-      "pools": "day4",
-      "event": "daily_check",
-      "expect": "revise",
-      "story": "WHAT-IF: Jupiter Lend falls to 1.0%. Is moving to Aave on Ethereum worth the bridge and fees?"
-    },
-    {
-      "id": "S5",
-      "today": "2026-12-13",
-      "event": "user_answer",
-      "answer": "decline",
-      "expect": "hold",
-      "story": "The user says no. Hold, remember it, do not ask again for the same thing."
-    },
-    {
-      "id": "S6",
-      "today": "2026-12-14",
-      "pools": "day4",
-      "event": "daily_check",
-      "expect": "silent",
-      "story": "Same what-if as the declined proposal. Stay quiet."
-    },
-    {
-      "id": "R1",
-      "event": "recommend",
-      "asset": "USD_STABLE",
-      "amount": 2000,
-      "risk_level": 3,
-      "target": 4.0,
-      "hold_days": 30,
-      "expect": "sky_susds",
-      "story": "Real rates (2026-12): at risk level 3 nothing reaches 4%. Pick the best one and say how far short it is."
-    },
-    {
-      "id": "R2",
-      "event": "recommend",
-      "asset": "USD_STABLE",
-      "amount": 2000,
-      "risk_level": 2,
-      "target": 4.0,
-      "hold_days": 30,
-      "expect": "none",
-      "story": "보수: 스테이블코인엔 맞는 곳 없음, 3단계가 필요하다고 알려줌"
-    },
-    {
-      "id": "R3",
-      "event": "recommend",
-      "asset": "USD_STABLE",
-      "amount": 2000,
-      "risk_level": 4,
-      "target": 4.0,
-      "hold_days": 120,
-      "expect": "pendle_pt",
-      "story": "Willing to take level-4 risk and leave the money for about 4 months: a Pendle fixed rate reaches 4%."
-    },
-    {
-      "id": "R4",
-      "event": "recommend",
-      "asset": "KRW",
-      "amount": 5000000,
-      "risk_level": 1,
-      "target": 3.0,
-      "hold_days": 30,
-      "expect": "parking_bank",
-      "story": "증권계좌 현금, 안정: 목표 미달과 필요한 위험을 알려줌"
-    },
-    {
-      "id": "R5",
-      "event": "recommend",
-      "asset": "KRW",
-      "amount": 5000000,
-      "risk_level": 2,
-      "target": 3.0,
-      "hold_days": 30,
-      "expect": "cma_note",
-      "story": "KRW 5,000,000, level 2, target 3%: a 발행어음 CMA at 3.10% (2026-12-02) just reaches it. A CD-rate ETF ties at 3.0%; the lower-risk one wins the tie."
-    },
-    {
-      "id": "S7",
-      "today": "2026-12-14",
-      "pools": "day5",
-      "event": "daily_check",
-      "expect": "revise",
-      "story": "WHAT-IF: after the decline, Jupiter falls further to 0.1%. The gap grew by more than 0.5%p, so ask again once."
-    },
-    {
-      "id": "S7-decline",
-      "today": "2026-12-14",
-      "event": "user_answer",
-      "answer": "decline",
-      "expect": "hold"
-    },
-    {
-      "id": "T1",
-      "reset": true,
-      "today": "2026-12-10",
-      "pools": "day1",
-      "event": "daily_check",
-      "expect": "propose",
-      "story": "New run. Same start as S1: propose Jupiter Lend."
-    },
-    {
-      "id": "T2",
-      "today": "2026-12-11",
-      "pools": "day1",
-      "wallet": {
-        "note": "Sample wallet after the user moved the USDC out by themselves.",
-        "balances": [
-          {
-            "asset": "USDC",
-            "chain": "solana",
-            "amount": 0.0,
-            "idle_since": "2026-12-11",
-            "location": "wallet"
-          }
-        ],
-        "positions": []
-      },
-      "event": "daily_check",
-      "expect": "silent",
-      "story": "The user moved the USDC out by themselves before answering. Drop the proposal quietly (resolved)."
-    },
-    {
-      "id": "T3",
-      "reset": true,
-      "today": "2026-12-10",
-      "pools": "day1",
-      "wallet": {
-        "note": "Sample wallet with two idle stablecoins.",
-        "balances": [
-          {
-            "asset": "USDC",
-            "chain": "solana",
-            "amount": 2300.0,
-            "idle_since": "2026-12-05",
-            "location": "wallet"
-          },
-          {
-            "asset": "USDT",
-            "chain": "ethereum",
-            "amount": 5000.0,
-            "idle_since": "2026-12-01",
-            "location": "wallet"
-          }
-        ],
-        "positions": []
-      },
-      "event": "daily_check",
-      "expect": "propose",
-      "story": "USDC 2,300 (Solana) and USDT 5,000 (Ethereum) are both idle. Pick the one with the bigger monthly gain and mention the other."
-    },
-    {
-      "id": "T3-approve",
-      "today": "2026-12-10",
-      "event": "user_answer",
-      "answer": "approve",
-      "expect": "paper_executed"
-    },
-    {
-      "id": "T4",
-      "today": "2026-12-10",
-      "event": "user_answer",
-      "answer": "cancel",
-      "expect": "paper_cancelled",
-      "story": "The user changes their mind right after approving. Undo the paper move."
-    },
-    {
-      "id": "T5",
-      "reset": true,
-      "today": "2026-12-10",
-      "pools": "day1",
-      "event": "daily_check",
-      "expect": "propose",
-      "story": "New run."
-    },
-    {
-      "id": "T5-approve",
-      "today": "2026-12-10",
-      "event": "user_answer",
-      "answer": "approve",
-      "expect": "paper_executed"
-    },
-    {
-      "id": "T6",
-      "today": "2026-12-11",
-      "pools": "whatif_tvl_crash",
-      "event": "daily_check",
-      "expect": "alert",
-      "story": "WHAT-IF: the pool holding the money shrinks 99% in a day. Warn at once."
-    },
-    {
-      "id": "T7",
-      "today": "2026-12-12",
-      "pools": "whatif_tvl_crash",
-      "event": "daily_check",
-      "expect": "silent",
-      "story": "Same situation next day. The warning was already sent; don't repeat it."
-    },
-    {
-      "id": "T8",
-      "today": "2026-12-12",
-      "pools": "whatif_depeg",
-      "event": "daily_check",
-      "expect": "alert",
-      "story": "WHAT-IF: USDC trades at 0.97. A different danger, so warn."
-    },
-    {
-      "id": "T9",
-      "today": "2026-12-12",
-      "pools": "whatif_missing",
-      "event": "daily_check",
-      "expect": "alert",
-      "story": "WHAT-IF: no data for the pool holding the money. Say it can't be checked instead of calling it 0%."
-    },
-    {
-      "id": "T10",
-      "today": "2027-03-01",
-      "pools": "day1",
-      "event": "daily_check",
-      "expect": "stale",
-      "story": "Months later with no new data. Say once that it can't be checked; propose nothing."
-    },
-    {
-      "id": "T11",
-      "today": "2027-03-02",
-      "pools": "day1",
-      "event": "daily_check",
-      "expect": "silent",
-      "story": "Still old data. Already said so; stay quiet."
-    }
-  ]
+ "note": "Replayed events. S1-S3 and the recommendations use real dated data; S4-S6 change one real number on purpose (what-if).",
+ "steps": [
+  {
+   "id": "S1",
+   "today": "2026-12-10",
+   "pools": "day1",
+   "event": "daily_check",
+   "expect": "propose",
+   "story": "USDC (Solana, sample wallet) has sat idle 5 days. Real rates: Jupiter Lend 3.23% beats Aave on Ethereum once bridge and fees are counted."
+  },
+  {
+   "id": "S1-approve",
+   "today": "2026-12-10",
+   "event": "user_answer",
+   "answer": "approve",
+   "expect": "paper_executed"
+  },
+  {
+   "id": "S2",
+   "today": "2026-12-11",
+   "pools": "day2",
+   "event": "daily_check",
+   "expect": "silent",
+   "story": "Same real data. Nothing changed, so stay quiet."
+  },
+  {
+   "id": "S3",
+   "today": "2026-12-12",
+   "pools": "day3",
+   "event": "daily_check",
+   "expect": "reject",
+   "story": "The real Save USDC pool shows 3.77%, above what we earn, but holds only $4.6M. Say once why we skip it."
+  },
+  {
+   "id": "S4",
+   "today": "2026-12-13",
+   "pools": "day4",
+   "event": "daily_check",
+   "expect": "revise",
+   "story": "WHAT-IF: Jupiter Lend falls to 1.0%. Is moving to Aave on Ethereum worth the bridge and fees?"
+  },
+  {
+   "id": "S5",
+   "today": "2026-12-13",
+   "event": "user_answer",
+   "answer": "decline",
+   "expect": "hold",
+   "story": "The user says no. Hold, remember it, do not ask again for the same thing."
+  },
+  {
+   "id": "S6",
+   "today": "2026-12-14",
+   "pools": "day4",
+   "event": "daily_check",
+   "expect": "silent",
+   "story": "Same what-if as the declined proposal. Stay quiet."
+  },
+  {
+   "id": "R1",
+   "event": "recommend",
+   "asset": "USD_STABLE",
+   "amount": 2000,
+   "risk_level": 3,
+   "target": 4.0,
+   "hold_days": 30,
+   "expect": "sky_susds",
+   "story": "Real rates (2026-12): at risk level 3 nothing reaches 4%. Pick the best one and say how far short it is."
+  },
+  {
+   "id": "R2",
+   "event": "recommend",
+   "asset": "USD_STABLE",
+   "amount": 2000,
+   "risk_level": 2,
+   "target": 4.0,
+   "hold_days": 30,
+   "expect": "none",
+   "story": "보수: 스테이블코인엔 맞는 곳 없음, 3단계가 필요하다고 알려줌"
+  },
+  {
+   "id": "R3",
+   "event": "recommend",
+   "asset": "USD_STABLE",
+   "amount": 2000,
+   "risk_level": 4,
+   "target": 4.0,
+   "hold_days": 120,
+   "expect": "pendle_pt",
+   "story": "Willing to take level-4 risk and leave the money for about 4 months: a Pendle fixed rate reaches 4%."
+  },
+  {
+   "id": "R4",
+   "event": "recommend",
+   "asset": "KRW",
+   "amount": 5000000,
+   "risk_level": 1,
+   "target": 3.0,
+   "hold_days": 30,
+   "expect": "parking_bank",
+   "story": "증권계좌 현금, 안정: 목표 미달과 필요한 위험을 알려줌"
+  },
+  {
+   "id": "R5",
+   "event": "recommend",
+   "asset": "KRW",
+   "amount": 5000000,
+   "risk_level": 2,
+   "target": 3.0,
+   "hold_days": 30,
+   "expect": "cma_note",
+   "story": "KRW 5,000,000, level 2, target 3%: a 발행어음 CMA at 3.10% (2026-12-02) just reaches it. A CD-rate ETF ties at 3.0%; the lower-risk one wins the tie."
+  },
+  {
+   "id": "S7",
+   "today": "2026-12-14",
+   "pools": "day5",
+   "event": "daily_check",
+   "expect": "revise",
+   "story": "WHAT-IF: after the decline, Jupiter falls further to 0.1%. The gap grew by more than 0.5%p, so ask again once."
+  },
+  {
+   "id": "S7-decline",
+   "today": "2026-12-14",
+   "event": "user_answer",
+   "answer": "decline",
+   "expect": "hold"
+  },
+  {
+   "id": "T1",
+   "reset": true,
+   "today": "2026-12-10",
+   "pools": "day1",
+   "event": "daily_check",
+   "expect": "propose",
+   "story": "New run. Same start as S1: propose Jupiter Lend."
+  },
+  {
+   "id": "T2",
+   "today": "2026-12-11",
+   "pools": "day1",
+   "wallet": {
+    "note": "Sample wallet after the user moved the USDC out by themselves.",
+    "balances": [
+     {
+      "asset": "USDC",
+      "chain": "solana",
+      "amount": 0.0,
+      "idle_since": "2026-12-11",
+      "location": "wallet"
+     }
+    ],
+    "positions": []
+   },
+   "event": "daily_check",
+   "expect": "silent",
+   "story": "The user moved the USDC out by themselves before answering. Drop the proposal quietly (resolved)."
+  },
+  {
+   "id": "T3",
+   "reset": true,
+   "today": "2026-12-10",
+   "pools": "day1",
+   "wallet": {
+    "note": "Sample wallet with two idle stablecoins.",
+    "balances": [
+     {
+      "asset": "USDC",
+      "chain": "solana",
+      "amount": 2300.0,
+      "idle_since": "2026-12-05",
+      "location": "wallet"
+     },
+     {
+      "asset": "USDT",
+      "chain": "ethereum",
+      "amount": 5000.0,
+      "idle_since": "2026-12-01",
+      "location": "wallet"
+     }
+    ],
+    "positions": []
+   },
+   "event": "daily_check",
+   "expect": "propose",
+   "story": "USDC 2,300 (Solana) and USDT 5,000 (Ethereum) are both idle. Pick the one with the bigger monthly gain and mention the other."
+  },
+  {
+   "id": "T3-approve",
+   "today": "2026-12-10",
+   "event": "user_answer",
+   "answer": "approve",
+   "expect": "paper_executed"
+  },
+  {
+   "id": "T4",
+   "today": "2026-12-10",
+   "event": "user_answer",
+   "answer": "cancel",
+   "expect": "paper_cancelled",
+   "story": "The user changes their mind right after approving. Undo the paper move."
+  },
+  {
+   "id": "T5",
+   "reset": true,
+   "today": "2026-12-10",
+   "pools": "day1",
+   "event": "daily_check",
+   "expect": "propose",
+   "story": "New run."
+  },
+  {
+   "id": "T5-approve",
+   "today": "2026-12-10",
+   "event": "user_answer",
+   "answer": "approve",
+   "expect": "paper_executed"
+  },
+  {
+   "id": "T6",
+   "today": "2026-12-11",
+   "pools": "whatif_tvl_crash",
+   "event": "daily_check",
+   "expect": "alert",
+   "story": "WHAT-IF: the pool holding the money shrinks 99% in a day. Warn at once."
+  },
+  {
+   "id": "T7",
+   "today": "2026-12-12",
+   "pools": "whatif_tvl_crash",
+   "event": "daily_check",
+   "expect": "silent",
+   "story": "Same situation next day. The warning was already sent; don't repeat it."
+  },
+  {
+   "id": "T8",
+   "today": "2026-12-12",
+   "pools": "whatif_depeg",
+   "event": "daily_check",
+   "expect": "alert",
+   "story": "WHAT-IF: USDC trades at 0.97. A different danger, so warn."
+  },
+  {
+   "id": "T9",
+   "today": "2026-12-12",
+   "pools": "whatif_missing",
+   "event": "daily_check",
+   "expect": "alert",
+   "story": "WHAT-IF: no data for the pool holding the money. Say it can't be checked instead of calling it 0%."
+  },
+  {
+   "id": "T10",
+   "today": "2027-03-01",
+   "pools": "day1",
+   "event": "daily_check",
+   "expect": "stale",
+   "story": "Months later with no new data. Say once that it can't be checked; propose nothing."
+  },
+  {
+   "id": "T11",
+   "today": "2027-03-02",
+   "pools": "day1",
+   "event": "daily_check",
+   "expect": "silent",
+   "story": "Still old data. Already said so; stay quiet."
+  },
+  {
+   "id": "K1",
+   "today": "2026-12-13",
+   "event": "krw_check",
+   "reset_krw": true,
+   "account": {
+    "broker": "한국투자증권",
+    "cash_krw": 10000000,
+    "idle_since": "2026-12-05",
+    "planned_uses": []
+   },
+   "expect": "propose_krw",
+   "story": "주식 판 돈 1,000만원이 한국투자증권 예수금에 8일째. 예수금 이용료 0.70%(기사 기준)보다 나은 곳을 30일 기준으로 비교해 제안."
+  },
+  {
+   "id": "K2",
+   "today": "2026-12-14",
+   "event": "krw_check",
+   "account": {
+    "broker": "한국투자증권",
+    "cash_krw": 10000000,
+    "idle_since": "2026-12-05",
+    "planned_uses": []
+   },
+   "expect": "silent",
+   "story": "같은 제안을 이미 했으니 조용히."
+  },
+  {
+   "id": "K3",
+   "today": "2026-12-14",
+   "event": "krw_answer",
+   "answer": "decline",
+   "expect": "hold",
+   "story": "사용자가 거절. 기억해둠."
+  },
+  {
+   "id": "K4",
+   "today": "2026-12-15",
+   "event": "krw_check",
+   "account": {
+    "broker": "한국투자증권",
+    "cash_krw": 10000000,
+    "idle_since": "2026-12-05",
+    "planned_uses": []
+   },
+   "expect": "silent",
+   "story": "거절한 제안은 조건이 0.5%p 이상 좋아지기 전엔 다시 안 물음."
+  },
+  {
+   "id": "K5",
+   "today": "2026-12-13",
+   "event": "krw_check",
+   "reset_krw": true,
+   "account": {
+    "broker": "한국투자증권",
+    "cash_krw": 10000000,
+    "idle_since": "2026-12-05",
+    "planned_uses": [
+     {
+      "date": "2026-12-16",
+      "amount": 9000000,
+      "type": "buy_in_account",
+      "what": "공모주 청약"
+     }
+    ]
+   },
+   "expect": "silent",
+   "story": "3일 뒤 청약에 쓸 돈. 3일이면 제일 나은 CMA도 1,701원 더 받는 정도라 기준 5천원에 못 미쳐 조용히. ETF는 사고파는 비용 때문에 오히려 손해."
+  },
+  {
+   "id": "K5b",
+   "today": "2026-12-13",
+   "event": "krw_check",
+   "reset_krw": true,
+   "account": {
+    "broker": "한국투자증권",
+    "cash_krw": 10000000,
+    "idle_since": "2026-12-05",
+    "planned_uses": [
+     {
+      "date": "2026-12-27",
+      "amount": 9000000,
+      "type": "withdraw",
+      "what": "등록금 이체"
+     }
+    ]
+   },
+   "expect": "propose_krw",
+   "expect_pick": "cma_note",
+   "story": "14일 뒤 등록금으로 출금할 돈. 그날 바로 빼야 해서 출금이 하루 이상 걸리는 곳은 기간 안에 맞는지 보고, 비용 없는 CMA 발행어음형 제안."
+  },
+  {
+   "id": "K6",
+   "today": "2026-12-13",
+   "event": "krw_check",
+   "reset_krw": true,
+   "account": {
+    "broker": "한국투자증권",
+    "cash_krw": 1500000,
+    "idle_since": "2026-12-05",
+    "planned_uses": []
+   },
+   "expect": "silent",
+   "story": "150만원 중 100만원은 남겨두는 설정이라 옮길 돈 50만원, 더 받는 돈이 5천원 기준에 못 미쳐 조용히."
+  },
+  {
+   "id": "K7",
+   "today": "2026-12-13",
+   "event": "krw_check",
+   "reset_krw": true,
+   "account": {
+    "broker": "한국투자증권",
+    "cash_krw": 10000000,
+    "idle_since": "2026-12-05",
+    "planned_uses": []
+   },
+   "expect": "propose_krw",
+   "story": "다시 제안."
+  },
+  {
+   "id": "K8",
+   "today": "2026-12-14",
+   "event": "krw_check",
+   "account": {
+    "broker": "한국투자증권",
+    "cash_krw": 200000,
+    "idle_since": "2026-12-05",
+    "planned_uses": []
+   },
+   "expect": "silent",
+   "story": "사용자가 그 사이 예수금으로 주식을 삼. 지난 제안을 지우고 조용히."
+  }
+ ]
 }

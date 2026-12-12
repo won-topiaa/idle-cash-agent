@@ -16,6 +16,7 @@ from .messages import render
 from .scoring import rank_pools
 from .wallet_reader import load_wallet
 from .recommend import recommend, render_ko
+from .krw import krw_check, krw_answer, plan_krw, render_krw, load_account
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROFILE = json.load(open(os.path.join(HERE, "profile.json")))
@@ -86,6 +87,41 @@ def record_decline() -> dict:
     return res
 
 
+@tool
+def run_krw_check(today: str | None = None) -> dict:
+    """Check idle KRW cash (예수금) in the securities account. Returns propose_krw or silent with a draft message."""
+    res = krw_check(STATE, load_account(), PROFILE, today or date.today().isoformat())
+    STATE.save()
+    return {"decision": res["decision"], "draft_message": render_krw(res), "details": res["details"]}
+
+
+@tool
+def compare_krw_options(hold_days: int | None = None, today: str | None = None) -> dict:
+    """Read-only: every KRW option for the account's idle cash, best first, with costs and what was left out."""
+    prefs = PROFILE["preferences"]
+    acc = dict(load_account())
+    if hold_days:
+        prefs = {**prefs, "krw": {**prefs["krw"], "default_hold_days": hold_days}}
+        acc["planned_uses"] = []
+    return plan_krw(acc, prefs, today or date.today().isoformat())
+
+
+@tool
+def propose_krw_move(summary: str) -> dict:
+    """Execute the pending KRW proposal in PAPER mode after the human approved it. Gated by interrupt_on."""
+    res = krw_answer(STATE, "approve", date.today().isoformat())
+    STATE.save()
+    return res
+
+
+@tool
+def record_krw_decline() -> dict:
+    """Record that the user declined the KRW proposal, so it is not asked again."""
+    res = krw_answer(STATE, "decline", date.today().isoformat())
+    STATE.save()
+    return res
+
+
 SYSTEM_PROMPT = """You watch the user's idle stablecoins and suggest where to put them.
 Rules:
 - Call run_daily_check first. If it returns silent, say nothing beyond "nothing to do" in the final answer.
@@ -95,6 +131,8 @@ Rules:
 - If a pool was rejected, give the reasons from the tool result in one sentence.
 - When the user asks where to put money or states a risk level / target return, call recommend_venues.
   Explain the pick, the expected loss assumption and the gap to the target. Never recommend a venue listed as not_available.
+- For idle KRW in the securities account (예수금), call run_krw_check. Quote the deposit rate with its article date,
+  the days until the money is needed and the extra KRW from the tool result. To act, call propose_krw_move (human approval, paper only).
 - Reply in Korean, short and plain."""
 
 SUBAGENTS = [
@@ -115,10 +153,11 @@ def build_agent(model: str | None = None):
     from langgraph.checkpoint.memory import InMemorySaver
     return create_deep_agent(
         model=model or os.environ.get("IDLE_CASH_MODEL", "anthropic:claude-sonnet-5-5"),
-        tools=[get_wallet_balances, get_user_profile, run_daily_check, recommend_venues, propose_move, record_decline],
+        tools=[get_wallet_balances, get_user_profile, run_daily_check, recommend_venues, propose_move, record_decline,
+               run_krw_check, compare_krw_options, propose_krw_move, record_krw_decline],
         system_prompt=SYSTEM_PROMPT,
         subagents=SUBAGENTS,
-        interrupt_on={"propose_move": True},
+        interrupt_on={"propose_move": True, "propose_krw_move": True},
         checkpointer=InMemorySaver(),
         name="idle-cash-agent",
     )

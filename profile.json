@@ -31,7 +31,14 @@
     "region": "KR",
     "bridge_cost_usd": 1.0,
     "max_data_age_days": 3,
-    "reask_extra_pct": 0.5
+    "reask_extra_pct": 0.5,
+    "krw": {
+      "risk_level": 2,
+      "keep_cash_krw": 1000000,
+      "idle_days_trigger": 3,
+      "min_gain_krw": 5000,
+      "default_hold_days": 30
+    }
   },
   "language": "ko",
   "assumptions": {

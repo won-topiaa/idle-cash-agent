@@ -13,6 +13,7 @@ from idle_cash.engine import daily_check, answer
 from idle_cash.messages import render
 from idle_cash.scoring import rank_pools
 from idle_cash.wallet_reader import load_wallet
+from idle_cash.krw import krw_check, krw_answer, plan_krw, render_krw, load_account
 from idle_cash.recommend import recommend, render_ko, load as load_data
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -93,6 +94,43 @@ def recommend_venues(asset: str = "USD_STABLE", amount: float = 2000, risk_level
     tgt = target_return_pct if target_return_pct is not None else prefs.get("target_return_pct")
     r = recommend(asset, amount, lvl, tgt, hold_days, prefs, chain=chain)
     return {"message": render_ko(r), **r}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def check_idle_krw(today: str | None = None) -> dict:
+    """Check idle KRW cash (예수금) in the securities account and return propose_krw or silent.
+    Compares the broker's deposit rate with CMA, parking accounts and rate ETFs over the days until the money is needed."""
+    res = krw_check(STATE, load_account(), PROFILE, today or date.today().isoformat())
+    STATE.save()
+    return {"decision": res["decision"], "message": render_krw(res), "details": res["details"]}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def compare_krw_options(hold_days: int | None = None, amount_krw: int | None = None, broker: str | None = None,
+                        today: str | None = None) -> dict:
+    """Read-only table of every KRW option for the account (or a what-if amount, days, broker), best first,
+    with what was left out and why."""
+    acc = dict(load_account())
+    if amount_krw is not None:
+        acc["cash_krw"] = amount_krw + PROFILE["preferences"]["krw"]["keep_cash_krw"]
+    if broker:
+        acc["broker"] = broker
+    prefs = PROFILE["preferences"]
+    if hold_days:
+        prefs = {**prefs, "krw": {**prefs["krw"], "default_hold_days": hold_days}}
+        acc["planned_uses"] = []
+    return plan_krw(acc, prefs, today or date.today().isoformat())
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def answer_krw_proposal(choice: str, today: str | None = None) -> dict:
+    """Record the user's answer to the KRW proposal: 'approve', 'decline' or 'cancel'. Paper mode only.
+    Call only after the user said so in their own words."""
+    if choice not in ("approve", "decline", "cancel"):
+        return {"error": "choice must be approve, decline or cancel"}
+    res = krw_answer(STATE, choice, today or date.today().isoformat())
+    STATE.save()
+    return {**res, "message": render_krw(res)}
 
 
 if __name__ == "__main__":

@@ -29,7 +29,8 @@
    "apy": 2.7,
    "apy_as_of": "2026-08",
    "apy_status": "secondary",
-   "chain": null
+   "chain": null,
+   "how": "은행 앱에서 파킹통장 개설 후 증권계좌에서 이체. 쓸 때 다시 이체."
   },
   {
    "id": "cma_rp",
@@ -59,7 +60,8 @@
    "apy": 2.75,
    "apy_as_of": "2026-11-30",
    "apy_status": "secondary",
-   "chain": null
+   "chain": null,
+   "how": "같은 증권사 앱에서 CMA(RP형) 계좌를 열고 예수금을 이체. 수수료 없음."
   },
   {
    "id": "cma_note",
@@ -88,7 +90,8 @@
    "apy": 3.1,
    "apy_as_of": "2026-12-02",
    "apy_status": "news",
-   "chain": null
+   "chain": null,
+   "how": "같은 증권사 앱에서 CMA(발행어음형) 계좌를 열고 예수금을 이체. 수수료 없음."
   },
   {
    "id": "etf_kofr",
@@ -119,7 +122,10 @@
    "apy": 3.25,
    "apy_as_of": "2026-12-11",
    "apy_status": "estimate",
-   "chain": null
+   "chain": null,
+   "how": "지금 계좌에서 KOFR 금리형 ETF를 매수. 쓸 때 매도하면 그 돈으로 바로 주식 매수 가능, 출금은 2영업일 뒤.",
+   "trade_cost_pct": 0.03,
+   "trade_cost_note": "ETF 사고팔 때 수수료·호가 차이를 합쳐 왕복 0.03%로 가정 (확인 안 함, 증권사마다 다름)"
   },
   {
    "id": "etf_cd",
@@ -149,7 +155,10 @@
    "apy": 3.4,
    "apy_as_of": "2026-12-10",
    "apy_status": "estimate",
-   "chain": null
+   "chain": null,
+   "how": "지금 계좌에서 CD금리형 ETF를 매수. 쓸 때 매도하면 그 돈으로 바로 주식 매수 가능, 출금은 2영업일 뒤.",
+   "trade_cost_pct": 0.03,
+   "trade_cost_note": "ETF 사고팔 때 수수료·호가 차이를 합쳐 왕복 0.03%로 가정 (확인 안 함, 증권사마다 다름)"
   },
   {
    "id": "etf_mm",
@@ -178,7 +187,10 @@
    "apy": null,
    "apy_as_of": null,
    "apy_status": "unconfirmed",
-   "chain": null
+   "chain": null,
+   "how": "지금 계좌에서 머니마켓 ETF를 매수.",
+   "trade_cost_pct": 0.03,
+   "trade_cost_note": "ETF 사고팔 때 수수료·호가 차이를 합쳐 왕복 0.03%로 가정 (확인 안 함, 증권사마다 다름)"
   },
   {
    "id": "etf_usd_rate",
@@ -207,7 +219,10 @@
    "apy": 4.15,
    "apy_as_of": "2026-12-10",
    "apy_status": "data",
-   "chain": null
+   "chain": null,
+   "how": "지금 계좌에서 달러 금리형 ETF를 매수. 환율에 따라 원화 손익이 크게 흔들림.",
+   "trade_cost_pct": 0.03,
+   "trade_cost_note": "ETF 사고팔 때 수수료·호가 차이를 합쳐 왕복 0.03%로 가정 (확인 안 함, 증권사마다 다름)"
   },
   {
    "id": "defi_lending",
