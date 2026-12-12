@@ -17,7 +17,7 @@ from idle_cash.recommend import recommend, render_ko, load as load_data
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROFILE = json.load(open(os.path.join(HERE, "profile.json")))
-STATE = State(os.path.join(HERE, "memory/state.json"))
+STATE = State(os.getenv("IDLE_CASH_STATE", os.path.join(HERE, "memory/state.json")))
 
 server = MCPServer(
     name="idle-cash-agent",
@@ -58,15 +58,15 @@ def list_pools(snapshot: str | None = None, amount: float = 2000, asset: str = "
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
 def get_status() -> dict:
     """Current paper position, the pending proposal and declined proposals."""
-    return {k: STATE.data[k] for k in ("position", "pending", "declined")}
+    return {k: STATE.data.get(k) for k in ("position", "pending", "declined", "alerts", "history")}
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
 def answer_proposal(choice: str, today: str | None = None) -> dict:
-    """Record the user's answer to the pending proposal. choice: 'approve' or 'decline'.
+    """Record the user's answer to the pending proposal. choice: 'approve', 'decline' or 'cancel' (cancel undoes the last paper move).
     Call only after the user said so in their own words. Approve runs in paper mode only."""
-    if choice not in ("approve", "decline"):
-        return {"error": "choice must be approve or decline"}
+    if choice not in ("approve", "decline", "cancel"):
+        return {"error": "choice must be approve, decline or cancel"}
     res = answer(STATE, choice, today or date.today().isoformat())
     STATE.save()
     return {**res, "message": render(res)}

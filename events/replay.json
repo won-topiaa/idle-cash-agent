@@ -110,6 +110,159 @@
       "hold_days": 30,
       "expect": "cma_note",
       "story": "KRW 5,000,000, level 2, target 3%: a 발행어음 CMA at 3.10% (2026-12-02) just reaches it. A CD-rate ETF ties at 3.0%; the lower-risk one wins the tie."
+    },
+    {
+      "id": "S7",
+      "today": "2026-12-14",
+      "pools": "day5",
+      "event": "daily_check",
+      "expect": "revise",
+      "story": "WHAT-IF: after the decline, Jupiter falls further to 0.1%. The gap grew by more than 0.5%p, so ask again once."
+    },
+    {
+      "id": "S7-decline",
+      "today": "2026-12-14",
+      "event": "user_answer",
+      "answer": "decline",
+      "expect": "hold"
+    },
+    {
+      "id": "T1",
+      "reset": true,
+      "today": "2026-12-10",
+      "pools": "day1",
+      "event": "daily_check",
+      "expect": "propose",
+      "story": "New run. Same start as S1: propose Jupiter Lend."
+    },
+    {
+      "id": "T2",
+      "today": "2026-12-11",
+      "pools": "day1",
+      "wallet": {
+        "note": "Sample wallet after the user moved the USDC out by themselves.",
+        "balances": [
+          {
+            "asset": "USDC",
+            "chain": "solana",
+            "amount": 0.0,
+            "idle_since": "2026-12-11",
+            "location": "wallet"
+          }
+        ],
+        "positions": []
+      },
+      "event": "daily_check",
+      "expect": "silent",
+      "story": "The user moved the USDC out by themselves before answering. Drop the proposal quietly (resolved)."
+    },
+    {
+      "id": "T3",
+      "reset": true,
+      "today": "2026-12-10",
+      "pools": "day1",
+      "wallet": {
+        "note": "Sample wallet with two idle stablecoins.",
+        "balances": [
+          {
+            "asset": "USDC",
+            "chain": "solana",
+            "amount": 2300.0,
+            "idle_since": "2026-12-05",
+            "location": "wallet"
+          },
+          {
+            "asset": "USDT",
+            "chain": "ethereum",
+            "amount": 5000.0,
+            "idle_since": "2026-12-01",
+            "location": "wallet"
+          }
+        ],
+        "positions": []
+      },
+      "event": "daily_check",
+      "expect": "propose",
+      "story": "USDC 2,300 (Solana) and USDT 5,000 (Ethereum) are both idle. Pick the one with the bigger monthly gain and mention the other."
+    },
+    {
+      "id": "T3-approve",
+      "today": "2026-12-10",
+      "event": "user_answer",
+      "answer": "approve",
+      "expect": "paper_executed"
+    },
+    {
+      "id": "T4",
+      "today": "2026-12-10",
+      "event": "user_answer",
+      "answer": "cancel",
+      "expect": "paper_cancelled",
+      "story": "The user changes their mind right after approving. Undo the paper move."
+    },
+    {
+      "id": "T5",
+      "reset": true,
+      "today": "2026-12-10",
+      "pools": "day1",
+      "event": "daily_check",
+      "expect": "propose",
+      "story": "New run."
+    },
+    {
+      "id": "T5-approve",
+      "today": "2026-12-10",
+      "event": "user_answer",
+      "answer": "approve",
+      "expect": "paper_executed"
+    },
+    {
+      "id": "T6",
+      "today": "2026-12-11",
+      "pools": "whatif_tvl_crash",
+      "event": "daily_check",
+      "expect": "alert",
+      "story": "WHAT-IF: the pool holding the money shrinks 99% in a day. Warn at once."
+    },
+    {
+      "id": "T7",
+      "today": "2026-12-12",
+      "pools": "whatif_tvl_crash",
+      "event": "daily_check",
+      "expect": "silent",
+      "story": "Same situation next day. The warning was already sent; don't repeat it."
+    },
+    {
+      "id": "T8",
+      "today": "2026-12-12",
+      "pools": "whatif_depeg",
+      "event": "daily_check",
+      "expect": "alert",
+      "story": "WHAT-IF: USDC trades at 0.97. A different danger, so warn."
+    },
+    {
+      "id": "T9",
+      "today": "2026-12-12",
+      "pools": "whatif_missing",
+      "event": "daily_check",
+      "expect": "alert",
+      "story": "WHAT-IF: no data for the pool holding the money. Say it can't be checked instead of calling it 0%."
+    },
+    {
+      "id": "T10",
+      "today": "2027-03-01",
+      "pools": "day1",
+      "event": "daily_check",
+      "expect": "stale",
+      "story": "Months later with no new data. Say once that it can't be checked; propose nothing."
+    },
+    {
+      "id": "T11",
+      "today": "2027-03-02",
+      "pools": "day1",
+      "event": "daily_check",
+      "expect": "silent",
+      "story": "Still old data. Already said so; stay quiet."
     }
   ]
 }

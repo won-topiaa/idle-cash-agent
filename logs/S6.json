@@ -32,7 +32,7 @@
       },
       "alt_net_after_switch": 2.11,
       "improvement_pct": 1.11,
-      "reason": "same switch already asked or declined"
+      "reason": "same switch already asked or declined, and it has not become clearly better"
     }
   },
   "state_after": {
@@ -41,18 +41,39 @@
       "asset": "USDC",
       "chain": "solana",
       "amount": 2000.0,
-      "since": "2026-12-10"
+      "since": "2026-12-10",
+      "previous": null
     },
     "pending": null,
-    "declined": [
-      "switch:jupiter-lend-sol-usdc->aave-v3-eth-usdc"
-    ],
+    "declined": {
+      "switch:jupiter-lend-sol-usdc->aave-v3-eth-usdc": {
+        "gain": 1.11,
+        "date": "2026-12-13"
+      }
+    },
     "seen_rejected": [
       "sky-susds",
       "ethena-susde",
       "ondo-usdy",
       "save-sol-usdc"
     ],
-    "log": []
+    "log": [],
+    "alerts": {},
+    "last_tvl": {
+      "aave-v3-eth-usdc": 2980000000.0,
+      "jupiter-lend-sol-usdc": 452320000.0,
+      "sky-susds": 2803000000.0,
+      "ethena-susde": 0.0,
+      "ondo-usdy": 2370000000.0,
+      "save-sol-usdc": 4620000.0
+    },
+    "stale_noted": null,
+    "history": [
+      {
+        "date": "2026-12-10",
+        "event": "paper_executed",
+        "pool": "jupiter-lend-sol-usdc"
+      }
+    ]
   }
 }

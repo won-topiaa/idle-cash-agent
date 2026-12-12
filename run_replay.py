@@ -22,6 +22,10 @@ def main():
     state = State(state_path)
     ok = True
     for s in steps:
+        if s.get("reset"):
+            os.path.exists(state_path) and os.remove(state_path)
+            state = State(state_path)
+        step_wallet = s.get("wallet", wallet)
         if s["event"] == "recommend":
             r = recommend(s["asset"], s["amount"], s["risk_level"], s["target"], s["hold_days"], profile["preferences"])
             got = r["pick"]["id"] if r["pick"] else "none"
@@ -34,7 +38,7 @@ def main():
             continue
         if s["event"] == "daily_check":
             pools = json.load(open(os.path.join(HERE, f"data/pools/{s['pools']}.json")))["pools"]
-            res = daily_check(state, wallet, pools, profile, s["today"])
+            res = daily_check(state, step_wallet, pools, profile, s["today"])
         else:
             res = answer(state, s["answer"], s["today"])
         msg = render(res)

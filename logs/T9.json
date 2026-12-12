@@ -1,0 +1,68 @@
+{
+  "step": "T9",
+  "today": "2026-12-12",
+  "event": "daily_check",
+  "story": "WHAT-IF: no data for the pool holding the money. Say it can't be checked instead of calling it 0%.",
+  "expected": "alert",
+  "got": "alert",
+  "pass": true,
+  "message_to_user": "지금 USDC 2,000개가 들어 있는 jupiter-lend-sol-usdc: 이 풀 데이터가 오늘 안 들어와서 지금 상태를 확인할 수 없어. 직접 앱에서 한번 봐줘. 확인되기 전엔 옮기자는 제안 안 할게.",
+  "result": {
+    "today": "2026-12-12",
+    "decision": "alert",
+    "message": null,
+    "details": {
+      "pool": "jupiter-lend-sol-usdc",
+      "project": "jupiter-lend-sol-usdc",
+      "amount": 2000.0,
+      "asset": "USDC",
+      "reasons": [
+        "이 풀 데이터가 오늘 안 들어와서 지금 상태를 확인할 수 없어"
+      ],
+      "data_missing": true,
+      "suggest": "Consider withdrawing to the wallet. Nothing is moved without your approval."
+    }
+  },
+  "state_after": {
+    "position": {
+      "pool": "jupiter-lend-sol-usdc",
+      "asset": "USDC",
+      "chain": "solana",
+      "amount": 2000.0,
+      "since": "2026-12-10",
+      "previous": null
+    },
+    "pending": null,
+    "declined": {},
+    "seen_rejected": [
+      "sky-susds",
+      "ethena-susde",
+      "ondo-usdy",
+      "jupiter-lend-sol-usdc",
+      "aave-v3-eth-usdc"
+    ],
+    "log": [],
+    "alerts": {
+      "jupiter-lend-sol-usdc": [
+        "missing",
+        "peg",
+        "tvl"
+      ]
+    },
+    "last_tvl": {
+      "aave-v3-eth-usdc": 2980000000.0,
+      "jupiter-lend-sol-usdc": 452320000.0,
+      "sky-susds": 2803000000.0,
+      "ethena-susde": 0.0,
+      "ondo-usdy": 2370000000.0
+    },
+    "stale_noted": null,
+    "history": [
+      {
+        "date": "2026-12-10",
+        "event": "paper_executed",
+        "pool": "jupiter-lend-sol-usdc"
+      }
+    ]
+  }
+}

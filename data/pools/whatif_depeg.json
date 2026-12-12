@@ -1,0 +1,133 @@
+{
+ "source": "REAL DATA from the dated sources on each pool (not live). Costs and peg are assumptions, see 'assumptions'.",
+ "assumptions": {
+  "entry_cost_usd / exit_cost_usd": "Assumed network fee per transaction: Ethereum $0.50, Solana $0.01. Not checked.",
+  "peg_price": "Assumed 1.0. Not checked.",
+  "audited": "true = audits listed by the protocol; null = not checked."
+ },
+ "as_of": "what-if",
+ "scenario": "WHAT-IF on the real snapshot: USDC trades at 0.97.",
+ "pools": [
+  {
+   "pool": "aave-v3-eth-usdc",
+   "project": "Aave v3 (Ethereum)",
+   "category": "lending",
+   "symbol": "USDC",
+   "chain": "ethereum",
+   "tvlUsd": 2980000000.0,
+   "apyBase": 3.34,
+   "apyReward": 0.0,
+   "apy": 3.34,
+   "ilRisk": "no",
+   "lockup_days": 0,
+   "audited": true,
+   "kyc_required": false,
+   "peg_price": 0.97,
+   "entry_cost_usd": 0.5,
+   "exit_cost_usd": 0.5,
+   "source": "aavescan.com/ethereum-v3/usdc: supply APR 3.34%, deposits $2.98B, utilization 83.59% | WHAT-IF: USDC trades at 0.97",
+   "as_of": "2026-12-11",
+   "refs": [
+    "https://aavescan.com/ethereum-v3/usdc"
+   ],
+   "note": "Rate shown as APR."
+  },
+  {
+   "pool": "jupiter-lend-sol-usdc",
+   "project": "Jupiter Lend (Solana)",
+   "category": "lending",
+   "symbol": "USDC",
+   "chain": "solana",
+   "tvlUsd": 452320000.0,
+   "apyBase": 3.23,
+   "apyReward": 0.0,
+   "apy": 3.23,
+   "ilRisk": "no",
+   "lockup_days": 0,
+   "audited": true,
+   "kyc_required": false,
+   "peg_price": 0.97,
+   "entry_cost_usd": 0.01,
+   "exit_cost_usd": 0.01,
+   "source": "aprscope.com: Jupiter Lend USDC 3.23%, TVL $452.32M | WHAT-IF: USDC trades at 0.97",
+   "as_of": "2026-12-11",
+   "refs": [
+    "https://aprscope.com/yields/pool/kamino-lend-solana-usdc/",
+    "https://developers.jup.ag/docs/resources/audits"
+   ],
+   "note": "Audits listed by Jupiter (incl. Code4rena 2026-02)."
+  },
+  {
+   "pool": "sky-susds",
+   "project": "Sky Savings (sUSDS)",
+   "category": "savings",
+   "symbol": "SUSDS",
+   "chain": "ethereum",
+   "tvlUsd": 2803000000.0,
+   "apyBase": 3.8,
+   "apyReward": 0.0,
+   "apy": 3.8,
+   "ilRisk": "no",
+   "lockup_days": 0,
+   "audited": true,
+   "kyc_required": false,
+   "peg_price": 1.0,
+   "entry_cost_usd": 0.5,
+   "exit_cost_usd": 0.5,
+   "source": "aavescan.com/rates/sky-susds: 3.80% (past 24h), 2.80B USDS deposited",
+   "as_of": "2026-12-12",
+   "refs": [
+    "https://aavescan.com/rates/sky-susds",
+    "https://sky.money/susds"
+   ]
+  },
+  {
+   "pool": "ethena-susde",
+   "project": "Ethena (sUSDe)",
+   "category": "synthetic_dollar",
+   "symbol": "SUSDE",
+   "chain": "ethereum",
+   "tvlUsd": 0.0,
+   "apyBase": 5.27,
+   "apyReward": 0.0,
+   "apy": 5.27,
+   "ilRisk": "no",
+   "lockup_days": 0,
+   "audited": true,
+   "kyc_required": false,
+   "peg_price": 1.0,
+   "entry_cost_usd": 0.5,
+   "exit_cost_usd": 0.5,
+   "source": "aavescan.com/rates/ethena-susde: daily 5.27%",
+   "as_of": "2026-12-12",
+   "refs": [
+    "https://aavescan.com/rates/ethena-susde"
+   ],
+   "note": "TVL not checked; fails on asset type anyway. 7-day cooldown to unstake.",
+   "tvl_checked": false
+  },
+  {
+   "pool": "ondo-usdy",
+   "project": "Ondo USDY",
+   "category": "tokenized_tbill",
+   "symbol": "USDY",
+   "chain": "ethereum",
+   "tvlUsd": 2370000000.0,
+   "apyBase": 3.78,
+   "apyReward": 0.0,
+   "apy": 3.78,
+   "ilRisk": "no",
+   "lockup_days": 0,
+   "audited": true,
+   "kyc_required": true,
+   "peg_price": 1.0,
+   "entry_cost_usd": 0.5,
+   "exit_cost_usd": 0.5,
+   "source": "app.rwa.xyz: USDY 7-day yield 3.78%, TVL $2.37B",
+   "as_of": "2026-12-12",
+   "refs": [
+    "https://app.rwa.xyz/assets/USDY"
+   ]
+  }
+ ]
+}

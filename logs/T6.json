@@ -1,0 +1,66 @@
+{
+  "step": "T6",
+  "today": "2026-12-11",
+  "event": "daily_check",
+  "story": "WHAT-IF: the pool holding the money shrinks 99% in a day. Warn at once.",
+  "expected": "alert",
+  "got": "alert",
+  "pass": true,
+  "message_to_user": "주의: 지금 USDC 2,000개가 들어 있는 Jupiter Lend (Solana)가 네 기준을 벗어났어 (풀 규모 $3.0M (기준 $50M 이상); 풀 규모가 지난번보다 99% 줄었어 ($452.3M → $3.0M)). 빼서 지갑으로 옮기는 걸 생각해봐. 네가 승인하기 전엔 아무것도 안 옮겨.",
+  "result": {
+    "today": "2026-12-11",
+    "decision": "alert",
+    "message": null,
+    "details": {
+      "pool": "jupiter-lend-sol-usdc",
+      "project": "Jupiter Lend (Solana)",
+      "amount": 2000.0,
+      "asset": "USDC",
+      "reasons": [
+        "풀 규모 $3.0M (기준 $50M 이상)",
+        "풀 규모가 지난번보다 99% 줄었어 ($452.3M → $3.0M)"
+      ],
+      "data_missing": false,
+      "suggest": "Consider withdrawing to the wallet. Nothing is moved without your approval."
+    }
+  },
+  "state_after": {
+    "position": {
+      "pool": "jupiter-lend-sol-usdc",
+      "asset": "USDC",
+      "chain": "solana",
+      "amount": 2000.0,
+      "since": "2026-12-10",
+      "previous": null
+    },
+    "pending": null,
+    "declined": {},
+    "seen_rejected": [
+      "sky-susds",
+      "ethena-susde",
+      "ondo-usdy",
+      "jupiter-lend-sol-usdc"
+    ],
+    "log": [],
+    "alerts": {
+      "jupiter-lend-sol-usdc": [
+        "tvl"
+      ]
+    },
+    "last_tvl": {
+      "aave-v3-eth-usdc": 2980000000.0,
+      "jupiter-lend-sol-usdc": 3000000.0,
+      "sky-susds": 2803000000.0,
+      "ethena-susde": 0.0,
+      "ondo-usdy": 2370000000.0
+    },
+    "stale_noted": null,
+    "history": [
+      {
+        "date": "2026-12-10",
+        "event": "paper_executed",
+        "pool": "jupiter-lend-sol-usdc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "step": "T8",
+  "today": "2026-12-12",
+  "event": "daily_check",
+  "story": "WHAT-IF: USDC trades at 0.97. A different danger, so warn.",
+  "expected": "alert",
+  "got": "alert",
+  "pass": true,
+  "message_to_user": "주의: 지금 USDC 2,000개가 들어 있는 Jupiter Lend (Solana)가 네 기준을 벗어났어 (페그 0.97 (기준 0.995~1.005)). 빼서 지갑으로 옮기는 걸 생각해봐. 네가 승인하기 전엔 아무것도 안 옮겨.",
+  "result": {
+    "today": "2026-12-12",
+    "decision": "alert",
+    "message": null,
+    "details": {
+      "pool": "jupiter-lend-sol-usdc",
+      "project": "Jupiter Lend (Solana)",
+      "amount": 2000.0,
+      "asset": "USDC",
+      "reasons": [
+        "페그 0.97 (기준 0.995~1.005)"
+      ],
+      "data_missing": false,
+      "suggest": "Consider withdrawing to the wallet. Nothing is moved without your approval."
+    }
+  },
+  "state_after": {
+    "position": {
+      "pool": "jupiter-lend-sol-usdc",
+      "asset": "USDC",
+      "chain": "solana",
+      "amount": 2000.0,
+      "since": "2026-12-10",
+      "previous": null
+    },
+    "pending": null,
+    "declined": {},
+    "seen_rejected": [
+      "sky-susds",
+      "ethena-susde",
+      "ondo-usdy",
+      "jupiter-lend-sol-usdc",
+      "aave-v3-eth-usdc"
+    ],
+    "log": [],
+    "alerts": {
+      "jupiter-lend-sol-usdc": [
+        "peg",
+        "tvl"
+      ]
+    },
+    "last_tvl": {
+      "aave-v3-eth-usdc": 2980000000.0,
+      "jupiter-lend-sol-usdc": 452320000.0,
+      "sky-susds": 2803000000.0,
+      "ethena-susde": 0.0,
+      "ondo-usdy": 2370000000.0
+    },
+    "stale_noted": null,
+    "history": [
+      {
+        "date": "2026-12-10",
+        "event": "paper_executed",
+        "pool": "jupiter-lend-sol-usdc"
+      }
+    ]
+  }
+}

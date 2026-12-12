@@ -21,14 +21,17 @@
         1.005
       ],
       "require_audit": true,
-      "kyc_ok": false
+      "kyc_ok": false,
+      "tvl_drop_alert": 0.5
     },
     "swap_cost_pct": 0.03,
     "risk_level": 3,
     "target_return_pct": 4.0,
     "need_cash_within_days": 3,
     "region": "KR",
-    "bridge_cost_usd": 1.0
+    "bridge_cost_usd": 1.0,
+    "max_data_age_days": 3,
+    "reask_extra_pct": 0.5
   },
   "language": "ko",
   "assumptions": {

@@ -17,25 +17,25 @@ def risk_check(pool: dict, prefs: dict) -> list[str]:
     reasons = []
     bad = [a for a in pool_assets(pool) if a not in prefs["assets_allowed"]]
     if bad:
-        reasons.append(f"asset not allowed: {', '.join(bad)}")
+        reasons.append(f"허용 안 한 자산 {', '.join(bad)}")
     if pool["tvlUsd"] < r["min_tvl_usd"]:
-        reasons.append(f"TVL ${pool['tvlUsd']/1e6:.1f}M below ${r['min_tvl_usd']/1e6:.0f}M")
+        reasons.append(f"풀 규모 ${pool['tvlUsd']/1e6:.1f}M (기준 ${r['min_tvl_usd']/1e6:.0f}M 이상)")
     rs = reward_share(pool)
     if rs > r["max_reward_share"]:
-        reasons.append(f"{rs:.0%} of APY is reward tokens (limit {r['max_reward_share']:.0%})")
+        reasons.append(f"수익의 {rs:.0%}가 보상토큰 (기준 {r['max_reward_share']:.0%} 이하)")
     if pool.get("ilRisk") == "yes" and not r["allow_impermanent_loss"]:
-        reasons.append("impermanent loss risk")
+        reasons.append("비영구적 손실 위험")
     if pool.get("lockup_days", 0) > r["max_lockup_days"]:
-        reasons.append(f"{pool['lockup_days']}-day lockup (limit {r['max_lockup_days']})")
+        reasons.append(f"{pool['lockup_days']}일 묶임 (기준 {r['max_lockup_days']}일 이하)")
     if r["require_audit"] and pool.get("audited") is None:
-        reasons.append("audit not checked")
+        reasons.append("감사 여부 확인 안 됨")
     elif r["require_audit"] and not pool.get("audited"):
-        reasons.append("no audit")
+        reasons.append("감사 안 받음")
     if pool.get("kyc_required") and not r["kyc_ok"]:
-        reasons.append("KYC / eligibility required")
+        reasons.append("KYC·자격요건 필요")
     lo, hi = r["peg_band"]
     if not lo <= pool.get("peg_price", 1.0) <= hi:
-        reasons.append(f"peg {pool['peg_price']} outside {lo}-{hi}")
+        reasons.append(f"페그 {pool['peg_price']} (기준 {lo}~{hi})")
     return reasons
 
 

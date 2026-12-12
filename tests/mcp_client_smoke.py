@@ -7,11 +7,17 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 async def main():
-    params = StdioServerParameters(command=sys.executable, args=[os.path.join(HERE, "mcp_server.py")], cwd=HERE)
+    state = os.path.join(HERE, "memory/smoke_state.json")  # fresh state every run, so the test is repeatable
+    if os.path.exists(state):
+        os.remove(state)
+    env = {**os.environ, "IDLE_CASH_STATE": state}
+    params = StdioServerParameters(command=sys.executable, args=[os.path.join(HERE, "mcp_server.py")], cwd=HERE, env=env)
+    want = ["propose", "paper_executed", "silent", None]
     async with stdio_client(params) as (r, w):
         async with ClientSession(r, w) as s:
             await s.initialize()
             print("tools:", [t.name for t in (await s.list_tools()).tools])
+            got = []
             for name, args in [("check_idle_cash", {"today": "2026-12-10", "snapshot": "day1"}),
                                ("answer_proposal", {"choice": "approve", "today": "2026-12-10"}),
                                ("check_idle_cash", {"today": "2026-12-11", "snapshot": "day2"}),
@@ -20,5 +26,9 @@ async def main():
                 data = res.structured_content or json.loads(res.content[0].text)
                 print(f"{name}: decision={data.get('decision')} message={data.get('message')}"
                       if name != "get_status" else f"{name}: position={data['position']}")
+                got.append(data.get("decision"))
+            print("SMOKE PASS" if got == want else f"SMOKE FAIL {got}")
+            if got != want:
+                raise SystemExit(1)
 
 asyncio.run(main())

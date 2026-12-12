@@ -57,7 +57,7 @@
           "project": "Sky Savings (sUSDS)",
           "headline_apy": 3.8,
           "reasons": [
-            "asset not allowed: SUSDS"
+            "허용 안 한 자산 SUSDS"
           ]
         },
         {
@@ -65,8 +65,8 @@
           "project": "Ethena (sUSDe)",
           "headline_apy": 5.27,
           "reasons": [
-            "asset not allowed: SUSDE",
-            "TVL $0.0M below $50M"
+            "허용 안 한 자산 SUSDE",
+            "풀 규모 $0.0M (기준 $50M 이상)"
           ]
         },
         {
@@ -74,11 +74,13 @@
           "project": "Ondo USDY",
           "headline_apy": 3.78,
           "reasons": [
-            "asset not allowed: USDY",
-            "KYC / eligibility required"
+            "허용 안 한 자산 USDY",
+            "KYC·자격요건 필요"
           ]
         }
-      ]
+      ],
+      "gain": 3.22,
+      "other_idle": []
     }
   },
   "state_after": {
@@ -129,7 +131,7 @@
           "project": "Sky Savings (sUSDS)",
           "headline_apy": 3.8,
           "reasons": [
-            "asset not allowed: SUSDS"
+            "허용 안 한 자산 SUSDS"
           ]
         },
         {
@@ -137,8 +139,8 @@
           "project": "Ethena (sUSDe)",
           "headline_apy": 5.27,
           "reasons": [
-            "asset not allowed: SUSDE",
-            "TVL $0.0M below $50M"
+            "허용 안 한 자산 SUSDE",
+            "풀 규모 $0.0M (기준 $50M 이상)"
           ]
         },
         {
@@ -146,18 +148,30 @@
           "project": "Ondo USDY",
           "headline_apy": 3.78,
           "reasons": [
-            "asset not allowed: USDY",
-            "KYC / eligibility required"
+            "허용 안 한 자산 USDY",
+            "KYC·자격요건 필요"
           ]
         }
-      ]
+      ],
+      "gain": 3.22,
+      "other_idle": []
     },
-    "declined": [],
+    "declined": {},
     "seen_rejected": [
       "sky-susds",
       "ethena-susde",
       "ondo-usdy"
     ],
-    "log": []
+    "log": [],
+    "alerts": {},
+    "last_tvl": {
+      "aave-v3-eth-usdc": 2980000000.0,
+      "jupiter-lend-sol-usdc": 452320000.0,
+      "sky-susds": 2803000000.0,
+      "ethena-susde": 0.0,
+      "ondo-usdy": 2370000000.0
+    },
+    "stale_noted": null,
+    "history": []
   }
 }

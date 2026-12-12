@@ -1,0 +1,189 @@
+{
+  "step": "T3",
+  "today": "2026-12-10",
+  "event": "daily_check",
+  "story": "USDC 2,300 (Solana) and USDT 5,000 (Ethereum) are both idle. Pick the one with the bigger monthly gain and mention the other.",
+  "expected": "propose",
+  "got": "propose",
+  "pass": true,
+  "message_to_user": "USDT 4,700개가 며칠째 놀고 있어. Aave v3 (Ethereum)에 넣으면 (2026-12-11 기준 금리 3.34%) 비용 빼고 연 2.72% 예상, 한 달에 약 $10.64야. USDC 2,000개도 놀고 있는데, 이것부터 정하고 다음에 볼게. 모의 실행할까?",
+  "result": {
+    "today": "2026-12-10",
+    "decision": "propose",
+    "message": null,
+    "details": {
+      "key": "enter:wallet->aave-v3-eth-usdc",
+      "kind": "enter",
+      "asset": "USDT",
+      "from_chain": "ethereum",
+      "amount": 4700.0,
+      "to": {
+        "pool": "aave-v3-eth-usdc",
+        "project": "Aave v3 (Ethereum)",
+        "symbol": "USDC",
+        "chain": "ethereum",
+        "bridge_cost_usd": 0.0,
+        "source": "aavescan.com/ethereum-v3/usdc: supply APR 3.34%, deposits $2.98B, utilization 83.59%",
+        "as_of": "2026-12-11",
+        "apy_base": 3.34,
+        "apy_reward_not_counted": 0.0,
+        "cost_usd": 2.41,
+        "cost_apy_pct": 0.62,
+        "net_apy": 2.72,
+        "tvl_usd": 2980000000.0,
+        "monthly_gain_usd": 10.64
+      },
+      "runner_up": [
+        {
+          "pool": "jupiter-lend-sol-usdc",
+          "project": "Jupiter Lend (Solana)",
+          "symbol": "USDC",
+          "chain": "solana",
+          "bridge_cost_usd": 1.0,
+          "source": "aprscope.com: Jupiter Lend USDC 3.23%, TVL $452.32M",
+          "as_of": "2026-12-11",
+          "apy_base": 3.23,
+          "apy_reward_not_counted": 0.0,
+          "cost_usd": 2.43,
+          "cost_apy_pct": 0.63,
+          "net_apy": 2.6,
+          "tvl_usd": 452320000.0,
+          "monthly_gain_usd": 10.19
+        }
+      ],
+      "rejected": [
+        {
+          "pool": "sky-susds",
+          "project": "Sky Savings (sUSDS)",
+          "headline_apy": 3.8,
+          "reasons": [
+            "허용 안 한 자산 SUSDS"
+          ]
+        },
+        {
+          "pool": "ethena-susde",
+          "project": "Ethena (sUSDe)",
+          "headline_apy": 5.27,
+          "reasons": [
+            "허용 안 한 자산 SUSDE",
+            "풀 규모 $0.0M (기준 $50M 이상)"
+          ]
+        },
+        {
+          "pool": "ondo-usdy",
+          "project": "Ondo USDY",
+          "headline_apy": 3.78,
+          "reasons": [
+            "허용 안 한 자산 USDY",
+            "KYC·자격요건 필요"
+          ]
+        }
+      ],
+      "gain": 2.72,
+      "other_idle": [
+        {
+          "asset": "USDC",
+          "chain": "solana",
+          "amount": 2000.0
+        }
+      ]
+    }
+  },
+  "state_after": {
+    "position": null,
+    "pending": {
+      "key": "enter:wallet->aave-v3-eth-usdc",
+      "kind": "enter",
+      "asset": "USDT",
+      "from_chain": "ethereum",
+      "amount": 4700.0,
+      "to": {
+        "pool": "aave-v3-eth-usdc",
+        "project": "Aave v3 (Ethereum)",
+        "symbol": "USDC",
+        "chain": "ethereum",
+        "bridge_cost_usd": 0.0,
+        "source": "aavescan.com/ethereum-v3/usdc: supply APR 3.34%, deposits $2.98B, utilization 83.59%",
+        "as_of": "2026-12-11",
+        "apy_base": 3.34,
+        "apy_reward_not_counted": 0.0,
+        "cost_usd": 2.41,
+        "cost_apy_pct": 0.62,
+        "net_apy": 2.72,
+        "tvl_usd": 2980000000.0,
+        "monthly_gain_usd": 10.64
+      },
+      "runner_up": [
+        {
+          "pool": "jupiter-lend-sol-usdc",
+          "project": "Jupiter Lend (Solana)",
+          "symbol": "USDC",
+          "chain": "solana",
+          "bridge_cost_usd": 1.0,
+          "source": "aprscope.com: Jupiter Lend USDC 3.23%, TVL $452.32M",
+          "as_of": "2026-12-11",
+          "apy_base": 3.23,
+          "apy_reward_not_counted": 0.0,
+          "cost_usd": 2.43,
+          "cost_apy_pct": 0.63,
+          "net_apy": 2.6,
+          "tvl_usd": 452320000.0,
+          "monthly_gain_usd": 10.19
+        }
+      ],
+      "rejected": [
+        {
+          "pool": "sky-susds",
+          "project": "Sky Savings (sUSDS)",
+          "headline_apy": 3.8,
+          "reasons": [
+            "허용 안 한 자산 SUSDS"
+          ]
+        },
+        {
+          "pool": "ethena-susde",
+          "project": "Ethena (sUSDe)",
+          "headline_apy": 5.27,
+          "reasons": [
+            "허용 안 한 자산 SUSDE",
+            "풀 규모 $0.0M (기준 $50M 이상)"
+          ]
+        },
+        {
+          "pool": "ondo-usdy",
+          "project": "Ondo USDY",
+          "headline_apy": 3.78,
+          "reasons": [
+            "허용 안 한 자산 USDY",
+            "KYC·자격요건 필요"
+          ]
+        }
+      ],
+      "gain": 2.72,
+      "other_idle": [
+        {
+          "asset": "USDC",
+          "chain": "solana",
+          "amount": 2000.0
+        }
+      ]
+    },
+    "declined": {},
+    "seen_rejected": [
+      "sky-susds",
+      "ethena-susde",
+      "ondo-usdy"
+    ],
+    "log": [],
+    "alerts": {},
+    "last_tvl": {
+      "aave-v3-eth-usdc": 2980000000.0,
+      "jupiter-lend-sol-usdc": 452320000.0,
+      "sky-susds": 2803000000.0,
+      "ethena-susde": 0.0,
+      "ondo-usdy": 2370000000.0
+    },
+    "stale_noted": null,
+    "history": []
+  }
+}
