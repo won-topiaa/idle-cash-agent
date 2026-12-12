@@ -1,0 +1,33 @@
+{
+  "user": "Juwon (sample profile)",
+  "goal": "Put stablecoins that sit idle in the wallet to work at the best expected return after costs and risk, without locking money up.",
+  "preferences": {
+    "assets_allowed": [
+      "USDC",
+      "USDT"
+    ],
+    "keep_liquid_usd": 300,
+    "idle_days_trigger": 5,
+    "expected_hold_days": 30,
+    "min_net_gain_usd_per_month": 3.0,
+    "min_apy_improvement_pct": 1.0,
+    "risk": {
+      "min_tvl_usd": 50000000,
+      "max_reward_share": 0.5,
+      "allow_impermanent_loss": false,
+      "max_lockup_days": 7,
+      "peg_band": [
+        0.995,
+        1.005
+      ],
+      "require_audit": true,
+      "kyc_ok": false
+    },
+    "swap_cost_pct": 0.03,
+    "risk_level": 3,
+    "target_return_pct": 4.0,
+    "need_cash_within_days": 3,
+    "region": "KR"
+  },
+  "language": "ko"
+}

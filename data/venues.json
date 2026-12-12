@@ -1,0 +1,457 @@
+{
+ "note": "Catalog of places idle money can go. apy_sample is a SAMPLE for the demo unless apy_source says it was checked; use live data before acting. Risk scores 0-3 per factor are judgment calls explained in 'why'. Market risk is measured against simply holding the same asset (ETH staking adds no extra ETH price risk).",
+ "as_of": "2026-12-13",
+ "venues": [
+  {
+   "id": "parking_bank",
+   "name": "파킹통장 (은행·저축은행)",
+   "asset": "KRW",
+   "category": "deposit",
+   "yield_source": "은행 예금 이자",
+   "withdraw_days": 0,
+   "lockup_days": 0,
+   "protected": true,
+   "eligibility": "누구나",
+   "apy_sample": 2.0,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 0,
+    "counterparty": 0,
+    "peg": 0,
+    "market": 0,
+    "liquidity": 0,
+    "regulatory": 0
+   },
+   "why": "예금자보호 1억원까지 (토스뱅크 CMA 비교 글)",
+   "refs": [
+    "https://www.tossbank.com/articles/cma"
+   ]
+  },
+  {
+   "id": "cma_rp",
+   "name": "증권사 CMA RP형",
+   "asset": "KRW",
+   "category": "cma",
+   "yield_source": "국공채·AAA 회사채 RP, 약정금리",
+   "withdraw_days": 0,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "증권계좌 보유자",
+   "apy_sample": 2.75,
+   "apy_source": "tilnote 2026-12 정리글 (2차 출처)",
+   "risk": {
+    "contract": 0,
+    "counterparty": 1,
+    "peg": 0,
+    "market": 0,
+    "liquidity": 0,
+    "regulatory": 0
+   },
+   "why": "예금자보호 안 됨, 증권사 신용에 기댐. 하루만 맡겨도 이자",
+   "refs": [
+    "https://www.tossbank.com/articles/cma",
+    "https://tilnote.io/pages/6b11e7e39ce5bbb9505a3bae"
+   ]
+  },
+  {
+   "id": "cma_note",
+   "name": "증권사 CMA 발행어음형",
+   "asset": "KRW",
+   "category": "cma",
+   "yield_source": "증권사가 발행한 어음, 약정금리",
+   "withdraw_days": 0,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "발행어음 인가 증권사 계좌",
+   "apy_sample": 3.1,
+   "apy_source": "tilnote 2026-12 정리글 (2차 출처)",
+   "risk": {
+    "contract": 0,
+    "counterparty": 1,
+    "peg": 0,
+    "market": 0,
+    "liquidity": 0,
+    "regulatory": 0
+   },
+   "why": "증권사 자체 신용으로 발행, 예금자보호 안 됨",
+   "refs": [
+    "https://www.tossbank.com/articles/cma"
+   ]
+  },
+  {
+   "id": "etf_kofr",
+   "name": "KOFR 금리형 ETF",
+   "asset": "KRW",
+   "category": "rate_etf",
+   "yield_source": "국채·통안채 담보 하루짜리 금리(KOFR)가 매일 쌓임",
+   "withdraw_days": 2,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "증권계좌",
+   "apy_sample": 2.6,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 0,
+    "counterparty": 0,
+    "peg": 0,
+    "market": 1,
+    "liquidity": 0,
+    "regulatory": 0
+   },
+   "why": "담보부 초단기 금리라 안정적. 매도 후 결제 T+2, 총보수 확인 필요 (머니투데이 2026-10-20)",
+   "refs": [
+    "https://www.mt.co.kr/article/2026102015412985977"
+   ]
+  },
+  {
+   "id": "etf_cd",
+   "name": "CD금리형 ETF",
+   "asset": "KRW",
+   "category": "rate_etf",
+   "yield_source": "CD 91일물 금리가 매일 쌓임",
+   "withdraw_days": 2,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "증권계좌",
+   "apy_sample": 2.8,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 0,
+    "counterparty": 1,
+    "peg": 0,
+    "market": 1,
+    "liquidity": 0,
+    "regulatory": 0
+   },
+   "why": "은행 단기 신용이 반영돼 KOFR보다 조금 높을 수 있음 (머니투데이 2026-10-20)",
+   "refs": [
+    "https://www.mt.co.kr/article/2026102015412985977"
+   ]
+  },
+  {
+   "id": "etf_mm",
+   "name": "국내 머니마켓 ETF",
+   "asset": "KRW",
+   "category": "rate_etf",
+   "yield_source": "단기 채권·기업어음 등",
+   "withdraw_days": 2,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "증권계좌",
+   "apy_sample": 3.0,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 0,
+    "counterparty": 1,
+    "peg": 0,
+    "market": 1,
+    "liquidity": 0,
+    "regulatory": 0
+   },
+   "why": "기업 단기 신용 포함, 금리형보다 수익률이 높았던 구간 있음 (머니투데이 2026-10-20)",
+   "refs": [
+    "https://www.mt.co.kr/article/2026102015412985977"
+   ]
+  },
+  {
+   "id": "etf_usd_rate",
+   "name": "달러 금리형·미국 초단기국채 ETF (환노출)",
+   "asset": "KRW",
+   "category": "rate_etf_fx",
+   "yield_source": "달러 단기금리 + 원달러 환율 변동",
+   "withdraw_days": 2,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "증권계좌",
+   "apy_sample": 4.0,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 0,
+    "counterparty": 0,
+    "peg": 0,
+    "market": 3,
+    "liquidity": 0,
+    "regulatory": 0
+   },
+   "why": "환율 때문에 한 달에 -3.6%까지 난 사례 (머니투데이 2026-10-20). 파킹용으론 환위험이 큼",
+   "refs": [
+    "https://www.mt.co.kr/article/2026102015412985977"
+   ]
+  },
+  {
+   "id": "defi_lending",
+   "name": "DeFi 대출풀 예치 (Aave 등)",
+   "asset": "USD_STABLE",
+   "category": "defi_lending",
+   "yield_source": "빌린 사람이 내는 이자",
+   "withdraw_days": 0,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "지갑만 있으면 됨",
+   "apy_sample": 4.5,
+   "apy_source": "live: DefiLlama yields (live.py)",
+   "risk": {
+    "contract": 1,
+    "counterparty": 0,
+    "peg": 1,
+    "market": 0,
+    "liquidity": 1,
+    "regulatory": 1
+   },
+   "why": "빌려간 돈이 꽉 차면(이용률 100%) 출금이 막힐 수 있음 (Aave 문서)",
+   "refs": [
+    "https://aave.com/docs/concepts/withdraw"
+   ]
+  },
+  {
+   "id": "sky_susds",
+   "name": "Sky 저축 sUSDS",
+   "asset": "USD_STABLE",
+   "category": "savings_token",
+   "yield_source": "Sky 프로토콜 잉여수익, 거버넌스가 금리 결정",
+   "withdraw_days": 0,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "USDS로 바꿔야 함",
+   "apy_sample": 3.8,
+   "apy_source": "sky.money/susds, 2026-12-13 확인 (변동금리)",
+   "risk": {
+    "contract": 1,
+    "counterparty": 1,
+    "peg": 1,
+    "market": 0,
+    "liquidity": 0,
+    "regulatory": 1
+   },
+   "why": "락업·만기 없음, 언제든 USDS로 출금. 금리는 거버넌스 투표로 바뀜 (sky.money)",
+   "refs": [
+    "https://sky.money/susds"
+   ]
+  },
+  {
+   "id": "ethena_susde",
+   "name": "Ethena sUSDe",
+   "asset": "USD_STABLE",
+   "category": "synthetic_dollar",
+   "yield_source": "ETH 스테이킹 보상 + 선물 펀딩비·베이시스",
+   "withdraw_days": 7,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "EU·EEA 거주자 제외",
+   "apy_sample": 7.0,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 2,
+    "counterparty": 2,
+    "peg": 2,
+    "market": 1,
+    "liquidity": 1,
+    "regulatory": 1
+   },
+   "why": "펀딩비가 마이너스면 보상이 0일 수 있고, 출금 전 쿨다운 기간이 있음 (Ethena 문서)",
+   "refs": [
+    "https://docs.ethena.fi/technical-design/staking-usde"
+   ]
+  },
+  {
+   "id": "tbill_usdy",
+   "name": "토큰화 미국 국채 USDY (Ondo)",
+   "asset": "USD_STABLE",
+   "category": "tokenized_tbill",
+   "yield_source": "미국 단기국채·은행 예금",
+   "withdraw_days": 1,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "Ondo 자격요건·금지국가 확인 필요 (KYC)",
+   "kyc_required": true,
+   "apy_sample": 4.2,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 1,
+    "counterparty": 1,
+    "peg": 0,
+    "market": 0,
+    "liquidity": 1,
+    "regulatory": 2
+   },
+   "why": "자격요건은 Ondo Stocks 기준을 따름 (Ondo 문서). 한국 거주자 가능 여부 미확인",
+   "refs": [
+    "https://docs.ondo.finance/general-access-products/usdy/faq/eligibility"
+   ]
+  },
+  {
+   "id": "tbill_buidl",
+   "name": "BlackRock BUIDL",
+   "asset": "USD_STABLE",
+   "category": "tokenized_tbill",
+   "yield_source": "현금·미국 국채·RP",
+   "withdraw_days": 1,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "적격투자자만, 최소 500만 달러",
+   "kyc_required": true,
+   "min_amount_usd": 5000000,
+   "apy_sample": 4.3,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 1,
+    "counterparty": 0,
+    "peg": 0,
+    "market": 0,
+    "liquidity": 1,
+    "regulatory": 2
+   },
+   "why": "개인은 사실상 불가. 비교 기준용 (BlackRock 보도자료)",
+   "refs": [
+    "https://www.nasdaq.com/press-release/blackrock-launches-its-first-tokenized-fund-buidl-on-the-ethereum-network-2024-03-20"
+   ]
+  },
+  {
+   "id": "pendle_pt",
+   "name": "Pendle PT 고정금리",
+   "asset": "USD_STABLE",
+   "category": "fixed_yield",
+   "yield_source": "할인 매수한 원금토큰이 만기에 액면으로 수렴 (제로쿠폰 채권과 같음)",
+   "withdraw_days": 0,
+   "lockup_days": 30,
+   "protected": false,
+   "eligibility": "지갑",
+   "apy_sample": 8.0,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 2,
+    "counterparty": 1,
+    "peg": 1,
+    "market": 1,
+    "liquidity": 1,
+    "regulatory": 1
+   },
+   "why": "만기까지 들고 있으면 고정수익, 중간에 팔면 시장가격 (Pendle 문서). 기초자산 위험도 그대로",
+   "refs": [
+    "https://docs.pendle.finance/pendle-v2/ProtocolMechanics/YieldTokenization/PT"
+   ]
+  },
+  {
+   "id": "stable_lp",
+   "name": "스테이블코인 유동성풀 (Curve 등)",
+   "asset": "USD_STABLE",
+   "category": "stable_lp",
+   "yield_source": "거래 수수료 + 보상토큰",
+   "withdraw_days": 0,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "지갑",
+   "apy_sample": 5.5,
+   "apy_source": "live: DefiLlama yields (live.py)",
+   "risk": {
+    "contract": 2,
+    "counterparty": 0,
+    "peg": 2,
+    "market": 1,
+    "liquidity": 0,
+    "regulatory": 1
+   },
+   "why": "풀 안의 코인 하나가 디페그되면 그 코인을 떠안음. 보상토큰 가격 변동",
+   "refs": []
+  },
+  {
+   "id": "cefi_earn_offshore",
+   "name": "해외 거래소 예치 상품",
+   "asset": "USD_STABLE",
+   "category": "cefi",
+   "yield_source": "거래소가 운용 (대출 등)",
+   "withdraw_days": 0,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "국내 미신고 해외 거래소는 내국인 영업 불법·접속차단 대상",
+   "blocked_kr": true,
+   "apy_sample": 5.0,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 0,
+    "counterparty": 3,
+    "peg": 1,
+    "market": 0,
+    "liquidity": 1,
+    "regulatory": 3
+   },
+   "why": "FIU가 미신고 해외 사업자 접속차단 요청 (법무법인 태평양 뉴스레터, FIU 2026-06-25 발표). 추천 대상에서 기본 제외",
+   "refs": [
+    "https://www.bkl.co.kr/law/insight/newsletter/6614"
+   ]
+  },
+  {
+   "id": "exchange_staking_kr",
+   "name": "국내 거래소 스테이킹 (업비트 등)",
+   "asset": "ETH",
+   "category": "cefi_staking",
+   "yield_source": "이더리움 검증 보상 (거래소 수수료 차감)",
+   "withdraw_days": 5,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "국내 거래소 계정",
+   "apy_sample": 2.6,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 0,
+    "counterparty": 1,
+    "peg": 0,
+    "market": 0,
+    "liquidity": 1,
+    "regulatory": 0
+   },
+   "why": "ETH 가격 변동은 그대로 받음. 해제에 시간 걸림",
+   "refs": []
+  },
+  {
+   "id": "lido_steth",
+   "name": "Lido stETH 리퀴드 스테이킹",
+   "asset": "ETH",
+   "category": "liquid_staking",
+   "yield_source": "이더리움 검증 보상",
+   "withdraw_days": 5,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "지갑",
+   "apy_sample": 2.8,
+   "apy_source": "live: DefiLlama yields (live.py)",
+   "risk": {
+    "contract": 1,
+    "counterparty": 0,
+    "peg": 1,
+    "market": 0,
+    "liquidity": 1,
+    "regulatory": 1
+   },
+   "why": "출금 대기 보통 1~5일, 대기열이 길면 더 걸림 (Lido 도움말)",
+   "refs": [
+    "https://help.lido.fi/en/articles/7858315-how-long-does-an-ethereum-withdrawal-take"
+   ]
+  },
+  {
+   "id": "eth_restaking",
+   "name": "ETH 리스테이킹 (LRT)",
+   "asset": "ETH",
+   "category": "restaking",
+   "yield_source": "스테이킹 보상 + 추가 서비스 보상",
+   "withdraw_days": 14,
+   "lockup_days": 0,
+   "protected": false,
+   "eligibility": "지갑",
+   "apy_sample": 3.5,
+   "apy_source": "sample",
+   "risk": {
+    "contract": 3,
+    "counterparty": 1,
+    "peg": 2,
+    "market": 0,
+    "liquidity": 2,
+    "regulatory": 1
+   },
+   "why": "여러 프로토콜이 겹쳐 위험이 쌓임. 2026년 rsETH 사태 때 Aave 대규모 출금 사례",
+   "refs": [
+    "https://onekey.so/blog/ecosystem/aave-withstands-an-845b-withdrawal-wave-during-the-rseth-crisisdefi-risk-management-faces-renewed-scrutiny-20260620045405/"
+   ]
+  }
+ ]
+}

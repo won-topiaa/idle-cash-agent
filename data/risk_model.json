@@ -1,0 +1,19 @@
+{
+  "note": "Assumptions, not facts. Expected loss per year (%) for each factor score 0-3, and weights for the 1-5 risk score. Change these to match your own view.",
+  "expected_loss_pct": {
+    "contract":     [0, 0.2, 0.6, 1.5],
+    "counterparty": [0, 0.1, 0.5, 2.0],
+    "peg":          [0, 0.1, 0.5, 1.5],
+    "market":       [0, 0.3, 1.5, 4.0],
+    "liquidity":    [0, 0.0, 0.1, 0.3],
+    "regulatory":   [0, 0.0, 0.2, 1.0]
+  },
+  "risk_weights": {"contract": 1.0, "counterparty": 1.0, "peg": 1.0, "market": 1.5, "liquidity": 0.5, "regulatory": 0.5},
+  "levels": {
+    "1": "안정: 원금 거의 안 흔들리는 곳만",
+    "2": "보수: 증권사·국채 수준 신용위험까지",
+    "3": "중립: 검증된 DeFi·스테이블 저축까지",
+    "4": "적극: 합성달러·고정금리·LP까지",
+    "5": "공격: 가격변동·리스테이킹까지"
+  }
+}

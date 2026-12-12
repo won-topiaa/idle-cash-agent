@@ -1,0 +1,74 @@
+{
+  "step": "S4",
+  "today": "2026-12-13",
+  "event": "daily_check",
+  "story": "The current pool's APY fell. Is moving worth the cost?",
+  "expected": "revise",
+  "got": "revise",
+  "pass": true,
+  "message_to_user": "지금 풀 이율이 연 2.4%로 떨어졌어. Sample Lend A로 옮기면 옮기는 비용까지 빼고 연 3.63%라서 1.23%p 나아. 옮길까?",
+  "result": {
+    "today": "2026-12-13",
+    "decision": "revise",
+    "message": null,
+    "details": {
+      "key": "switch:lend-b-usdt->lend-a-usdc",
+      "kind": "switch",
+      "asset": "USDT",
+      "amount": 2000.0,
+      "from": "lend-b-usdt",
+      "from_apy_base": 2.4,
+      "to": {
+        "pool": "lend-a-usdc",
+        "project": "Sample Lend A",
+        "symbol": "USDC",
+        "apy_base": 4.6,
+        "apy_reward_not_counted": 0.4,
+        "cost_usd": 1.2,
+        "cost_apy_pct": 0.73,
+        "net_apy": 3.87,
+        "tvl_usd": 850000000.0,
+        "monthly_gain_usd": 6.45
+      },
+      "alt_net_after_switch": 3.63,
+      "improvement_pct": 1.23
+    }
+  },
+  "state_after": {
+    "position": {
+      "pool": "lend-b-usdt",
+      "asset": "USDT",
+      "amount": 2000.0,
+      "since": "2026-12-10"
+    },
+    "pending": {
+      "key": "switch:lend-b-usdt->lend-a-usdc",
+      "kind": "switch",
+      "asset": "USDT",
+      "amount": 2000.0,
+      "from": "lend-b-usdt",
+      "from_apy_base": 2.4,
+      "to": {
+        "pool": "lend-a-usdc",
+        "project": "Sample Lend A",
+        "symbol": "USDC",
+        "apy_base": 4.6,
+        "apy_reward_not_counted": 0.4,
+        "cost_usd": 1.2,
+        "cost_apy_pct": 0.73,
+        "net_apy": 3.87,
+        "tvl_usd": 850000000.0,
+        "monthly_gain_usd": 6.45
+      },
+      "alt_net_after_switch": 3.63,
+      "improvement_pct": 1.23
+    },
+    "declined": [],
+    "seen_rejected": [
+      "tbill-token-x",
+      "vault-d-usdc",
+      "farm-e-usdc"
+    ],
+    "log": []
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "note": "Replayed events for the demo. Each step reads one sample pool snapshot.",
+  "steps": [
+    {
+      "id": "S1",
+      "today": "2026-12-10",
+      "pools": "day1",
+      "event": "daily_check",
+      "expect": "propose",
+      "story": "USDC has sat idle for 5 days. Find the best place for it."
+    },
+    {
+      "id": "S1-approve",
+      "today": "2026-12-10",
+      "event": "user_answer",
+      "answer": "approve",
+      "expect": "paper_executed"
+    },
+    {
+      "id": "S2",
+      "today": "2026-12-11",
+      "pools": "day2",
+      "event": "daily_check",
+      "expect": "silent",
+      "story": "Nothing changed. The agent should not ping the user."
+    },
+    {
+      "id": "S3",
+      "today": "2026-12-12",
+      "pools": "day3",
+      "event": "daily_check",
+      "expect": "reject",
+      "story": "A new pool shows 40% APY, mostly reward tokens, tiny TVL, no audit."
+    },
+    {
+      "id": "S4",
+      "today": "2026-12-13",
+      "pools": "day4",
+      "event": "daily_check",
+      "expect": "revise",
+      "story": "The current pool's APY fell. Is moving worth the cost?"
+    },
+    {
+      "id": "S5",
+      "today": "2026-12-13",
+      "event": "user_answer",
+      "answer": "decline",
+      "expect": "hold",
+      "story": "The user says no. Hold, remember it, do not ask again for the same thing."
+    },
+    {
+      "id": "S6",
+      "today": "2026-12-14",
+      "pools": "day4",
+      "event": "daily_check",
+      "expect": "silent",
+      "story": "Same conditions as the declined proposal. Stay quiet (dedupe)."
+    },
+    {
+      "id": "R1",
+      "event": "recommend",
+      "asset": "USD_STABLE",
+      "amount": 2000,
+      "risk_level": 3,
+      "target": 4.0,
+      "hold_days": 30,
+      "expect": "defi_lending",
+      "story": "중립, 목표 4%: 목표를 넘는 가장 낮은 위험"
+    },
+    {
+      "id": "R2",
+      "event": "recommend",
+      "asset": "USD_STABLE",
+      "amount": 2000,
+      "risk_level": 2,
+      "target": 4.0,
+      "hold_days": 30,
+      "expect": "none",
+      "story": "보수: 스테이블코인엔 맞는 곳 없음, 3단계가 필요하다고 알려줌"
+    },
+    {
+      "id": "R3",
+      "event": "recommend",
+      "asset": "USD_STABLE",
+      "amount": 2000,
+      "risk_level": 4,
+      "target": 6.0,
+      "hold_days": 60,
+      "expect": "pendle_pt",
+      "story": "적극, 목표 6%, 60일 보관: 고정금리"
+    },
+    {
+      "id": "R4",
+      "event": "recommend",
+      "asset": "KRW",
+      "amount": 5000000,
+      "risk_level": 1,
+      "target": 3.0,
+      "hold_days": 30,
+      "expect": "parking_bank",
+      "story": "증권계좌 현금, 안정: 목표 미달과 필요한 위험을 알려줌"
+    },
+    {
+      "id": "R5",
+      "event": "recommend",
+      "asset": "KRW",
+      "amount": 5000000,
+      "risk_level": 2,
+      "target": 3.0,
+      "hold_days": 30,
+      "expect": "cma_note",
+      "story": "증권계좌 현금, 보수, 목표 3%"
+    }
+  ]
+}

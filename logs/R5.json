@@ -1,0 +1,116 @@
+{
+  "step": "R5",
+  "story": "증권계좌 현금, 보수, 목표 3%",
+  "expected": "cma_note",
+  "got": "cma_note",
+  "pass": true,
+  "message_to_user": "위험 2단계(보수: 증권사·국채 수준 신용위험까지) 추천은 증권사 CMA 발행어음형. 금리 3.1%에서 예상손실 0.1%p 빼면 기대수익 연 3.0%, 1년에 약 150,000원.",
+  "result": {
+    "asset": "KRW",
+    "amount": 5000000,
+    "risk_level": 2,
+    "risk_level_label": "보수: 증권사·국채 수준 신용위험까지",
+    "target_return_pct": 3.0,
+    "hold_days": 30,
+    "pick": {
+      "id": "cma_note",
+      "name": "증권사 CMA 발행어음형",
+      "apy": 3.1,
+      "apy_source": "tilnote 2026-12 정리글 (2차 출처)",
+      "expected_loss_pct": 0.1,
+      "cost_apy_pct": 0.0,
+      "expected_return_pct": 3.0,
+      "risk_level": 2,
+      "risk_weighted": 1.0,
+      "withdraw_days": 0,
+      "lockup_days": 0,
+      "why": "증권사 자체 신용으로 발행, 예금자보호 안 됨",
+      "refs": [
+        "https://www.tossbank.com/articles/cma"
+      ],
+      "yearly_gain": 150000.0
+    },
+    "meets_target": true,
+    "gap_pct": null,
+    "to_reach_target": null,
+    "alternatives": [
+      {
+        "id": "cma_rp",
+        "name": "증권사 CMA RP형",
+        "apy": 2.75,
+        "apy_source": "tilnote 2026-12 정리글 (2차 출처)",
+        "expected_loss_pct": 0.1,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 2.65,
+        "risk_level": 2,
+        "risk_weighted": 1.0,
+        "withdraw_days": 0,
+        "lockup_days": 0,
+        "why": "예금자보호 안 됨, 증권사 신용에 기댐. 하루만 맡겨도 이자",
+        "refs": [
+          "https://www.tossbank.com/articles/cma",
+          "https://tilnote.io/pages/6b11e7e39ce5bbb9505a3bae"
+        ],
+        "yearly_gain": 132500.0
+      },
+      {
+        "id": "etf_mm",
+        "name": "국내 머니마켓 ETF",
+        "apy": 3.0,
+        "apy_source": "sample",
+        "expected_loss_pct": 0.4,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 2.6,
+        "risk_level": 2,
+        "risk_weighted": 2.5,
+        "withdraw_days": 2,
+        "lockup_days": 0,
+        "why": "기업 단기 신용 포함, 금리형보다 수익률이 높았던 구간 있음 (머니투데이 2026-10-20)",
+        "refs": [
+          "https://www.mt.co.kr/article/2026102015412985977"
+        ],
+        "yearly_gain": 130000.0
+      },
+      {
+        "id": "etf_cd",
+        "name": "CD금리형 ETF",
+        "apy": 2.8,
+        "apy_source": "sample",
+        "expected_loss_pct": 0.4,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 2.4,
+        "risk_level": 2,
+        "risk_weighted": 2.5,
+        "withdraw_days": 2,
+        "lockup_days": 0,
+        "why": "은행 단기 신용이 반영돼 KOFR보다 조금 높을 수 있음 (머니투데이 2026-10-20)",
+        "refs": [
+          "https://www.mt.co.kr/article/2026102015412985977"
+        ],
+        "yearly_gain": 120000.0
+      }
+    ],
+    "too_risky": [
+      {
+        "id": "etf_usd_rate",
+        "name": "달러 금리형·미국 초단기국채 ETF (환노출)",
+        "apy": 4.0,
+        "apy_source": "sample",
+        "expected_loss_pct": 4.0,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 0.0,
+        "risk_level": 4,
+        "risk_weighted": 4.5,
+        "withdraw_days": 2,
+        "lockup_days": 0,
+        "why": "환율 때문에 한 달에 -3.6%까지 난 사례 (머니투데이 2026-10-20). 파킹용으론 환위험이 큼",
+        "refs": [
+          "https://www.mt.co.kr/article/2026102015412985977"
+        ],
+        "yearly_gain": 0.0
+      }
+    ],
+    "not_available": [],
+    "note": "APY는 샘플 또는 표시된 출처 기준. 기대손실은 data/risk_model.json의 가정값."
+  }
+}

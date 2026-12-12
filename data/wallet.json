@@ -1,0 +1,8 @@
+{
+  "note": "Sample wallet for the demo. Not a real address.",
+  "balances": [
+    {"asset": "USDC", "amount": 2300.0, "idle_since": "2026-12-05", "location": "wallet"},
+    {"asset": "ETH", "amount": 0.4, "idle_since": "2026-11-20", "location": "wallet"}
+  ],
+  "positions": []
+}

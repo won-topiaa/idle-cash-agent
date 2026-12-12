@@ -1,0 +1,100 @@
+"""Idle Cash Agent as an MCP server. Add it to Claude (custom connector) or ChatGPT (developer mode).
+Paper mode only: approving a proposal writes a log entry, it never moves real money.
+
+  python mcp_server.py                 # stdio (Claude Desktop / local)
+  python mcp_server.py --http          # streamable HTTP on :8000 (for ChatGPT or a remote connector)
+"""
+import json, os, sys
+from datetime import date
+from mcp.server.mcpserver import MCPServer
+from mcp.types import ToolAnnotations
+from idle_cash.state import State
+from idle_cash.engine import daily_check, answer
+from idle_cash.messages import render
+from idle_cash.scoring import rank_pools
+from idle_cash.recommend import recommend, render_ko, load as load_data
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROFILE = json.load(open(os.path.join(HERE, "profile.json")))
+STATE = State(os.path.join(HERE, "memory/state.json"))
+
+server = MCPServer(
+    name="idle-cash-agent",
+    instructions=("Finds idle stablecoins and proposes where to put them, after costs and risk limits. "
+                  "Never claim a move happened unless answer_proposal returned paper_executed. "
+                  "If check_idle_cash returns silent, tell the user nothing needs them."),
+)
+
+
+def _pools(snapshot: str | None):
+    if snapshot == "live":
+        from idle_cash.live import fetch_pools
+        return fetch_pools(PROFILE["preferences"]["assets_allowed"])
+    name = snapshot or "day1"
+    return json.load(open(os.path.join(HERE, f"data/pools/{name}.json")))["pools"]
+
+
+def _wallet():
+    return json.load(open(os.path.join(HERE, "data/wallet.json")))
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def check_idle_cash(today: str | None = None, snapshot: str | None = None) -> dict:
+    """Check the wallet for idle stablecoins and return one decision: propose, revise, reject or silent.
+    snapshot: 'day1'..'day4' for sample data, 'live' for DefiLlama. today: YYYY-MM-DD."""
+    res = daily_check(STATE, _wallet(), _pools(snapshot), PROFILE, today or date.today().isoformat())
+    STATE.save()
+    return {"decision": res["decision"], "message": render(res), "details": res["details"]}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def list_pools(snapshot: str | None = None, amount: float = 2000, asset: str = "USDC") -> dict:
+    """Rank pools by net expected APY for this user and show why the others were rejected."""
+    passed, rejected = rank_pools(_pools(snapshot), amount, asset, PROFILE["preferences"])
+    return {"ranked": passed, "rejected": rejected}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def get_status() -> dict:
+    """Current paper position, the pending proposal and declined proposals."""
+    return {k: STATE.data[k] for k in ("position", "pending", "declined")}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def answer_proposal(choice: str, today: str | None = None) -> dict:
+    """Record the user's answer to the pending proposal. choice: 'approve' or 'decline'.
+    Call only after the user said so in their own words. Approve runs in paper mode only."""
+    if choice not in ("approve", "decline"):
+        return {"error": "choice must be approve or decline"}
+    res = answer(STATE, choice, today or date.today().isoformat())
+    STATE.save()
+    return {**res, "message": render(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def list_venues(asset: str | None = None) -> dict:
+    """All kinds of places idle money can go (KRW, USD_STABLE, ETH), with how the yield is made,
+    withdrawal time, lockup, eligibility, risk factors and sources."""
+    v = load_data("venues.json")
+    items = [x for x in v["venues"] if asset is None or x["asset"] == asset]
+    return {"as_of": v["as_of"], "note": v["note"], "venues": items}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def recommend_venues(asset: str = "USD_STABLE", amount: float = 2000, risk_level: int | None = None,
+                     target_return_pct: float | None = None, hold_days: int = 30) -> dict:
+    """Recommend where to put idle money from the user's risk level (1 안정 .. 5 공격) and target return.
+    Expected return = APY - costs - expected loss (assumptions in data/risk_model.json).
+    Picks the lowest-risk option that meets the target; if none does, says the gap and what risk it would take."""
+    prefs = PROFILE["preferences"]
+    lvl = risk_level or prefs.get("risk_level", 3)
+    tgt = target_return_pct if target_return_pct is not None else prefs.get("target_return_pct")
+    r = recommend(asset, amount, lvl, tgt, hold_days, prefs)
+    return {"message": render_ko(r), **r}
+
+
+if __name__ == "__main__":
+    if "--http" in sys.argv:
+        server.run(transport="streamable-http")
+    else:
+        server.run()

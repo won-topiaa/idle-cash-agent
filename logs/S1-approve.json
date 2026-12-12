@@ -1,0 +1,30 @@
+{
+  "step": "S1-approve",
+  "today": "2026-12-10",
+  "event": "user_answer",
+  "story": null,
+  "expected": "paper_executed",
+  "got": "paper_executed",
+  "pass": true,
+  "message_to_user": "모의 실행 기록했어: lend-b-usdt에 2,000. 실제 거래는 없어.",
+  "result": {
+    "decision": "paper_executed",
+    "mode": "paper",
+    "kind": "enter",
+    "to": "lend-b-usdt",
+    "amount": 2000.0,
+    "note": "paper mode: no real transaction"
+  },
+  "state_after": {
+    "position": {
+      "pool": "lend-b-usdt",
+      "asset": "USDT",
+      "amount": 2000.0,
+      "since": "2026-12-10"
+    },
+    "pending": null,
+    "declined": [],
+    "seen_rejected": [],
+    "log": []
+  }
+}

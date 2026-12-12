@@ -1,0 +1,49 @@
+{
+  "step": "S2",
+  "today": "2026-12-11",
+  "event": "daily_check",
+  "story": "Nothing changed. The agent should not ping the user.",
+  "expected": "silent",
+  "got": "silent",
+  "pass": true,
+  "message_to_user": null,
+  "result": {
+    "today": "2026-12-11",
+    "decision": "silent",
+    "message": null,
+    "details": {
+      "current_pool": "lend-b-usdt",
+      "current_apy_base": 5.3,
+      "best_alternative": {
+        "pool": "lend-a-usdc",
+        "project": "Sample Lend A",
+        "symbol": "USDC",
+        "apy_base": 4.6,
+        "apy_reward_not_counted": 0.4,
+        "cost_usd": 1.2,
+        "cost_apy_pct": 0.73,
+        "net_apy": 3.87,
+        "tvl_usd": 850000000.0,
+        "monthly_gain_usd": 6.45
+      },
+      "alt_net_after_switch": 3.63,
+      "improvement_pct": -1.67,
+      "reason": "moving does not beat the current pool by enough after costs"
+    }
+  },
+  "state_after": {
+    "position": {
+      "pool": "lend-b-usdt",
+      "asset": "USDT",
+      "amount": 2000.0,
+      "since": "2026-12-10"
+    },
+    "pending": null,
+    "declined": [],
+    "seen_rejected": [
+      "tbill-token-x",
+      "vault-d-usdc"
+    ],
+    "log": []
+  }
+}

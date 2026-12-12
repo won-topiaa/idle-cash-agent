@@ -1,0 +1,180 @@
+{
+  "step": "R3",
+  "story": "적극, 목표 6%, 60일 보관: 고정금리",
+  "expected": "pendle_pt",
+  "got": "pendle_pt",
+  "pass": true,
+  "message_to_user": "위험 4단계(적극: 합성달러·고정금리·LP까지) 추천은 Pendle PT 고정금리. 금리 8.0%에서 예상손실 1.1%p 빼면 기대수익 연 6.9%, 1년에 약 138달러.",
+  "result": {
+    "asset": "USD_STABLE",
+    "amount": 2000,
+    "risk_level": 4,
+    "risk_level_label": "적극: 합성달러·고정금리·LP까지",
+    "target_return_pct": 6.0,
+    "hold_days": 60,
+    "pick": {
+      "id": "pendle_pt",
+      "name": "Pendle PT 고정금리",
+      "apy": 8.0,
+      "apy_source": "sample",
+      "expected_loss_pct": 1.1,
+      "cost_apy_pct": 0.0,
+      "expected_return_pct": 6.9,
+      "risk_level": 4,
+      "risk_weighted": 6.5,
+      "withdraw_days": 0,
+      "lockup_days": 30,
+      "why": "만기까지 들고 있으면 고정수익, 중간에 팔면 시장가격 (Pendle 문서). 기초자산 위험도 그대로",
+      "refs": [
+        "https://docs.pendle.finance/pendle-v2/ProtocolMechanics/YieldTokenization/PT"
+      ],
+      "yearly_gain": 138.0
+    },
+    "meets_target": true,
+    "gap_pct": null,
+    "to_reach_target": null,
+    "alternatives": [
+      {
+        "id": "defi_lending",
+        "name": "DeFi 대출풀 예치 (Aave 등)",
+        "apy": 4.5,
+        "apy_source": "live: DefiLlama yields (live.py)",
+        "expected_loss_pct": 0.3,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 4.2,
+        "risk_level": 3,
+        "risk_weighted": 3.0,
+        "withdraw_days": 0,
+        "lockup_days": 0,
+        "why": "빌려간 돈이 꽉 차면(이용률 100%) 출금이 막힐 수 있음 (Aave 문서)",
+        "refs": [
+          "https://aave.com/docs/concepts/withdraw"
+        ],
+        "yearly_gain": 84.0
+      },
+      {
+        "id": "stable_lp",
+        "name": "스테이블코인 유동성풀 (Curve 등)",
+        "apy": 5.5,
+        "apy_source": "live: DefiLlama yields (live.py)",
+        "expected_loss_pct": 1.4,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 4.1,
+        "risk_level": 4,
+        "risk_weighted": 6.0,
+        "withdraw_days": 0,
+        "lockup_days": 0,
+        "why": "풀 안의 코인 하나가 디페그되면 그 코인을 떠안음. 보상토큰 가격 변동",
+        "refs": [],
+        "yearly_gain": 82.0
+      },
+      {
+        "id": "sky_susds",
+        "name": "Sky 저축 sUSDS",
+        "apy": 3.8,
+        "apy_source": "sky.money/susds, 2026-12-13 확인 (변동금리)",
+        "expected_loss_pct": 0.4,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 3.4,
+        "risk_level": 3,
+        "risk_weighted": 3.5,
+        "withdraw_days": 0,
+        "lockup_days": 0,
+        "why": "락업·만기 없음, 언제든 USDS로 출금. 금리는 거버넌스 투표로 바뀜 (sky.money)",
+        "refs": [
+          "https://sky.money/susds"
+        ],
+        "yearly_gain": 68.0
+      }
+    ],
+    "too_risky": [],
+    "not_available": [
+      {
+        "id": "ethena_susde",
+        "name": "Ethena sUSDe",
+        "apy": 7.0,
+        "apy_source": "sample",
+        "expected_loss_pct": 1.9,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 5.1,
+        "risk_level": 5,
+        "risk_weighted": 8.5,
+        "withdraw_days": 7,
+        "lockup_days": 0,
+        "why": "펀딩비가 마이너스면 보상이 0일 수 있고, 출금 전 쿨다운 기간이 있음 (Ethena 문서)",
+        "refs": [
+          "https://docs.ethena.fi/technical-design/staking-usde"
+        ],
+        "yearly_gain": 102.0,
+        "blocked_by": [
+          "출금에 7일 걸림 (필요 3일 이내)"
+        ]
+      },
+      {
+        "id": "tbill_usdy",
+        "name": "토큰화 미국 국채 USDY (Ondo)",
+        "apy": 4.2,
+        "apy_source": "sample",
+        "expected_loss_pct": 0.5,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 3.7,
+        "risk_level": 3,
+        "risk_weighted": 3.5,
+        "withdraw_days": 1,
+        "lockup_days": 0,
+        "why": "자격요건은 Ondo Stocks 기준을 따름 (Ondo 문서). 한국 거주자 가능 여부 미확인",
+        "refs": [
+          "https://docs.ondo.finance/general-access-products/usdy/faq/eligibility"
+        ],
+        "yearly_gain": 74.0,
+        "blocked_by": [
+          "KYC·자격요건 필요"
+        ]
+      },
+      {
+        "id": "tbill_buidl",
+        "name": "BlackRock BUIDL",
+        "apy": 4.3,
+        "apy_source": "sample",
+        "expected_loss_pct": 0.4,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 3.9,
+        "risk_level": 2,
+        "risk_weighted": 2.5,
+        "withdraw_days": 1,
+        "lockup_days": 0,
+        "why": "개인은 사실상 불가. 비교 기준용 (BlackRock 보도자료)",
+        "refs": [
+          "https://www.nasdaq.com/press-release/blackrock-launches-its-first-tokenized-fund-buidl-on-the-ethereum-network-2024-03-20"
+        ],
+        "yearly_gain": 78.0,
+        "blocked_by": [
+          "KYC·자격요건 필요",
+          "최소 금액 5,000,000"
+        ]
+      },
+      {
+        "id": "cefi_earn_offshore",
+        "name": "해외 거래소 예치 상품",
+        "apy": 5.0,
+        "apy_source": "sample",
+        "expected_loss_pct": 3.1,
+        "cost_apy_pct": 0.0,
+        "expected_return_pct": 1.9,
+        "risk_level": 4,
+        "risk_weighted": 6.0,
+        "withdraw_days": 0,
+        "lockup_days": 0,
+        "why": "FIU가 미신고 해외 사업자 접속차단 요청 (법무법인 태평양 뉴스레터, FIU 2026-06-25 발표). 추천 대상에서 기본 제외",
+        "refs": [
+          "https://www.bkl.co.kr/law/insight/newsletter/6614"
+        ],
+        "yearly_gain": 38.0,
+        "blocked_by": [
+          "국내 거주자 이용 불가·위법 소지"
+        ]
+      }
+    ],
+    "note": "APY는 샘플 또는 표시된 출처 기준. 기대손실은 data/risk_model.json의 가정값."
+  }
+}
