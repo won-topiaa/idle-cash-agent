@@ -9,23 +9,25 @@
   "message_to_user": "알겠어, 그대로 둘게. 조건이 바뀌기 전엔 같은 제안 다시 안 할게.",
   "result": {
     "decision": "hold",
-    "declined": "switch:lend-b-usdt->lend-a-usdc"
+    "declined": "switch:jupiter-lend-sol-usdc->aave-v3-eth-usdc"
   },
   "state_after": {
     "position": {
-      "pool": "lend-b-usdt",
-      "asset": "USDT",
+      "pool": "jupiter-lend-sol-usdc",
+      "asset": "USDC",
+      "chain": "solana",
       "amount": 2000.0,
       "since": "2026-12-10"
     },
     "pending": null,
     "declined": [
-      "switch:lend-b-usdt->lend-a-usdc"
+      "switch:jupiter-lend-sol-usdc->aave-v3-eth-usdc"
     ],
     "seen_rejected": [
-      "tbill-token-x",
-      "vault-d-usdc",
-      "farm-e-usdc"
+      "sky-susds",
+      "ethena-susde",
+      "ondo-usdy",
+      "save-sol-usdc"
     ],
     "log": []
   }

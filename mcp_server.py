@@ -12,6 +12,7 @@ from idle_cash.state import State
 from idle_cash.engine import daily_check, answer
 from idle_cash.messages import render
 from idle_cash.scoring import rank_pools
+from idle_cash.wallet_reader import load_wallet
 from idle_cash.recommend import recommend, render_ko, load as load_data
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +36,7 @@ def _pools(snapshot: str | None):
 
 
 def _wallet():
-    return json.load(open(os.path.join(HERE, "data/wallet.json")))
+    return load_wallet()  # sample wallet, or read-only balances of SOLANA_ADDRESS / EVM_ADDRESS from .env
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
@@ -73,7 +74,7 @@ def answer_proposal(choice: str, today: str | None = None) -> dict:
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
 def list_venues(asset: str | None = None) -> dict:
-    """All kinds of places idle money can go (KRW, USD_STABLE, ETH), with how the yield is made,
+    """All kinds of places idle money can go (KRW, USD_STABLE, ETH, SOL), with how the yield is made,
     withdrawal time, lockup, eligibility, risk factors and sources."""
     v = load_data("venues.json")
     items = [x for x in v["venues"] if asset is None or x["asset"] == asset]
@@ -82,14 +83,15 @@ def list_venues(asset: str | None = None) -> dict:
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
 def recommend_venues(asset: str = "USD_STABLE", amount: float = 2000, risk_level: int | None = None,
-                     target_return_pct: float | None = None, hold_days: int = 30) -> dict:
+                     target_return_pct: float | None = None, hold_days: int = 30,
+                     chain: str | None = None) -> dict:
     """Recommend where to put idle money from the user's risk level (1 안정 .. 5 공격) and target return.
     Expected return = APY - costs - expected loss (assumptions in data/risk_model.json).
     Picks the lowest-risk option that meets the target; if none does, says the gap and what risk it would take."""
     prefs = PROFILE["preferences"]
     lvl = risk_level or prefs.get("risk_level", 3)
     tgt = target_return_pct if target_return_pct is not None else prefs.get("target_return_pct")
-    r = recommend(asset, amount, lvl, tgt, hold_days, prefs)
+    r = recommend(asset, amount, lvl, tgt, hold_days, prefs, chain=chain)
     return {"message": render_ko(r), **r}
 
 

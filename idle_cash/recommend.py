@@ -29,12 +29,13 @@ def expected_loss(v: dict, model: dict) -> float:
 
 def evaluate(v: dict, model: dict, amount: float, hold_days: int, apy: float | None = None,
              cost_usd: float = 0.0) -> dict:
-    apy = v["apy_sample"] if apy is None else apy
+    apy = v.get("apy") if apy is None else apy
     cost_pct = cost_usd / amount * 365 / max(hold_days, 1) * 100 if amount else 0
     loss = expected_loss(v, model)
     r = risk_score(v, model)
     exp = round(apy - cost_pct - loss, 2)
-    return {"id": v["id"], "name": v["name"], "apy": apy, "apy_source": v["apy_source"],
+    return {"id": v["id"], "name": v["name"], "chain": v.get("chain"), "apy": apy,
+            "apy_as_of": v.get("apy_as_of"), "apy_status": v.get("apy_status"), "apy_source": v["apy_source"],
             "expected_loss_pct": loss, "cost_apy_pct": round(cost_pct, 2), "expected_return_pct": exp,
             "risk_level": r["level"], "risk_weighted": r["weighted"], "withdraw_days": v["withdraw_days"],
             "lockup_days": v["lockup_days"], "why": v["why"], "refs": v.get("refs", []),
@@ -57,12 +58,16 @@ def blockers(v: dict, prefs: dict, amount: float, hold_days: int) -> list[str]:
 
 
 def recommend(asset: str, amount: float, risk_level: int, target_return_pct: float | None,
-              hold_days: int, prefs: dict, live_apy: dict | None = None) -> dict:
+              hold_days: int, prefs: dict, live_apy: dict | None = None, chain: str | None = None) -> dict:
     model, venues = load("risk_model.json"), load("venues.json")["venues"]
     live_apy = live_apy or {}
-    ok, too_risky, blocked = [], [], []
+    ok, too_risky, blocked, no_data = [], [], [], []
     for v in venues:
-        if v["asset"] != asset:
+        if v["asset"] != asset or (chain and v.get("chain") not in (chain, None)):
+            continue
+        if v.get("apy") is None and v["id"] not in live_apy:
+            # no current, sourced rate: never recommend on a guess
+            no_data.append({"id": v["id"], "name": v["name"], "why_no_rate": v["apy_source"]})
             continue
         e = evaluate(v, model, amount, hold_days, live_apy.get(v["id"]))
         b = blockers(v, prefs, amount, hold_days)
@@ -94,13 +99,14 @@ def recommend(asset: str, amount: float, risk_level: int, target_return_pct: flo
             "gap_pct": None if meets or not pick or target_return_pct is None
                        else round(target_return_pct - pick["expected_return_pct"], 2),
             "to_reach_target": need, "alternatives": [e for e in ok if pick and e["id"] != pick["id"]][:3],
-            "too_risky": too_risky, "not_available": blocked,
-            "note": "APY는 샘플 또는 표시된 출처 기준. 기대손실은 data/risk_model.json의 가정값."}
+            "too_risky": too_risky, "not_available": blocked, "no_current_rate": no_data,
+            "note": "금리는 각 항목의 apy_as_of 날짜와 apy_source 출처 기준(실시간 아님). "
+                    "기대손실은 data/risk_model.json의 가정값. 현재 금리를 못 찾은 곳은 추천에서 뺌."}
 
 
 def render_ko(r: dict) -> str:
     p, lvl = r["pick"], r["risk_level"]
-    unit = {"KRW": "원", "ETH": "ETH"}.get(r["asset"], "달러")
+    unit = {"KRW": "원", "ETH": "ETH", "SOL": "SOL"}.get(r["asset"], "달러")
     if not p:
         s = f"위험 {lvl}단계 안에서는 넣을 곳이 없어."
         n = r["to_reach_target"] or (r["too_risky"][0] if r["too_risky"] else None)
@@ -111,8 +117,8 @@ def render_ko(r: dict) -> str:
             s += f" {b['name']}는 {b['blocked_by'][0]} 때문에 뺐어."
         return s
     s = (f"위험 {lvl}단계({r['risk_level_label']}) 추천은 {p['name']}. "
-         f"금리 {p['apy']}%에서 예상손실 {p['expected_loss_pct']}%p 빼면 기대수익 연 {p['expected_return_pct']}%")
-    s += ("" if unit == "ETH" else f", 1년에 약 {p['yearly_gain']:,.0f}{unit}") + "."
+         f"금리 {p['apy']}%({p['apy_as_of']} 기준)에서 예상손실 {p['expected_loss_pct']}%p 빼면 기대수익 연 {p['expected_return_pct']}%")
+    s += ("" if unit in ("ETH", "SOL") else f", 1년에 약 {p['yearly_gain']:,.0f}{unit}") + "."
     if r["target_return_pct"] is not None and not r["meets_target"]:
         s += f" 목표 {r['target_return_pct']}%엔 {r['gap_pct']}%p 모자라."
         n = r["to_reach_target"]

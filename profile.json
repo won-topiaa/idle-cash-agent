@@ -27,7 +27,12 @@
     "risk_level": 3,
     "target_return_pct": 4.0,
     "need_cash_within_days": 3,
-    "region": "KR"
+    "region": "KR",
+    "bridge_cost_usd": 1.0
   },
-  "language": "ko"
+  "language": "ko",
+  "assumptions": {
+    "bridge_cost_usd": "Assumed cost to move USDC between Solana and Ethereum. Not checked; the wallet shows the real fee before you sign.",
+    "swap_cost_pct": "Assumed swap cost between stablecoins. Not checked."
+  }
 }

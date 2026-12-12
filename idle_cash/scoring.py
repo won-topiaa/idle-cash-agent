@@ -27,7 +27,9 @@ def risk_check(pool: dict, prefs: dict) -> list[str]:
         reasons.append("impermanent loss risk")
     if pool.get("lockup_days", 0) > r["max_lockup_days"]:
         reasons.append(f"{pool['lockup_days']}-day lockup (limit {r['max_lockup_days']})")
-    if r["require_audit"] and not pool.get("audited", False):
+    if r["require_audit"] and pool.get("audited") is None:
+        reasons.append("audit not checked")
+    elif r["require_audit"] and not pool.get("audited"):
         reasons.append("no audit")
     if pool.get("kyc_required") and not r["kyc_ok"]:
         reasons.append("KYC / eligibility required")
@@ -46,16 +48,23 @@ def swap_cost_usd(from_asset: str, pool: dict, amount: float, prefs: dict) -> fl
     return 0.0 if from_asset in need else amount * prefs.get("swap_cost_pct", 0.0) / 100
 
 
-def net_apy(pool: dict, amount: float, from_asset: str, prefs: dict) -> dict:
-    """Net expected APY = base APY minus annualized entry, exit and swap costs.
+def bridge_cost_usd(from_chain: str | None, pool: dict, prefs: dict) -> float:
+    to = pool.get("chain")
+    return 0.0 if not from_chain or not to or from_chain == to else prefs.get("bridge_cost_usd", 0.0)
+
+
+def net_apy(pool: dict, amount: float, from_asset: str, prefs: dict, from_chain: str | None = None) -> dict:
+    """Net expected APY = base APY minus annualized entry, exit, swap and bridge costs.
     Reward APY is shown but not counted, because reward tokens can drop in price."""
     hold = prefs["expected_hold_days"]
     swap = swap_cost_usd(from_asset, pool, amount, prefs)
-    costs = pool["entry_cost_usd"] + pool["exit_cost_usd"] + swap
+    bridge = bridge_cost_usd(from_chain, pool, prefs)
+    costs = pool["entry_cost_usd"] + pool["exit_cost_usd"] + swap + bridge
     cost_pct = annualized_cost_pct(costs, amount, hold)
     net = pool["apyBase"] - cost_pct
     return {
-        "pool": pool["pool"], "project": pool["project"], "symbol": pool["symbol"],
+        "pool": pool["pool"], "project": pool["project"], "symbol": pool["symbol"], "chain": pool.get("chain"),
+        "bridge_cost_usd": bridge, "source": pool.get("source"), "as_of": pool.get("as_of"),
         "apy_base": pool["apyBase"], "apy_reward_not_counted": pool.get("apyReward", 0),
         "cost_usd": round(costs, 2), "cost_apy_pct": round(cost_pct, 2),
         "net_apy": round(net, 2), "tvl_usd": pool["tvlUsd"],
@@ -63,13 +72,13 @@ def net_apy(pool: dict, amount: float, from_asset: str, prefs: dict) -> dict:
     }
 
 
-def rank_pools(pools: list[dict], amount: float, from_asset: str, prefs: dict):
+def rank_pools(pools: list[dict], amount: float, from_asset: str, prefs: dict, from_chain: str | None = None):
     passed, rejected = [], []
     for p in pools:
         reasons = risk_check(p, prefs)
         if reasons:
             rejected.append({"pool": p["pool"], "project": p["project"], "headline_apy": p.get("apy"), "reasons": reasons})
         else:
-            passed.append(net_apy(p, amount, from_asset, prefs))
+            passed.append(net_apy(p, amount, from_asset, prefs, from_chain))
     passed.sort(key=lambda x: (x["net_apy"], x["tvl_usd"]), reverse=True)
     return passed, rejected

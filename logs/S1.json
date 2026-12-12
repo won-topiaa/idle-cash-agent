@@ -2,73 +2,80 @@
   "step": "S1",
   "today": "2026-12-10",
   "event": "daily_check",
-  "story": "USDC has sat idle for 5 days. Find the best place for it.",
+  "story": "USDC (Solana, sample wallet) has sat idle 5 days. Real rates: Jupiter Lend 3.23% beats Aave on Ethereum once bridge and fees are counted.",
   "expected": "propose",
   "got": "propose",
   "pass": true,
-  "message_to_user": "USDC 2,000개가 며칠째 놀고 있어. Sample Lend B(USDT)에 넣으면 비용 빼고 연 4.45% 예상, 한 달에 약 $7.41야. (보상토큰 0.0%는 계산에서 뺐어.) 모의 실행할까?",
+  "message_to_user": "USDC 2,000개가 며칠째 놀고 있어. Jupiter Lend (Solana)에 넣으면 (2026-12-11 기준 금리 3.23%) 비용 빼고 연 3.22% 예상, 한 달에 약 $5.36야. 모의 실행할까?",
   "result": {
     "today": "2026-12-10",
     "decision": "propose",
     "message": null,
     "details": {
-      "key": "enter:wallet->lend-b-usdt",
+      "key": "enter:wallet->jupiter-lend-sol-usdc",
       "kind": "enter",
       "asset": "USDC",
+      "from_chain": "solana",
       "amount": 2000.0,
       "to": {
-        "pool": "lend-b-usdt",
-        "project": "Sample Lend B",
-        "symbol": "USDT",
-        "apy_base": 5.3,
+        "pool": "jupiter-lend-sol-usdc",
+        "project": "Jupiter Lend (Solana)",
+        "symbol": "USDC",
+        "chain": "solana",
+        "bridge_cost_usd": 0.0,
+        "source": "aprscope.com: Jupiter Lend USDC 3.23%, TVL $452.32M",
+        "as_of": "2026-12-11",
+        "apy_base": 3.23,
         "apy_reward_not_counted": 0.0,
-        "cost_usd": 1.4,
-        "cost_apy_pct": 0.85,
-        "net_apy": 4.45,
-        "tvl_usd": 420000000.0,
-        "monthly_gain_usd": 7.41
+        "cost_usd": 0.02,
+        "cost_apy_pct": 0.01,
+        "net_apy": 3.22,
+        "tvl_usd": 452320000.0,
+        "monthly_gain_usd": 5.36
       },
       "runner_up": [
         {
-          "pool": "lend-a-usdc",
-          "project": "Sample Lend A",
+          "pool": "aave-v3-eth-usdc",
+          "project": "Aave v3 (Ethereum)",
           "symbol": "USDC",
-          "apy_base": 4.6,
-          "apy_reward_not_counted": 0.4,
-          "cost_usd": 0.6,
-          "cost_apy_pct": 0.36,
-          "net_apy": 4.23,
-          "tvl_usd": 850000000.0,
-          "monthly_gain_usd": 7.06
-        },
-        {
-          "pool": "lp-stable-c",
-          "project": "Sample DEX C",
-          "symbol": "USDC-USDT",
-          "apy_base": 3.1,
-          "apy_reward_not_counted": 2.8,
-          "cost_usd": 1.0,
-          "cost_apy_pct": 0.61,
-          "net_apy": 2.49,
-          "tvl_usd": 310000000.0,
-          "monthly_gain_usd": 4.15
+          "chain": "ethereum",
+          "bridge_cost_usd": 1.0,
+          "source": "aavescan.com/ethereum-v3/usdc: supply APR 3.34%, deposits $2.98B, utilization 83.59%",
+          "as_of": "2026-12-11",
+          "apy_base": 3.34,
+          "apy_reward_not_counted": 0.0,
+          "cost_usd": 2.0,
+          "cost_apy_pct": 1.22,
+          "net_apy": 2.12,
+          "tvl_usd": 2980000000.0,
+          "monthly_gain_usd": 3.54
         }
       ],
       "rejected": [
         {
-          "pool": "tbill-token-x",
-          "project": "Sample T-Bill Token X",
-          "headline_apy": 4.9,
+          "pool": "sky-susds",
+          "project": "Sky Savings (sUSDS)",
+          "headline_apy": 3.8,
           "reasons": [
-            "KYC / eligibility required"
+            "asset not allowed: SUSDS"
           ]
         },
         {
-          "pool": "vault-d-usdc",
-          "project": "Sample Vault D",
-          "headline_apy": 6.2,
+          "pool": "ethena-susde",
+          "project": "Ethena (sUSDe)",
+          "headline_apy": 5.27,
           "reasons": [
-            "14-day lockup (limit 7)"
+            "asset not allowed: SUSDE",
+            "TVL $0.0M below $50M"
+          ]
+        },
+        {
+          "pool": "ondo-usdy",
+          "project": "Ondo USDY",
+          "headline_apy": 3.78,
+          "reasons": [
+            "asset not allowed: USDY",
+            "KYC / eligibility required"
           ]
         }
       ]
@@ -77,69 +84,80 @@
   "state_after": {
     "position": null,
     "pending": {
-      "key": "enter:wallet->lend-b-usdt",
+      "key": "enter:wallet->jupiter-lend-sol-usdc",
       "kind": "enter",
       "asset": "USDC",
+      "from_chain": "solana",
       "amount": 2000.0,
       "to": {
-        "pool": "lend-b-usdt",
-        "project": "Sample Lend B",
-        "symbol": "USDT",
-        "apy_base": 5.3,
+        "pool": "jupiter-lend-sol-usdc",
+        "project": "Jupiter Lend (Solana)",
+        "symbol": "USDC",
+        "chain": "solana",
+        "bridge_cost_usd": 0.0,
+        "source": "aprscope.com: Jupiter Lend USDC 3.23%, TVL $452.32M",
+        "as_of": "2026-12-11",
+        "apy_base": 3.23,
         "apy_reward_not_counted": 0.0,
-        "cost_usd": 1.4,
-        "cost_apy_pct": 0.85,
-        "net_apy": 4.45,
-        "tvl_usd": 420000000.0,
-        "monthly_gain_usd": 7.41
+        "cost_usd": 0.02,
+        "cost_apy_pct": 0.01,
+        "net_apy": 3.22,
+        "tvl_usd": 452320000.0,
+        "monthly_gain_usd": 5.36
       },
       "runner_up": [
         {
-          "pool": "lend-a-usdc",
-          "project": "Sample Lend A",
+          "pool": "aave-v3-eth-usdc",
+          "project": "Aave v3 (Ethereum)",
           "symbol": "USDC",
-          "apy_base": 4.6,
-          "apy_reward_not_counted": 0.4,
-          "cost_usd": 0.6,
-          "cost_apy_pct": 0.36,
-          "net_apy": 4.23,
-          "tvl_usd": 850000000.0,
-          "monthly_gain_usd": 7.06
-        },
-        {
-          "pool": "lp-stable-c",
-          "project": "Sample DEX C",
-          "symbol": "USDC-USDT",
-          "apy_base": 3.1,
-          "apy_reward_not_counted": 2.8,
-          "cost_usd": 1.0,
-          "cost_apy_pct": 0.61,
-          "net_apy": 2.49,
-          "tvl_usd": 310000000.0,
-          "monthly_gain_usd": 4.15
+          "chain": "ethereum",
+          "bridge_cost_usd": 1.0,
+          "source": "aavescan.com/ethereum-v3/usdc: supply APR 3.34%, deposits $2.98B, utilization 83.59%",
+          "as_of": "2026-12-11",
+          "apy_base": 3.34,
+          "apy_reward_not_counted": 0.0,
+          "cost_usd": 2.0,
+          "cost_apy_pct": 1.22,
+          "net_apy": 2.12,
+          "tvl_usd": 2980000000.0,
+          "monthly_gain_usd": 3.54
         }
       ],
       "rejected": [
         {
-          "pool": "tbill-token-x",
-          "project": "Sample T-Bill Token X",
-          "headline_apy": 4.9,
+          "pool": "sky-susds",
+          "project": "Sky Savings (sUSDS)",
+          "headline_apy": 3.8,
           "reasons": [
-            "KYC / eligibility required"
+            "asset not allowed: SUSDS"
           ]
         },
         {
-          "pool": "vault-d-usdc",
-          "project": "Sample Vault D",
-          "headline_apy": 6.2,
+          "pool": "ethena-susde",
+          "project": "Ethena (sUSDe)",
+          "headline_apy": 5.27,
           "reasons": [
-            "14-day lockup (limit 7)"
+            "asset not allowed: SUSDE",
+            "TVL $0.0M below $50M"
+          ]
+        },
+        {
+          "pool": "ondo-usdy",
+          "project": "Ondo USDY",
+          "headline_apy": 3.78,
+          "reasons": [
+            "asset not allowed: USDY",
+            "KYC / eligibility required"
           ]
         }
       ]
     },
     "declined": [],
-    "seen_rejected": [],
+    "seen_rejected": [
+      "sky-susds",
+      "ethena-susde",
+      "ondo-usdy"
+    ],
     "log": []
   }
 }

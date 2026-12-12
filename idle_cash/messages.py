@@ -5,9 +5,10 @@ def render(decision: dict) -> str | None:
     d, x = decision["decision"], decision.get("details", {})
     if d == "propose":
         t = x["to"]
-        return (f"USDC {x['amount']:,.0f}개가 며칠째 놀고 있어. {t['project']}({t['symbol']})에 넣으면 "
-                f"비용 빼고 연 {t['net_apy']}% 예상, 한 달에 약 ${t['monthly_gain_usd']}야. "
-                f"(보상토큰 {t['apy_reward_not_counted']}%는 계산에서 뺐어.) 모의 실행할까?")
+        src = f" ({t['as_of']} 기준 금리 {t['apy_base']}%)" if t.get("as_of") else ""
+        rew = f" 보상토큰 {t['apy_reward_not_counted']}%는 계산에서 뺐어." if t.get("apy_reward_not_counted") else ""
+        return (f"{x['asset']} {x['amount']:,.0f}개가 며칠째 놀고 있어. {t['project']}에 넣으면{src} "
+                f"비용 빼고 연 {t['net_apy']}% 예상, 한 달에 약 ${t['monthly_gain_usd']}야.{rew} 모의 실행할까?")
     if d == "revise":
         t = x["to"]
         return (f"지금 풀 이율이 연 {x['from_apy_base']}%로 떨어졌어. {t['project']}로 옮기면 "

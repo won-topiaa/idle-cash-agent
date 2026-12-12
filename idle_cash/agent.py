@@ -14,6 +14,7 @@ from .state import State
 from .engine import daily_check, answer
 from .messages import render
 from .scoring import rank_pools
+from .wallet_reader import load_wallet
 from .recommend import recommend, render_ko
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,8 +32,8 @@ def _pools():
 
 @tool
 def get_wallet_balances() -> dict:
-    """Read the user's wallet balances and how long each has been idle."""
-    return json.load(open(os.path.join(HERE, "data/wallet.json")))
+    """Read the user's wallet balances (read-only) and how long each has been idle."""
+    return load_wallet()
 
 
 @tool
@@ -51,7 +52,7 @@ def rank_yield_pools(amount: float, asset: str = "USDC") -> dict:
 @tool
 def run_daily_check(today: str | None = None) -> dict:
     """Run the deterministic daily check. Returns propose, revise, reject or silent with a draft message."""
-    res = daily_check(STATE, json.load(open(os.path.join(HERE, "data/wallet.json"))), _pools(), PROFILE,
+    res = daily_check(STATE, load_wallet(), _pools(), PROFILE,
                       today or date.today().isoformat())
     STATE.save()
     return {"decision": res["decision"], "draft_message": render(res), "details": res["details"]}
@@ -59,11 +60,13 @@ def run_daily_check(today: str | None = None) -> dict:
 
 @tool
 def recommend_venues(asset: str = "USD_STABLE", amount: float = 2000, risk_level: int | None = None,
-                     target_return_pct: float | None = None, hold_days: int = 30) -> dict:
+                     target_return_pct: float | None = None, hold_days: int = 30,
+                     chain: str | None = None) -> dict:
     """Recommend where idle money can go from the user's risk level (1-5) and target expected return."""
     p = PROFILE["preferences"]
     r = recommend(asset, amount, risk_level or p.get("risk_level", 3),
-                  target_return_pct if target_return_pct is not None else p.get("target_return_pct"), hold_days, p)
+                  target_return_pct if target_return_pct is not None else p.get("target_return_pct"), hold_days, p,
+                  chain=chain)
     return {"draft_message": render_ko(r), **r}
 
 
