@@ -13,7 +13,7 @@ async def main():
             os.remove(f)
     env = {**os.environ, "IDLE_CASH_STATE": state, "IDLE_CASH_TRACE": os.path.join(HERE, "memory/smoke_trace.jsonl")}
     params = StdioServerParameters(command=sys.executable, args=[os.path.join(HERE, "mcp_server.py")], cwd=HERE, env=env)
-    want = ["propose", "paper_executed", "silent", None, "propose_krw", "paper_executed"]
+    want = ["propose", "paper_executed", "silent", None]
     async with stdio_client(params) as (r, w):
         async with ClientSession(r, w) as s:
             await s.initialize()
@@ -22,9 +22,7 @@ async def main():
             for name, args in [("check_idle_cash", {"today": "2026-12-10", "snapshot": "day1"}),
                                ("answer_proposal", {"choice": "approve", "today": "2026-12-10"}),
                                ("check_idle_cash", {"today": "2026-12-11", "snapshot": "day2"}),
-                               ("get_status", {}),
-                               ("check_idle_krw", {"today": "2026-12-13"}),
-                               ("answer_krw_proposal", {"choice": "approve", "today": "2026-12-13"})]:
+                               ("get_status", {})]:
                 res = await s.call_tool(name, args)
                 data = res.structured_content or json.loads(res.content[0].text)
                 print(f"{name}: decision={data.get('decision')} message={data.get('message')}"

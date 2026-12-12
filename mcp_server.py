@@ -13,9 +13,8 @@ from idle_cash.engine import daily_check, answer
 from idle_cash.messages import render
 from idle_cash.scoring import rank_pools
 from idle_cash.wallet_reader import load_wallet
-from idle_cash.evidence import venue_evidence, pool_evidence, deposit_evidence, why_not
+from idle_cash.evidence import venue_evidence, pool_evidence, why_not
 from idle_cash.trace import record
-from idle_cash.krw import krw_check, krw_answer, plan_krw, render_krw, load_account
 from idle_cash.recommend import recommend, render_ko, load as load_data
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -79,7 +78,7 @@ def answer_proposal(choice: str, today: str | None = None) -> dict:
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
 def list_venues(asset: str | None = None) -> dict:
-    """All kinds of places idle money can go (KRW, USD_STABLE, ETH, SOL), with how the yield is made,
+    """All kinds of places idle money can go (USD_STABLE, ETH, SOL), with how the yield is made,
     withdrawal time, lockup, eligibility, risk factors and sources."""
     v = load_data("venues.json")
     items = [x for x in v["venues"] if asset is None or x["asset"] == asset]
@@ -100,51 +99,10 @@ def recommend_venues(asset: str = "USD_STABLE", amount: float = 2000, risk_level
     return {"message": render_ko(r), **r}
 
 
-@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
-def check_idle_krw(today: str | None = None) -> dict:
-    """Check idle KRW cash (예수금) in the securities account and return propose_krw or silent.
-    Compares the broker's deposit rate with CMA, parking accounts and rate ETFs over the days until the money is needed."""
-    res = krw_check(STATE, load_account(), PROFILE, today or date.today().isoformat())
-    STATE.save()
-    record("krw_check", {"today": today}, res, res.get("details", {}).get("evidence"))
-    return {"decision": res["decision"], "message": render_krw(res), "details": res["details"]}
-
-
-@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
-def compare_krw_options(hold_days: int | None = None, amount_krw: int | None = None, broker: str | None = None,
-                        today: str | None = None) -> dict:
-    """Read-only table of every KRW option for the account (or a what-if amount, days, broker), best first,
-    with what was left out and why."""
-    acc = dict(load_account())
-    if amount_krw is not None:
-        acc["cash_krw"] = amount_krw + PROFILE["preferences"]["krw"]["keep_cash_krw"]
-    if broker:
-        acc["broker"] = broker
-    prefs = PROFILE["preferences"]
-    if hold_days:
-        prefs = {**prefs, "krw": {**prefs["krw"], "default_hold_days": hold_days}}
-        acc["planned_uses"] = []
-    return plan_krw(acc, prefs, today or date.today().isoformat())
-
-
-@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
-def answer_krw_proposal(choice: str, today: str | None = None) -> dict:
-    """Record the user's answer to the KRW proposal: 'approve', 'decline' or 'cancel'. Paper mode only.
-    Call only after the user said so in their own words."""
-    if choice not in ("approve", "decline", "cancel"):
-        return {"error": "choice must be approve, decline or cancel"}
-    res = krw_answer(STATE, choice, today or date.today().isoformat())
-    STATE.save()
-    record("krw_answer", {"choice": choice}, res)
-    return {**res, "message": render_krw(res)}
-
-
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
 def get_evidence(option_id: str, snapshot: str | None = None, today: str | None = None) -> dict:
-    """Where a rate came from: source, date, age, grade and warnings. option_id: venue id, pool id or 'deposit'."""
+    """Where a rate came from: source, date, age, grade and warnings. option_id: venue id or pool id."""
     t = today or date.today().isoformat()
-    if option_id == "deposit":
-        return deposit_evidence(load_account()["broker"], t)
     pool = next((p for p in _pools(snapshot) if p["pool"] == option_id), None)
     if pool:
         return pool_evidence(pool, t, PROFILE["preferences"].get("max_data_age_days", 3))
@@ -152,11 +110,8 @@ def get_evidence(option_id: str, snapshot: str | None = None, today: str | None 
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
-def explain_why_not(option_id: str, kind: str = "krw", snapshot: str | None = None, amount: float = 2000,
-                    asset: str = "USDC", today: str | None = None) -> dict:
-    """Answer 'why not X?' from the engine's own comparison. kind: 'krw' or 'crypto'."""
-    if kind == "krw":
-        return why_not(option_id, plan_krw(load_account(), PROFILE["preferences"], today or date.today().isoformat()))
+def explain_why_not(option_id: str, snapshot: str | None = None, amount: float = 2000, asset: str = "USDC") -> dict:
+    """Answer 'why not X?' from the engine's own pool comparison."""
     passed, rejected = rank_pools(_pools(snapshot), amount, asset, PROFILE["preferences"])
     return why_not(option_id, {"ranked": passed, "rejected": rejected})
 

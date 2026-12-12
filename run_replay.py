@@ -5,7 +5,6 @@ from idle_cash.state import State
 from idle_cash.engine import daily_check, answer
 from idle_cash.messages import render
 from idle_cash.recommend import recommend, render_ko
-from idle_cash.krw import krw_check, krw_answer, render_krw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -36,23 +35,6 @@ def main():
                        "message_to_user": msg, "result": r},
                       open(os.path.join(logs_dir, f"{s['id']}.json"), "w"), indent=2, ensure_ascii=False)
             print(f"[{'PASS' if passed else 'FAIL'}] {s['id']:<10} expect={s['expect']:<15} got={got:<15} {msg}")
-            continue
-        if s["event"] in ("krw_check", "krw_answer"):
-            if s.get("reset_krw"):
-                state.data.pop("krw", None)
-            res = (krw_check(state, s["account"], profile, s["today"]) if s["event"] == "krw_check"
-                   else krw_answer(state, s["answer"], s["today"]))
-            msg = render_krw(res)
-            pick = res.get("details", {}).get("to", {}).get("id") if res["decision"] == "propose_krw" else None
-            passed = res["decision"] == s["expect"] and (not s.get("expect_pick") or pick == s["expect_pick"])
-            ok &= passed
-            json.dump({"step": s["id"], "today": s["today"], "event": s["event"], "story": s.get("story"),
-                       "expected": s["expect"], "got": res["decision"], "pick": pick, "pass": passed,
-                       "message_to_user": msg, "result": res, "state_after": state.data.get("krw")},
-                      open(os.path.join(logs_dir, f"{s['id']}.json"), "w"), indent=2, ensure_ascii=False)
-            state.save()
-            print(f"[{'PASS' if passed else 'FAIL'}] {s['id']:<10} expect={s['expect']:<15} got={res['decision']:<15} "
-                  f"{msg or '(조용히 넘어감)'}")
             continue
         if s["event"] == "daily_check":
             pools = json.load(open(os.path.join(HERE, f"data/pools/{s['pools']}.json")))["pools"]

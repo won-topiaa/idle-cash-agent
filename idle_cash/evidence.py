@@ -63,43 +63,9 @@ def pool_evidence(pool: dict, today: str, max_age_days: int = 3) -> dict:
             "refs": pool.get("refs", []), "warnings": warn}
 
 
-def deposit_evidence(broker: str, today: str, max_age_days: int = 60) -> dict:
-    d = load("broker_rates.json")
-    age, warn = _age(d["as_of"], today), []
-    if broker not in d["rates"]:
-        warn.append(f"{broker} 예수금 이용료 자료 없음, 0%로 계산함")
-    if age is not None and age > max_age_days:
-        warn.append(f"이용료 자료가 {age}일 전 기사라 지금과 다를 수 있음")
-    if d.get("conflict_note"):
-        warn.append("다른 기사와 숫자가 다름 (금액 구간 차이로 보임)")
-    if d.get("rate_notes", {}).get(broker):
-        warn.append(d["rate_notes"][broker])
-    return {"broker": broker, "rate_pct": d["rates"].get(broker), "as_of": d["as_of"], "age_days": age,
-            "grade": "보통", "source": d["source"], "refs": [d["ref"]], "conflict": d.get("conflict_note"),
-            "warnings": warn}
-
-
 def why_not(option_id: str, plan: dict) -> dict:
-    """Explain from a KRW plan (plan_krw) or a crypto ranking ({'ranked':..., 'rejected':...}) why option_id
-    was not the pick. Every number comes from the plan."""
-    if "options" in plan:
-        opts, best = plan["options"], (plan["options"][0] if plan["options"] else None)
-        for s in plan.get("skipped", []):
-            if s["id"] == option_id:
-                return {"id": option_id, "answer": f"{josa(s['name'])} 후보에서 빠졌어: {s['why']}."}
-        for i, o in enumerate(opts):
-            if o["id"] == option_id:
-                if i == 0:
-                    return {"id": option_id, "answer": f"{josa(o['name'], '이가')} 지금 1등이야."}
-                gap = best["extra_krw"] - o["extra_krw"]
-                parts = [f"{josa(o['name'])} {plan['hold_days']}일 동안 {o['extra_krw']:,}원 더 받아서 "
-                         f"1등 {best['name']}보다 {gap:,}원 적어"]
-                if o.get("trade_cost_ann_pct"):
-                    parts.append(f"사고파는 비용이 연 {o['trade_cost_ann_pct']}%로 계산돼서 깎였어")
-                if o["risk_level"] > best["risk_level"]:
-                    parts.append(f"위험도도 {o['risk_level']}단계로 더 높아")
-                return {"id": option_id, "answer": ". ".join(parts) + "."}
-        return {"id": option_id, "answer": "이번 비교에 없는 곳이야 (다른 자산이거나 이름이 달라)."}
+    """Explain from a pool ranking ({'ranked':..., 'rejected':...}) why option_id was not the pick.
+    Every number comes from the ranking."""
     ranked, rejected = plan.get("ranked", []), plan.get("rejected", [])
     for r in rejected:
         if r.get("pool") == option_id:
