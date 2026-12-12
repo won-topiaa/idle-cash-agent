@@ -8,9 +8,10 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 async def main():
     state = os.path.join(HERE, "memory/smoke_state.json")  # fresh state every run, so the test is repeatable
-    if os.path.exists(state):
-        os.remove(state)
-    env = {**os.environ, "IDLE_CASH_STATE": state}
+    for f in (state, os.path.join(HERE, "memory/smoke_trace.jsonl")):
+        if os.path.exists(f):
+            os.remove(f)
+    env = {**os.environ, "IDLE_CASH_STATE": state, "IDLE_CASH_TRACE": os.path.join(HERE, "memory/smoke_trace.jsonl")}
     params = StdioServerParameters(command=sys.executable, args=[os.path.join(HERE, "mcp_server.py")], cwd=HERE, env=env)
     want = ["propose", "paper_executed", "silent", None, "propose_krw", "paper_executed"]
     async with stdio_client(params) as (r, w):

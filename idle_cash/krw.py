@@ -7,6 +7,7 @@ from __future__ import annotations
 import json, os
 from datetime import date
 from .recommend import load, evaluate, blockers
+from .evidence import venue_evidence, deposit_evidence
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -85,8 +86,9 @@ def krw_check(state, account: dict, profile: dict, today: str) -> dict:
     if (st["pending"] and st["pending"]["key"] == key) or (d and best["expected_return_pct"] < d["exp"] + prefs.get("reask_extra_pct", 0.5)):
         out["details"]["reason"] = "same KRW proposal already asked or declined"
         return out
+    ev = [venue_evidence(best["id"], today), deposit_evidence(account["broker"], today)]
     prop = {"key": key, "amount": plan["amount"], "to": best, "plan": plan, "exp": best["expected_return_pct"],
-            "monthly_krw": round(monthly)}
+            "monthly_krw": round(monthly), "evidence": ev}
     st["pending"] = prop
     out.update(decision="propose_krw", details=prop)
     return out
@@ -116,6 +118,16 @@ def load_account() -> dict:
     return json.load(open(path))
 
 
+def _caveat(evidence: list) -> str:
+    out = []
+    for e in evidence:
+        if e.get("broker") and e.get("age_days") and e["age_days"] > 60:
+            out.append(f"다만 예수금 이용료가 {e['age_days']}일 전 기사 숫자라 앱에서 지금 이용료 한번 확인해줘")
+        elif e.get("grade") == "약함":
+            out.append(f"{e['name']} 금리는 공시가 아니라 추정치야")
+    return (" " + ". ".join(out) + ".") if out else ""
+
+
 def render_krw(res: dict) -> str | None:
     d, x = res["decision"], res.get("details", {})
     if d == "propose_krw":
@@ -128,7 +140,7 @@ def render_krw(res: dict) -> str | None:
         return (f"{p['broker']} 예수금 중 {p['amount']:,}원이 놀고 있어. 지금 예수금 이용료는 연 {dep['rate']}%"
                 f"({dep['as_of']} 기사 기준)야. {why_days} 동안 {t['name']}에 두면 비용·예상손실 빼고 연 "
                 f"{t['expected_return_pct']}%라서 그대로 둘 때보다 약 {t['extra_krw']:,}원 더 받아.{alt} "
-                f"방법: {(t.get('how') or '앱에서 직접').rstrip('.')}. 모의로 옮겨둘까?")
+                f"방법: {(t.get('how') or '앱에서 직접').rstrip('.')}.{_caveat(x.get('evidence', []))} 모의로 옮겨둘까?")
     if d == "paper_executed":
         return f"모의로 {res['amount']:,}원을 {res['to']}에 옮긴 걸로 기록했어. 실제 주문은 안 나갔어."
     if d == "hold":

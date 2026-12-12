@@ -18,7 +18,9 @@ def risk_check(pool: dict, prefs: dict) -> list[str]:
     bad = [a for a in pool_assets(pool) if a not in prefs["assets_allowed"]]
     if bad:
         reasons.append(f"허용 안 한 자산 {', '.join(bad)}")
-    if pool["tvlUsd"] < r["min_tvl_usd"]:
+    if pool.get("tvl_checked") is False:
+        reasons.append(f"풀 규모 확인 안 됨 (기준 ${r['min_tvl_usd']/1e6:.0f}M 이상)")
+    elif pool["tvlUsd"] < r["min_tvl_usd"]:
         reasons.append(f"풀 규모 ${pool['tvlUsd']/1e6:.1f}M (기준 ${r['min_tvl_usd']/1e6:.0f}M 이상)")
     rs = reward_share(pool)
     if rs > r["max_reward_share"]:

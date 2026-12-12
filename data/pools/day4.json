@@ -146,7 +146,7 @@
    "peg_price": 1.0,
    "entry_cost_usd": 0.01,
    "exit_cost_usd": 0.01,
-   "source": "aprscope.com: Save USDC 3.77%, TVL $4.62M",
+   "source": "aprscope.com Kamino USDC 페이지 아래 '비슷한 풀' 목록: Save USDC 3.77%, TVL $4.62M (Save 전용 페이지 아님)",
    "as_of": "2026-12-11",
    "refs": [
     "https://aprscope.com/yields/pool/kamino-lend-solana-usdc/"

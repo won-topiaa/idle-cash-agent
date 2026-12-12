@@ -7,7 +7,7 @@
   "got": "propose_krw",
   "pick": "cma_note",
   "pass": true,
-  "message_to_user": "한국투자증권 예수금 중 9,000,000원이 놀고 있어. 지금 예수금 이용료는 연 0.7%(2026-07-23 기사 기준)야. 쓸 계획이 없어서 30일 두는 걸로 치면, 그 동안 증권사 CMA 발행어음형에 두면 비용·예상손실 빼고 연 3.0%라서 그대로 둘 때보다 약 17,014원 더 받아. 2등은 파킹통장 (은행·저축은행)(+14,795원). 방법: 같은 증권사 앱에서 CMA(발행어음형) 계좌를 열고 예수금을 이체. 수수료 없음. 모의로 옮겨둘까?",
+  "message_to_user": "한국투자증권 예수금 중 9,000,000원이 놀고 있어. 지금 예수금 이용료는 연 0.7%(2026-07-23 기사 기준)야. 쓸 계획이 없어서 30일 두는 걸로 치면, 그 동안 증권사 CMA 발행어음형에 두면 비용·예상손실 빼고 연 3.0%라서 그대로 둘 때보다 약 17,014원 더 받아. 2등은 파킹통장 (은행·저축은행)(+14,795원). 방법: 같은 증권사 앱에서 CMA(발행어음형) 계좌를 열고 예수금을 이체. 수수료 없음. 다만 예수금 이용료가 143일 전 기사 숫자라 앱에서 지금 이용료 한번 확인해줘. 모의로 옮겨둘까?",
   "result": {
     "today": "2026-12-13",
     "decision": "propose_krw",
@@ -204,7 +204,49 @@
         ]
       },
       "exp": 3.0,
-      "monthly_krw": 17014
+      "monthly_krw": 17014,
+      "evidence": [
+        {
+          "id": "cma_note",
+          "name": "증권사 CMA 발행어음형",
+          "rate_pct": 3.1,
+          "as_of": "2026-12-02",
+          "age_days": 11,
+          "status": "news",
+          "grade": "보통",
+          "source": "한국투자증권 CMA·수시형 발행어음 2.85%→3.10% (EBN 2026-12-02)",
+          "refs": [
+            "https://www.tossbank.com/articles/cma",
+            "https://www.ebn.co.kr/news/articleView.html?idxno=1733692"
+          ],
+          "risk_scores": {
+            "contract": 0,
+            "counterparty": 1,
+            "peg": 0,
+            "market": 0,
+            "liquidity": 0,
+            "regulatory": 0
+          },
+          "why": "증권사 자체 신용으로 발행, 예금자보호 안 됨",
+          "warnings": []
+        },
+        {
+          "broker": "한국투자증권",
+          "rate_pct": 0.7,
+          "as_of": "2026-07-23",
+          "age_days": 143,
+          "grade": "보통",
+          "source": "그린포스트코리아 2026-07-23 '증권사 실적은 역대급인데…예탁금 이용률 0%대로 뚝'",
+          "refs": [
+            "https://greened.kr/news/articleView.html?idxno=345787"
+          ],
+          "conflict": "CEO스코어데일리 2026-08-12 기사는 28개사 평균 1.13%, 키움·미래에셋 2.0%로 적음 (금액 구간이 다른 것으로 보임). https://www.ceoscoredaily.com/page/view/2026081116173396657",
+          "warnings": [
+            "이용료 자료가 143일 전 기사라 지금과 다를 수 있음",
+            "다른 기사와 숫자가 다름 (금액 구간 차이로 보임)"
+          ]
+        }
+      ]
     }
   },
   "state_after": {
@@ -401,7 +443,49 @@
         ]
       },
       "exp": 3.0,
-      "monthly_krw": 17014
+      "monthly_krw": 17014,
+      "evidence": [
+        {
+          "id": "cma_note",
+          "name": "증권사 CMA 발행어음형",
+          "rate_pct": 3.1,
+          "as_of": "2026-12-02",
+          "age_days": 11,
+          "status": "news",
+          "grade": "보통",
+          "source": "한국투자증권 CMA·수시형 발행어음 2.85%→3.10% (EBN 2026-12-02)",
+          "refs": [
+            "https://www.tossbank.com/articles/cma",
+            "https://www.ebn.co.kr/news/articleView.html?idxno=1733692"
+          ],
+          "risk_scores": {
+            "contract": 0,
+            "counterparty": 1,
+            "peg": 0,
+            "market": 0,
+            "liquidity": 0,
+            "regulatory": 0
+          },
+          "why": "증권사 자체 신용으로 발행, 예금자보호 안 됨",
+          "warnings": []
+        },
+        {
+          "broker": "한국투자증권",
+          "rate_pct": 0.7,
+          "as_of": "2026-07-23",
+          "age_days": 143,
+          "grade": "보통",
+          "source": "그린포스트코리아 2026-07-23 '증권사 실적은 역대급인데…예탁금 이용률 0%대로 뚝'",
+          "refs": [
+            "https://greened.kr/news/articleView.html?idxno=345787"
+          ],
+          "conflict": "CEO스코어데일리 2026-08-12 기사는 28개사 평균 1.13%, 키움·미래에셋 2.0%로 적음 (금액 구간이 다른 것으로 보임). https://www.ceoscoredaily.com/page/view/2026081116173396657",
+          "warnings": [
+            "이용료 자료가 143일 전 기사라 지금과 다를 수 있음",
+            "다른 기사와 숫자가 다름 (금액 구간 차이로 보임)"
+          ]
+        }
+      ]
     },
     "declined": {},
     "position": null

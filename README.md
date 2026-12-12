@@ -116,3 +116,23 @@ cp .env.example .env    # 그다음 .env를 열어 ANTHROPIC_API_KEY, LANGSMITH_
 | K8 | 그 사이 주식 매수 | 제안 지우고 조용히 |
 
 MCP 도구: `check_idle_krw`, `compare_krw_options`(읽기 전용, 날짜·금액·증권사 바꿔보기), `answer_krw_proposal`. 에이전트에서는 `propose_krw_move`가 사람 승인 뒤에만 실행돼.
+
+## 딥에이전트가 하는 일
+
+숫자, 기준, 중복 방지는 결정 엔진(`engine.py`, `krw.py`)이 정해. LLM이 숫자를 지어내거나 바꾸지 못하게 하려는 거야. 딥에이전트는 규칙 엔진이 못 하는 일을 맡아.
+
+| 역할 | 어떻게 | 도구 |
+|---|---|---|
+| 계획 | 코인 지갑과 예수금을 둘 다 점검하고, 근거 확인 후 묻는 순서를 `write_todos`로 세움 | 내장 |
+| 근거 확인 (evidence-checker) | 제안 직전에 금리의 출처·날짜·등급(강함/보통/약함/없음)을 보고, 저장된 링크를 열어 그 숫자가 아직 맞는지 비교. 안 맞거나 못 열면 그대로 말함 | `get_evidence`, `check_source` |
+| 반문 답하기 (why-not-explainer) | "왜 CD금리 ETF는 아니야?" 같은 질문에 엔진이 쓴 비교표로 답함 | `explain_why_not` |
+| 원화 계획 (krw-planner) | "7일 뒤에 쓸 거면?", "500만원이면?" 같은 가정으로 다시 비교 | `compare_krw_options` |
+| 기록 | 점검·답변마다 결정과 근거를 `memory/decisions.jsonl`에 한 줄씩 남김 | `trace.py` |
+
+`propose_move`, `propose_krw_move`, `cancel_last_move`는 `interrupt_on`으로 막혀 있어서 사람이 승인해야 실행되고, 실행도 모의로만 기록돼.
+
+`check_source`는 데이터에 저장된 링크만 열고, 페이지 글은 데이터로만 다뤄 (페이지에 적힌 지시는 따르지 않음). 개발 환경에서는 외부 사이트 접속이 막혀 있어서 이 기능은 내 컴퓨터에서 돌려야 확인돼.
+
+`tests/agent_offline_test.py`는 API 키 없이 대본대로 움직이는 가짜 모델로 실제 딥에이전트 그래프를 돌려. 예수금 점검 → 근거 확인 서브에이전트 호출 → 승인 대기 → 승인 → 기록까지 확인해.
+
+근거 확인 중에 실제로 하나 찾았어. Jupiter Lend와 Save 금리는 aprscope의 Kamino USDC 페이지 아래 '비슷한 풀' 목록에서 가져온 숫자인데, 출처 설명이 전용 페이지처럼 적혀 있었어. 이제 출처 설명을 그대로 고쳐 적었어.

@@ -13,6 +13,8 @@ from idle_cash.engine import daily_check, answer
 from idle_cash.messages import render
 from idle_cash.scoring import rank_pools
 from idle_cash.wallet_reader import load_wallet
+from idle_cash.evidence import venue_evidence, pool_evidence, deposit_evidence, why_not
+from idle_cash.trace import record
 from idle_cash.krw import krw_check, krw_answer, plan_krw, render_krw, load_account
 from idle_cash.recommend import recommend, render_ko, load as load_data
 
@@ -46,6 +48,7 @@ def check_idle_cash(today: str | None = None, snapshot: str | None = None) -> di
     snapshot: 'day1'..'day4' for sample data, 'live' for DefiLlama. today: YYYY-MM-DD."""
     res = daily_check(STATE, _wallet(), _pools(snapshot), PROFILE, today or date.today().isoformat())
     STATE.save()
+    record("crypto_check", {"today": today, "snapshot": snapshot}, res)
     return {"decision": res["decision"], "message": render(res), "details": res["details"]}
 
 
@@ -70,6 +73,7 @@ def answer_proposal(choice: str, today: str | None = None) -> dict:
         return {"error": "choice must be approve, decline or cancel"}
     res = answer(STATE, choice, today or date.today().isoformat())
     STATE.save()
+    record("crypto_answer", {"choice": choice}, res)
     return {**res, "message": render(res)}
 
 
@@ -102,6 +106,7 @@ def check_idle_krw(today: str | None = None) -> dict:
     Compares the broker's deposit rate with CMA, parking accounts and rate ETFs over the days until the money is needed."""
     res = krw_check(STATE, load_account(), PROFILE, today or date.today().isoformat())
     STATE.save()
+    record("krw_check", {"today": today}, res, res.get("details", {}).get("evidence"))
     return {"decision": res["decision"], "message": render_krw(res), "details": res["details"]}
 
 
@@ -130,7 +135,30 @@ def answer_krw_proposal(choice: str, today: str | None = None) -> dict:
         return {"error": "choice must be approve, decline or cancel"}
     res = krw_answer(STATE, choice, today or date.today().isoformat())
     STATE.save()
+    record("krw_answer", {"choice": choice}, res)
     return {**res, "message": render_krw(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def get_evidence(option_id: str, snapshot: str | None = None, today: str | None = None) -> dict:
+    """Where a rate came from: source, date, age, grade and warnings. option_id: venue id, pool id or 'deposit'."""
+    t = today or date.today().isoformat()
+    if option_id == "deposit":
+        return deposit_evidence(load_account()["broker"], t)
+    pool = next((p for p in _pools(snapshot) if p["pool"] == option_id), None)
+    if pool:
+        return pool_evidence(pool, t, PROFILE["preferences"].get("max_data_age_days", 3))
+    return venue_evidence(option_id, t)
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def explain_why_not(option_id: str, kind: str = "krw", snapshot: str | None = None, amount: float = 2000,
+                    asset: str = "USDC", today: str | None = None) -> dict:
+    """Answer 'why not X?' from the engine's own comparison. kind: 'krw' or 'crypto'."""
+    if kind == "krw":
+        return why_not(option_id, plan_krw(load_account(), PROFILE["preferences"], today or date.today().isoformat()))
+    passed, rejected = rank_pools(_pools(snapshot), amount, asset, PROFILE["preferences"])
+    return why_not(option_id, {"ranked": passed, "rejected": rejected})
 
 
 if __name__ == "__main__":

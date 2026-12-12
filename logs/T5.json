@@ -23,7 +23,7 @@
         "symbol": "USDC",
         "chain": "solana",
         "bridge_cost_usd": 0.0,
-        "source": "aprscope.com: Jupiter Lend USDC 3.23%, TVL $452.32M",
+        "source": "aprscope.com Kamino USDC 페이지 아래 '비슷한 풀' 목록: Jupiter Lend USDC 3.23%, TVL $452.32M (Jupiter 전용 페이지 아님)",
         "as_of": "2026-12-11",
         "apy_base": 3.23,
         "apy_reward_not_counted": 0.0,
@@ -66,7 +66,7 @@
           "headline_apy": 5.27,
           "reasons": [
             "허용 안 한 자산 SUSDE",
-            "풀 규모 $0.0M (기준 $50M 이상)"
+            "풀 규모 확인 안 됨 (기준 $50M 이상)"
           ]
         },
         {
@@ -97,7 +97,7 @@
         "symbol": "USDC",
         "chain": "solana",
         "bridge_cost_usd": 0.0,
-        "source": "aprscope.com: Jupiter Lend USDC 3.23%, TVL $452.32M",
+        "source": "aprscope.com Kamino USDC 페이지 아래 '비슷한 풀' 목록: Jupiter Lend USDC 3.23%, TVL $452.32M (Jupiter 전용 페이지 아님)",
         "as_of": "2026-12-11",
         "apy_base": 3.23,
         "apy_reward_not_counted": 0.0,
@@ -140,7 +140,7 @@
           "headline_apy": 5.27,
           "reasons": [
             "허용 안 한 자산 SUSDE",
-            "풀 규모 $0.0M (기준 $50M 이상)"
+            "풀 규모 확인 안 됨 (기준 $50M 이상)"
           ]
         },
         {
