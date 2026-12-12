@@ -21,13 +21,13 @@ MCP 서버로 만들어서 Claude(커스텀 커넥터)나 ChatGPT(개발자 모�
 | apy_status | 뜻 | 개수 |
 |---|---|---|
 | official | 운영사 공식 화면 | 1 |
-| data | 독립 데이터 사이트(aavescan, rwa.xyz, aprscope, 한경 데이터센터 등) | 7 |
-| news | 날짜 있는 기사 | 3 |
-| secondary | 공식 수치를 옮긴 정리 글 | 5 |
-| estimate | 실제 수치로 계산(예: CD 3.42% − ETF 총보수 0.02%) | 2 |
-| unconfirmed | 최근 수치를 못 찾음 → **추천에서 뺌** | 5 |
+| data | 독립 데이터 사이트(aavescan, rwa.xyz, aprscope 등) | 6 |
+| news | 날짜 있는 기사 | 2 |
+| secondary | 공식 수치를 옮긴 정리 글 | 3 |
+| estimate | 실제 수치로 계산한 값 | 0 |
+| unconfirmed | 최근 수치를 못 찾음 → **추천에서 뺌** | 4 |
 
-수치를 못 찾은 곳: 머니마켓 ETF, 스테이블 LP, 해외 거래소 예치, 리스테이킹(ether.fi가 2026년 EigenLayer에서 거의 철수), Kamino USDC(사이트 안에서 수치가 엇갈림). 추측한 금리로는 추천하지 않는다.
+수치를 못 찾은 곳: 스테이블 LP, 해외 거래소 예치, 리스테이킹(ether.fi가 2026년 EigenLayer에서 거의 철수), Kamino USDC(사이트 안에서 수치가 엇갈림). 추측한 금리로는 추천하지 않는다.
 
 ## 위험 성향 + 목표 수익률로 추천 (idle_cash/recommend.py)
 1. 사용자가 위험 단계(1 안정 ~ 5 공격)와 목표 기대수익률, 맡길 기간을 고른다.
