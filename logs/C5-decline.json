@@ -1,0 +1,27 @@
+{
+  "step": "C5-decline",
+  "today": "2026-12-12",
+  "event": "coin_answer",
+  "story": null,
+  "settings_changed": null,
+  "expected": "hold",
+  "got": "hold",
+  "pass": true,
+  "message_to_user": "알겠어, 그대로 둘게. 확실히 나아지기 전엔 같은 제안 다시 안 할게.",
+  "result": {
+    "decision": "hold",
+    "declined": "coin:SOL->orca_sol_usdc_lp"
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {
+      "coin:SOL->orca_sol_usdc_lp": {
+        "gain": 47.11,
+        "date": "2026-12-12"
+      }
+    },
+    "positions": {},
+    "noted": {},
+    "history": []
+  }
+}

@@ -241,6 +241,154 @@
    "event": "daily_check",
    "expect": "silent",
    "story": "Still old data. Already said so; stay quiet."
+  },
+  {
+   "id": "C1",
+   "reset": true,
+   "today": "2026-12-12",
+   "event": "coin_check",
+   "snapshot": "day1",
+   "expect": "propose",
+   "story": "SOL 40 has sat idle 7 days. JitoSOL 5.05% (solanacompass) wins; SOL unstakes in about a day so no swap cost. Volatile SOL-USDC pool is skipped: it would turn half the SOL into USDC."
+  },
+  {
+   "id": "C1-approve",
+   "today": "2026-12-12",
+   "event": "coin_answer",
+   "answer": "approve",
+   "expect": "paper_executed"
+  },
+  {
+   "id": "C2",
+   "today": "2026-12-12",
+   "event": "coin_check",
+   "snapshot": "day1",
+   "expect": "propose",
+   "story": "ETH 1.5 idle 11 days. Lido 2.95% (official 7-day average). Unstaking takes 1-5 days, longer than the 3-day cash need, so the exit is priced as an instant swap. Clears the $3/month bar just barely; Aave ETH lending ($1.38) does not."
+  },
+  {
+   "id": "C2-decline",
+   "today": "2026-12-12",
+   "event": "coin_answer",
+   "answer": "decline",
+   "expect": "hold"
+  },
+  {
+   "id": "C3",
+   "today": "2026-12-13",
+   "event": "coin_check",
+   "snapshot": "day1",
+   "expect": "silent",
+   "story": "Next day: SOL is placed and the ETH proposal was declined, nothing got better, so the agent stays quiet."
+  },
+  {
+   "id": "C4",
+   "today": "2026-12-20",
+   "event": "coin_check",
+   "snapshot": "day1",
+   "expect": "stale",
+   "story": "A week later the stored rates are too old to act on: the agent says so once."
+  },
+  {
+   "id": "C4b",
+   "today": "2026-12-20",
+   "event": "coin_check",
+   "snapshot": "day1",
+   "expect": "silent",
+   "story": "Same stale data again: no repeat message."
+  },
+  {
+   "id": "C5",
+   "reset": true,
+   "today": "2026-12-12",
+   "event": "coin_check",
+   "snapshot": "day1",
+   "expect": "propose",
+   "prefs": {
+    "allow_exposure_change": true,
+    "risk_level": 4,
+    "max_expected_move_pct": 3
+   },
+   "story": "An aggressive user allows half the SOL to become USDC and expects SOL to move only 3% in a month. The SOL-USDC pool (lowest sourced fee rate 26.3%) breaks even up to +4.28%, so it is proposed, with the loss table."
+  },
+  {
+   "id": "C5-decline",
+   "today": "2026-12-12",
+   "event": "coin_answer",
+   "answer": "decline",
+   "expect": "hold"
+  },
+  {
+   "id": "C6",
+   "reset": true,
+   "today": "2026-12-12",
+   "event": "coin_check",
+   "snapshot": "day1",
+   "expect": "propose",
+   "prefs": {
+    "allow_exposure_change": true,
+    "risk_level": 4,
+    "max_expected_move_pct": 20
+   },
+   "story": "Same aggressive user but expecting a 20% move: the pool would earn $190 less than holding SOL if SOL rose 20%, so JitoSOL is proposed and the pool is listed as rejected with that reason."
+  },
+  {
+   "id": "C7",
+   "today": "2026-12-13",
+   "event": "coin_check",
+   "snapshot": "day1",
+   "wallet": {
+    "note": "Sample wallet for the demo. Not a real address. Set SOLANA_ADDRESS / EVM_ADDRESS in .env to read a real wallet (read-only).",
+    "balances": [
+     {
+      "asset": "USDC",
+      "chain": "solana",
+      "amount": 2300.0,
+      "idle_since": "2026-12-05",
+      "location": "wallet"
+     },
+     {
+      "asset": "SOL",
+      "chain": "solana",
+      "amount": 0.5,
+      "idle_since": "2026-12-05",
+      "location": "wallet"
+     },
+     {
+      "asset": "ETH",
+      "chain": "ethereum",
+      "amount": 1.5,
+      "idle_since": "2026-12-01",
+      "location": "wallet"
+     }
+    ],
+    "positions": []
+   },
+   "expect": "propose",
+   "story": "The user moved the SOL themselves before answering. The pending SOL question is dropped quietly and the ETH proposal comes next."
+  },
+  {
+   "id": "C8",
+   "reset": true,
+   "today": "2026-12-12",
+   "event": "coin_check",
+   "snapshot": "day1",
+   "wallet": {
+    "balances": [
+     {
+      "asset": "ETH",
+      "chain": "ethereum",
+      "amount": 1.5,
+      "idle_since": "2026-12-01",
+      "location": "wallet"
+     }
+    ]
+   },
+   "prefs": {
+    "need_cash_within_days": 7
+   },
+   "expect": "propose",
+   "story": "A user who can wait a week for cash: Lido exit is priced as normal unstaking (no swap cost), so the monthly gain rises from $3.09 to about $4.15."
   }
  ]
 }

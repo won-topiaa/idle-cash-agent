@@ -2,74 +2,254 @@
  "note": "Places to earn on SOL and ETH without selling them (unless the option says it changes exposure). Real dated data, not live. Retrieved 2026-12-12. Assumptions are marked in each option's 'assumed' list.",
  "as_of": "2026-12-12",
  "prices_usd": {
-  "SOL": {"price": 57.89, "as_of": "2026-12-12", "source": "coingecko.com/en/coins/solana (retrieved 2026-12-12 12:59 UTC, no timestamp on page)"},
-  "ETH": {"price": 1465.92, "as_of": "2026-12-12", "source": "dexscreener.com Uniswap v3 WETH/USDC pool price (retrieved 2026-12-12)"}
+  "SOL": {
+   "price": 57.89,
+   "as_of": "2026-12-12",
+   "source": "coingecko.com/en/coins/solana (retrieved 2026-12-12 12:59 UTC, no timestamp on page)"
+  },
+  "ETH": {
+   "price": 1465.92,
+   "as_of": "2026-12-12",
+   "source": "dexscreener.com Uniswap v3 WETH/USDC pool price (retrieved 2026-12-12)"
+  }
  },
- "tx_cost_usd": {"solana": 0.01, "ethereum": 0.5},
+ "tx_cost_usd": {
+  "solana": 0.01,
+  "ethereum": 0.5
+ },
  "tx_cost_note": "Network fee per transaction is an assumption, not checked (same as the stablecoin pools).",
  "unstake": {
-  "SOL": {"days": 1, "source": "solanacompass.com (2026-11-23): epoch about a day since Oct 2026, last full epoch 26 hours; older guides say 2-3 days", "refs": ["https://solanacompass.com/staking/how-to-instantly-unstake-withdraw-sol-from-solana-staking"]},
-  "ETH": {"days": 5, "source": "help.lido.fi (2024-04-19): stETH withdrawal 1-5 days under normal conditions, longer when the exit queue is long", "refs": ["https://help.lido.fi/en/articles/7858315-how-long-does-an-ethereum-withdrawal-take"]}
+  "SOL": {
+   "days": 1,
+   "source": "solanacompass.com (2026-11-23): epoch about a day since Oct 2026, last full epoch 26 hours; older guides say 2-3 days",
+   "refs": [
+    "https://solanacompass.com/staking/how-to-instantly-unstake-withdraw-sol-from-solana-staking"
+   ]
+  },
+  "ETH": {
+   "days": 5,
+   "source": "help.lido.fi (2024-04-19): stETH withdrawal 1-5 days under normal conditions, longer when the exit queue is long",
+   "refs": [
+    "https://help.lido.fi/en/articles/7858315-how-long-does-an-ethereum-withdrawal-take"
+   ]
+  }
  },
  "options": [
-  {"id": "jitosol", "coin": "SOL", "chain": "solana", "kind": "lst", "name": "JitoSOL (유동성 스테이킹)",
-   "apy": 5.05, "apy_as_of": "2026-12-12", "apy_status": "data",
+  {
+   "id": "jitosol",
+   "coin": "SOL",
+   "chain": "solana",
+   "kind": "lst",
+   "name": "JitoSOL (유동성 스테이킹)",
+   "apy": 5.05,
+   "apy_as_of": "2026-12-12",
+   "apy_status": "data",
    "source": "solanacompass Jito stake pool page: APY 5.05% (10-epoch realised, epoch 1112), 9,996,833.5 SOL staked, deposit fee 0%, SOL withdrawal fee 0.10%",
-   "refs": ["https://solanacompass.com/stake-pools/Jito4APyf642JPZPx3hGc6WWJ8zPKtRbRs4P815Awbb"],
-   "tvl_usd": 578700000, "tvl_note": "9,996,833.5 SOL x $57.89",
-   "entry_cost_pct": 0.0, "exit_instant_cost_pct": 0.10, "exit_wait_days": 1, "exit_wait_cost_pct": 0.0,
-   "exposure_kept": 1.0, "txs": 2, "assumed": [],
-   "risks": ["스마트컨트랙트", "급락장에서 JitoSOL이 SOL보다 싸게 거래될 수 있음"]},
-  {"id": "kamino_sol_lend", "coin": "SOL", "chain": "solana", "kind": "lending", "name": "Kamino Lend SOL 예치",
-   "apy": 2.93, "apy_as_of": "2026-12-12", "apy_status": "secondary",
+   "refs": [
+    "https://solanacompass.com/stake-pools/Jito4APyf642JPZPx3hGc6WWJ8zPKtRbRs4P815Awbb"
+   ],
+   "tvl_usd": 578700000,
+   "tvl_note": "9,996,833.5 SOL x $57.89",
+   "entry_cost_pct": 0.0,
+   "exit_instant_cost_pct": 0.1,
+   "exit_wait_days": 1,
+   "exit_wait_cost_pct": 0.0,
+   "exposure_kept": 1.0,
+   "txs": 2,
+   "assumed": [],
+   "risks": [
+    "스마트컨트랙트",
+    "급락장에서 JitoSOL이 SOL보다 싸게 거래될 수 있음"
+   ]
+  },
+  {
+   "id": "kamino_sol_lend",
+   "coin": "SOL",
+   "chain": "solana",
+   "kind": "lending",
+   "name": "Kamino Lend SOL 예치",
+   "apy": 2.93,
+   "apy_as_of": "2026-12-12",
+   "apy_status": "secondary",
    "source": "madeonsol.com lending table (data from DeFiLlama, retrieved 2026-12-12): largest Kamino SOL market 2.93%, TVL $29.45M; smaller markets 3.2-5.0%",
-   "refs": ["https://madeonsol.com/yields/lending"],
-   "tvl_usd": 29450000, "entry_cost_pct": 0.0, "exit_instant_cost_pct": 0.0, "exit_wait_days": 0, "exit_wait_cost_pct": 0.0,
-   "exposure_kept": 1.0, "txs": 2, "assumed": [],
-   "risks": ["스마트컨트랙트", "빌려간 비율이 높으면 바로 못 뺄 수 있음"]},
-  {"id": "orca_sol_jitosol_lp", "coin": "SOL", "chain": "solana", "kind": "lp_correlated", "name": "Orca SOL-JitoSOL 풀",
-   "apy": 0.97, "apy_as_of": "2026-12-12", "apy_status": "secondary",
+   "refs": [
+    "https://madeonsol.com/yields/lending"
+   ],
+   "tvl_usd": 29450000,
+   "entry_cost_pct": 0.0,
+   "exit_instant_cost_pct": 0.0,
+   "exit_wait_days": 0,
+   "exit_wait_cost_pct": 0.0,
+   "exposure_kept": 1.0,
+   "txs": 2,
+   "assumed": [],
+   "risks": [
+    "스마트컨트랙트",
+    "빌려간 비율이 높으면 바로 못 뺄 수 있음"
+   ]
+  },
+  {
+   "id": "orca_sol_jitosol_lp",
+   "coin": "SOL",
+   "chain": "solana",
+   "kind": "lp_correlated",
+   "name": "Orca SOL-JitoSOL 풀",
+   "apy": 0.97,
+   "apy_as_of": "2026-12-12",
+   "apy_status": "secondary",
    "source": "wealthville.net Orca whirlpool list (retrieved 2026-12-12): SOL-JitoSOL TVL $2.72M, 24h volume $674.60K, APR 0.97%",
-   "refs": ["https://wealthville.net/pools/protocol/orca-whirlpool"],
-   "half_earns": "jitosol", "tvl_usd": 2720000,
-   "entry_cost_pct": 0.0, "exit_instant_cost_pct": 0.05, "exit_wait_days": 0, "exit_wait_cost_pct": 0.05,
-   "exposure_kept": 1.0, "txs": 3, "assumed": ["나올 때 JitoSOL 절반을 SOL로 바꾸는 비용 0.10%의 절반(0.05%)"],
-   "risks": ["JitoSOL과 SOL 가격이 벌어지면 작은 손실", "스마트컨트랙트"]},
-  {"id": "orca_sol_usdc_lp", "coin": "SOL", "chain": "solana", "kind": "lp_volatile", "name": "Orca SOL-USDC 풀",
-   "apy": 79.02, "apy_as_of": "2026-12-12", "apy_status": "secondary",
-   "apy_history": [{"apy": 26.3, "as_of": "2026-08-18", "source": "wealthville article: SOL-USDC whirlpool 26.3% fee APR to active-range LPs, TVL $25.87M"}],
+   "refs": [
+    "https://wealthville.net/pools/protocol/orca-whirlpool"
+   ],
+   "half_earns": "jitosol",
+   "tvl_usd": 2720000,
+   "entry_cost_pct": 0.0,
+   "exit_instant_cost_pct": 0.05,
+   "exit_wait_days": 0,
+   "exit_wait_cost_pct": 0.05,
+   "exposure_kept": 1.0,
+   "txs": 3,
+   "assumed": [
+    "나올 때 JitoSOL 절반을 SOL로 바꾸는 비용 0.10%의 절반(0.05%)"
+   ],
+   "risks": [
+    "JitoSOL과 SOL 가격이 벌어지면 작은 손실",
+    "스마트컨트랙트"
+   ]
+  },
+  {
+   "id": "orca_sol_usdc_lp",
+   "coin": "SOL",
+   "chain": "solana",
+   "kind": "lp_volatile",
+   "name": "Orca SOL-USDC 풀",
+   "apy": 79.02,
+   "apy_as_of": "2026-12-12",
+   "apy_status": "secondary",
+   "apy_history": [
+    {
+     "apy": 26.3,
+     "as_of": "2026-08-18",
+     "source": "wealthville article: SOL-USDC whirlpool 26.3% fee APR to active-range LPs, TVL $25.87M"
+    }
+   ],
    "source": "wealthville.net Orca whirlpool list (retrieved 2026-12-12): SOL-USDC TVL $13.86M, 24h volume $55.63M, APR 79.02% (fee and reward not split)",
-   "refs": ["https://wealthville.net/pools/protocol/orca-whirlpool", "https://wealthville.net/orca-whirlpool-fees-sol-usdc-cbbtc"],
-   "tvl_usd": 13860000, "entry_cost_pct": 0.05, "exit_instant_cost_pct": 0.05, "exit_wait_days": 0, "exit_wait_cost_pct": 0.05,
-   "exposure_kept": 0.5, "txs": 3, "concentrated": true,
-   "assumed": ["SOL 절반을 USDC로 바꾸는 비용 0.05% (풀 수수료 구간 확인 안 함)"],
-   "risks": ["SOL 절반이 USDC가 됨", "가격이 움직이면 비영구적 손실", "좁은 구간 포지션은 수수료도 손실도 커짐"]},
-  {"id": "lido_steth", "coin": "ETH", "chain": "ethereum", "kind": "lst", "name": "Lido stETH (유동성 스테이킹)",
-   "apy": 2.95, "apy_as_of": "2026-12-11", "apy_status": "official",
+   "refs": [
+    "https://wealthville.net/pools/protocol/orca-whirlpool",
+    "https://wealthville.net/orca-whirlpool-fees-sol-usdc-cbbtc"
+   ],
+   "tvl_usd": 13860000,
+   "entry_cost_pct": 0.05,
+   "exit_instant_cost_pct": 0.05,
+   "exit_wait_days": 0,
+   "exit_wait_cost_pct": 0.05,
+   "exposure_kept": 0.5,
+   "txs": 3,
+   "concentrated": true,
+   "assumed": [
+    "SOL 절반을 USDC로 바꾸는 비용 0.05% (풀 수수료 구간 확인 안 함)"
+   ],
+   "risks": [
+    "SOL 절반이 USDC가 됨",
+    "가격이 움직이면 비영구적 손실",
+    "좁은 구간 포지션은 수수료도 손실도 커짐"
+   ]
+  },
+  {
+   "id": "lido_steth",
+   "coin": "ETH",
+   "chain": "ethereum",
+   "kind": "lst",
+   "name": "Lido stETH (유동성 스테이킹)",
+   "apy": 2.95,
+   "apy_as_of": "2026-12-11",
+   "apy_status": "official",
    "source": "eth-api.lido.fi stETH APR: 7-day average 2.95%, latest daily 2.28% (2026-12-11 12:22 UTC)",
-   "refs": ["https://eth-api.lido.fi/v1/protocol/steth/apr/sma"],
-   "tvl_usd": 15870000000, "tvl_note": "wealthville EVM list (retrieved 2026-11-30): Lido stETH $15.87B",
-   "entry_cost_pct": 0.0, "exit_instant_cost_pct": 0.05, "exit_wait_days": 5, "exit_wait_cost_pct": 0.0,
-   "exposure_kept": 1.0, "txs": 2, "assumed": ["stETH를 바로 ETH로 바꾸는 비용 0.05% (확인 안 함)"],
-   "risks": ["스마트컨트랙트", "출금 대기열이 길면 5일보다 오래 걸림"]},
-  {"id": "aave_weth_lend", "coin": "ETH", "chain": "ethereum", "kind": "lending", "name": "Aave v3 ETH 예치",
-   "apy": 1.36, "apy_as_of": "2026-12-12", "apy_status": "data",
+   "refs": [
+    "https://eth-api.lido.fi/v1/protocol/steth/apr/sma"
+   ],
+   "tvl_usd": 15870000000,
+   "tvl_note": "wealthville EVM list (retrieved 2026-11-30): Lido stETH $15.87B",
+   "entry_cost_pct": 0.0,
+   "exit_instant_cost_pct": 0.05,
+   "exit_wait_days": 5,
+   "exit_wait_cost_pct": 0.0,
+   "exposure_kept": 1.0,
+   "txs": 2,
+   "assumed": [],
+   "risks": [
+    "스마트컨트랙트",
+    "출금 대기열이 길면 5일보다 오래 걸림"
+   ],
+   "assumed_if_instant_exit": [
+    "stETH를 바로 ETH로 바꾸는 비용 0.05% (확인 안 함)"
+   ]
+  },
+  {
+   "id": "aave_weth_lend",
+   "coin": "ETH",
+   "chain": "ethereum",
+   "kind": "lending",
+   "name": "Aave v3 ETH 예치",
+   "apy": 1.36,
+   "apy_as_of": "2026-12-12",
+   "apy_status": "data",
    "source": "aavescan ethereum-v3 WETH: supply APR 1.36%, deposits $3.30B (2.25M WETH), utilization 82.66% (snapshot 2026-12-12)",
-   "refs": ["https://aavescan.com/ethereum-v3/weth"],
-   "tvl_usd": 3300000000, "entry_cost_pct": 0.0, "exit_instant_cost_pct": 0.0, "exit_wait_days": 0, "exit_wait_cost_pct": 0.0,
-   "exposure_kept": 1.0, "txs": 2, "assumed": [],
-   "risks": ["스마트컨트랙트", "빌려간 비율이 높으면 바로 못 뺄 수 있음"]},
-  {"id": "uni_eth_usdc_lp", "coin": "ETH", "chain": "ethereum", "kind": "lp_volatile", "name": "Uniswap v3 ETH-USDC 풀 (0.05%)",
-   "apy": 6.81, "apy_as_of": "2026-12-12", "apy_status": "estimate",
+   "refs": [
+    "https://aavescan.com/ethereum-v3/weth"
+   ],
+   "tvl_usd": 3300000000,
+   "entry_cost_pct": 0.0,
+   "exit_instant_cost_pct": 0.0,
+   "exit_wait_days": 0,
+   "exit_wait_cost_pct": 0.0,
+   "exposure_kept": 1.0,
+   "txs": 2,
+   "assumed": [],
+   "risks": [
+    "스마트컨트랙트",
+    "빌려간 비율이 높으면 바로 못 뺄 수 있음"
+   ]
+  },
+  {
+   "id": "uni_eth_usdc_lp",
+   "coin": "ETH",
+   "chain": "ethereum",
+   "kind": "lp_volatile",
+   "name": "Uniswap v3 ETH-USDC 풀 (0.05%)",
+   "apy": 6.81,
+   "apy_as_of": "2026-12-12",
+   "apy_status": "estimate",
    "source": "dexscreener (retrieved 2026-12-12): liquidity $55.2M, 24h volume $20.6M. Fee APR = 20.6M x 0.05% x 365 / 55.2M = 6.81%",
-   "refs": ["https://dexscreener.com/ethereum/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"],
-   "tvl_usd": 55200000, "entry_cost_pct": 0.05, "exit_instant_cost_pct": 0.05, "exit_wait_days": 0, "exit_wait_cost_pct": 0.05,
-   "exposure_kept": 0.5, "txs": 3, "concentrated": true,
-   "assumed": ["하루 거래량으로 1년 수수료를 추정", "ETH 절반을 USDC로 바꾸는 비용 0.05%"],
-   "risks": ["ETH 절반이 USDC가 됨", "가격이 움직이면 비영구적 손실", "좁은 구간 포지션은 수수료도 손실도 커짐"]}
+   "refs": [
+    "https://dexscreener.com/ethereum/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
+   ],
+   "tvl_usd": 55200000,
+   "entry_cost_pct": 0.05,
+   "exit_instant_cost_pct": 0.05,
+   "exit_wait_days": 0,
+   "exit_wait_cost_pct": 0.05,
+   "exposure_kept": 0.5,
+   "txs": 3,
+   "concentrated": true,
+   "assumed": [
+    "하루 거래량으로 1년 수수료를 추정",
+    "ETH 절반을 USDC로 바꾸는 비용 0.05%"
+   ],
+   "risks": [
+    "ETH 절반이 USDC가 됨",
+    "가격이 움직이면 비영구적 손실",
+    "좁은 구간 포지션은 수수료도 손실도 커짐"
+   ]
+  }
  ],
  "not_used": [
-  {"id": "aave_wsteth_lend", "why": "aavescan (2026-12-12): Aave에 stETH(wstETH)를 맡겨도 예치 이자 0.00% (빌려가는 사람이 거의 없음, 사용률 0.18%). stETH 위에 얹어도 더 받는 게 없음",
-   "refs": ["https://aavescan.com/ethereum-v3/wsteth"]}
+  {
+   "id": "aave_wsteth_lend",
+   "why": "aavescan (2026-12-12): Aave에 stETH(wstETH)를 맡겨도 예치 이자 0.00% (빌려가는 사람이 거의 없음, 사용률 0.18%). stETH 위에 얹어도 더 받는 게 없음",
+   "refs": [
+    "https://aavescan.com/ethereum-v3/wsteth"
+   ]
+  }
  ]
 }

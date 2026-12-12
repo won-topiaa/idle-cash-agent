@@ -52,8 +52,8 @@ def table(value_usd: float, apy_pct: float, days: int, moves=(-30, -20, -10, 0, 
 
 def explain(coin: str, apy_pct: float, days: int, expected_move_pct: float | None = None) -> str:
     b = break_even(apy_pct, days)
-    s = (f"{coin} 가격이 {days}일 안에 {b['vs_coin_up_pct']}% 넘게 오르면, 풀에 넣는 것보다 {coin} 그대로 들고 있는 게 나아요. "
-         f"반대로 떨어지면 절반이 USDC라 덜 잃지만, 그건 코인을 절반 판 것과 같아요.")
+    s = (f"{coin} 가격이 {days}일 안에 {b['vs_coin_up_pct']}% 넘게 오르면, 풀에 넣는 것보다 {coin} 그대로 들고 있는 게 나아. "
+         f"반대로 떨어지면 절반이 USDC라 덜 잃지만, 그건 코인을 절반 판 것과 같아.")
     if expected_move_pct is not None:
-        s += f" 설정한 예상 변동폭은 ±{expected_move_pct}%예요."
-    return s + " 좁은 구간 풀은 실제 손실이 이 계산보다 커요."
+        s += f" 설정한 예상 변동폭은 ±{expected_move_pct}%야."
+    return s + " 좁은 구간 풀은 실제 손실이 이 계산보다 커."

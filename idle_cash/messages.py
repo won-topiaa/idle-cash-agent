@@ -38,3 +38,44 @@ def render(decision: dict) -> str | None:
     if d == "hold":
         return "알겠어, 그대로 둘게. 지금보다 확실히 나아지기 전엔 같은 제안 다시 안 할게."
     return None  # silent
+
+
+def render_coin(r: dict) -> str | None:
+    """Korean message for idle-coin results (SOL, ETH). Numbers come from coins.py."""
+    d = r["decision"]
+    if d == "propose":
+        p = r["pick"]
+        amt = f"{r['amount']:,.4g}"
+        lines = [f"{r['coin']} {amt}개가 {r['idle_days']}일째 지갑에서 놀고 있어 "
+                 f"(바로 쓸 {r['kept_in_wallet']:g}개는 남겨둘게). {p['name']}에 넣으면 "
+                 f"연 {p['apy']}% ({p['apy_as_of']} 기준), 비용 빼고 한 달 약 ${p['net_usd_per_month']}야. "
+                 f"뺄 때는 {p['exit']}."]
+        if p.get("il"):
+            lines.append(p["il"]["explain"])
+        if r.get("others"):
+            o = r["others"][0]
+            lines.append(f"다음은 {o['name']}인데 한 달 ${o['net_usd_per_month']}로 덜 벌어.")
+        loss = [x for x in r.get("rejected", []) if any("손해" in y for y in x["reasons"])]
+        if loss:
+            from .evidence import josa
+            lines.append(f"{josa(loss[0]['name'])} 안 골랐어: {[y for y in loss[0]['reasons'] if '손해' in y][0]}.")
+        if r.get("also_idle"):
+            a = r["also_idle"][0]
+            lines.append(f"{a['coin']}도 놀고 있는데, 이거 정하고 나서 볼게.")
+        if p.get("assumed"):
+            lines.append("가정한 것: " + "; ".join(p["assumed"]) + ".")
+        lines.append("코인은 그대로 갖고 있는 방식이야. 모의 실행할까?" if p.get("exposure_kept", 1.0) >= 1.0
+                     else "이건 코인 절반이 USDC로 바뀌는 방식이야. 모의 실행할까?")
+        return " ".join(lines)
+    if d == "reject":
+        x = r["rejected"][0]
+        return f"{x['name']}: 연 {x['apy']}%로 높아 보이는데 안 넣었어. {'; '.join(x['reasons'])}."
+    if d == "stale":
+        return f"{r['coin']} 쪽 금리 데이터가 다 오래돼서, 새 데이터가 들어오기 전까지 제안 안 할게."
+    if d == "paper_executed":
+        return f"모의 실행 기록했어: {r['coin']} {r['amount']:,.4g}개를 {r.get('to_name', r['to'])}에. 실제 거래는 없어."
+    if d == "paper_cancelled":
+        return f"모의 실행 취소했어: {r.get('undone_name', r['undone'])}에 넣었던 {r['coin']} 다시 지갑으로 돌렸어. 실제 거래는 없어."
+    if d == "hold":
+        return "알겠어, 그대로 둘게. 확실히 나아지기 전엔 같은 제안 다시 안 할게."
+    return None

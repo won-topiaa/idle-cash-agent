@@ -81,6 +81,39 @@ def why_not(option_id: str, plan: dict) -> dict:
     return {"id": option_id, "answer": "이번 비교에 없는 풀이야."}
 
 
+def coin_evidence(opt: dict, today: str, max_age_days: int = 3) -> dict:
+    """Evidence for a SOL/ETH option from data/coins/*.json."""
+    st, age, warn = opt.get("apy_status", "unconfirmed"), _age(opt.get("apy_as_of"), today), []
+    if age is not None and age > max_age_days:
+        warn.append(f"금리 자료가 {age}일 지남")
+    if st == "estimate":
+        warn.append("공시된 수익률이 아니라 하루 거래량으로 1년치를 추정한 값")
+    if st == "secondary":
+        warn.append("원본이 아니라 다른 사이트가 모아 보여준 숫자")
+    if opt.get("apy_history"):
+        warn.append("수익률이 날마다 크게 달라짐: " + ", ".join(f"{h['apy']}% ({h['as_of']})" for h in opt["apy_history"]))
+    warn += opt.get("assumed", []) + opt.get("assumed_if_instant_exit", [])
+    return {"id": opt["id"], "name": opt["name"], "rate_pct": opt.get("apy"), "as_of": opt.get("apy_as_of"),
+            "age_days": age, "status": st, "grade": GRADE.get(st, "없음"), "source": opt.get("source"),
+            "refs": opt.get("refs", []), "tvl_usd": opt.get("tvl_usd"), "risks": opt.get("risks", []),
+            "warnings": warn}
+
+
+def coin_why_not(option_id: str, ok: list, bad: list) -> dict:
+    """'Why not X?' for SOL/ETH options, from coins.rank output. Numbers come from the ranking."""
+    for r in bad:
+        if r["option"] == option_id:
+            return {"id": option_id, "answer": f"{josa(r['name'])} 기준에 안 맞아서 뺐어: {'; '.join(r['reasons'])}."}
+    for i, r in enumerate(ok):
+        if r["option"] == option_id:
+            if i == 0:
+                return {"id": option_id, "answer": f"{josa(r['name'], '이가')} 지금 1등이야."}
+            b = ok[0]
+            return {"id": option_id, "answer": f"{josa(r['name'])} 비용 빼고 한 달 ${r['net_usd_per_month']}라서 "
+                                               f"1등 {b['name']}(한 달 ${b['net_usd_per_month']})보다 적어."}
+    return {"id": option_id, "answer": "이번 비교에 없는 선택지야."}
+
+
 def fetch_source(venue_or_pool_id: str, ref_index: int = 0, pools: list | None = None, timeout: int = 15) -> dict:
     """Fetch one of the refs already stored for this venue or pool (never any other address) and return its text,
     with the lines that hold a percent sign, so a person or the agent can check the number at the source.
@@ -90,7 +123,7 @@ def fetch_source(venue_or_pool_id: str, ref_index: int = 0, pools: list | None =
     if v:
         refs = v.get("refs", [])
     elif pools:
-        p = next((x for x in pools if x["pool"] == venue_or_pool_id), None)
+        p = next((x for x in pools if x.get("pool", x.get("id")) == venue_or_pool_id), None)
         refs = p.get("refs", []) if p else []
     if not refs or ref_index >= len(refs):
         return {"error": "no such ref"}

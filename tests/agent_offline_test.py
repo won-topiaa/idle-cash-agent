@@ -29,6 +29,13 @@ script = iter([
     AIMessage(content="근거 강함(2026-12-11). 수수료·페그는 가정."),                        # subagent answer
     call("propose_move", {"summary": "USDC 2,000개 Jupiter Lend", "today": "2026-12-10"}, 4),
     AIMessage(content="모의로 옮긴 걸로 기록했어."),
+    # second turn: idle SOL
+    call("run_coin_check", {"today": "2026-12-12"}, 5),
+    call("task", {"description": "jitosol 근거 확인", "subagent_type": "evidence-checker"}, 6),
+    call("get_evidence", {"option_id": "jitosol", "today": "2026-12-12"}, 7),
+    AIMessage(content="근거 강함(2026-12-12, solanacompass)."),
+    call("propose_coin_move", {"summary": "SOL 39.5개 JitoSOL", "today": "2026-12-12"}, 8),
+    AIMessage(content="SOL도 모의로 JitoSOL에 넣었어."),
 ])
 agent = build_agent(model=Scripted(messages=script))
 cfg = {"configurable": {"thread_id": "offline"}}
@@ -41,8 +48,18 @@ print("interrupt:", json.dumps(req, ensure_ascii=False)[:200])
 out = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), cfg)
 last_tool = [m for m in out["messages"] if m.type == "tool"][-1]
 assert "paper_executed" in last_tool.content, last_tool.content
+out = agent.invoke({"messages": [{"role": "user", "content": "SOL이랑 ETH도 봐줘"}]}, cfg)
+assert out.get("__interrupt__"), "propose_coin_move must stop for approval"
+assert [m for m in out["messages"] if m.type == "tool" and m.name == "task"][-1], "evidence-checker not called"
+from idle_cash.agent import get_evidence  # the same tool the subagent called, checked directly
+ev = get_evidence.invoke({"option_id": "jitosol", "today": "2026-12-12"})
+assert "solanacompass" in ev["source"] and ev["grade"] == "강함", ev
+out = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), cfg)
+last_tool = [m for m in out["messages"] if m.type == "tool"][-1]
+assert "paper_executed" in last_tool.content and "jitosol" in last_tool.content, last_tool.content
 rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
-assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer"], rows
+assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer", "coin_check", "coin_answer"], rows
+assert rows[2]["decision"] == "propose" and rows[2]["pick"] == "jitosol" and rows[2]["evidence"], rows[2]
 assert rows[0]["decision"] == "propose" and rows[0]["pick"], rows[0]
 print("trace:", [(r["event"], r["decision"], r["pick"]) for r in rows])
 print("AGENT OFFLINE PASS")

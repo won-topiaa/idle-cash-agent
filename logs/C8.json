@@ -1,0 +1,108 @@
+{
+  "step": "C8",
+  "today": "2026-12-12",
+  "event": "coin_check",
+  "story": "A user who can wait a week for cash: Lido exit is priced as normal unstaking (no swap cost), so the monthly gain rises from $3.09 to about $4.15.",
+  "settings_changed": {
+    "need_cash_within_days": 7
+  },
+  "expected": "propose",
+  "got": "propose",
+  "pass": true,
+  "message_to_user": "ETH 1.45개가 11일째 지갑에서 놀고 있어 (바로 쓸 0.05개는 남겨둘게). Lido stETH (유동성 스테이킹)에 넣으면 연 2.95% (2026-12-11 기준), 비용 빼고 한 달 약 $4.15야. 뺄 때는 언스테이킹 5일. 다음은 Aave v3 ETH 예치인데 한 달 $1.38로 덜 벌어. 코인은 그대로 갖고 있는 방식이야. 모의 실행할까?",
+  "result": {
+    "decision": "propose",
+    "mode": "paper",
+    "coin": "ETH",
+    "amount": 1.45,
+    "kept_in_wallet": 0.05,
+    "idle_days": 11,
+    "pick": {
+      "option": "lido_steth",
+      "name": "Lido stETH (유동성 스테이킹)",
+      "coin": "ETH",
+      "kind": "lst",
+      "apy": 2.95,
+      "apy_status": "official",
+      "apy_as_of": "2026-12-11",
+      "amount": 1.45,
+      "value_usd": 2125.58,
+      "hold_days": 30,
+      "gross_usd": 5.15,
+      "cost_usd": 1.0,
+      "exit": "언스테이킹 5일",
+      "net_usd": 4.15,
+      "net_usd_per_month": 4.15,
+      "net_apy_pct": 2.38,
+      "assumed": [],
+      "exposure_kept": 1.0,
+      "risks": [
+        "스마트컨트랙트",
+        "출금 대기열이 길면 5일보다 오래 걸림"
+      ],
+      "il": null,
+      "ok": true,
+      "reasons": [],
+      "stale": false
+    },
+    "others": [
+      {
+        "option": "aave_weth_lend",
+        "name": "Aave v3 ETH 예치",
+        "coin": "ETH",
+        "kind": "lending",
+        "apy": 1.36,
+        "apy_status": "data",
+        "apy_as_of": "2026-12-12",
+        "amount": 1.45,
+        "value_usd": 2125.58,
+        "hold_days": 30,
+        "gross_usd": 2.38,
+        "cost_usd": 1.0,
+        "exit": "바로 출금",
+        "net_usd": 1.38,
+        "net_usd_per_month": 1.38,
+        "net_apy_pct": 0.79,
+        "assumed": [],
+        "exposure_kept": 1.0,
+        "risks": [
+          "스마트컨트랙트",
+          "빌려간 비율이 높으면 바로 못 뺄 수 있음"
+        ],
+        "il": null,
+        "ok": true,
+        "reasons": [],
+        "stale": false
+      }
+    ],
+    "rejected": [
+      {
+        "option": "uni_eth_usdc_lp",
+        "name": "Uniswap v3 ETH-USDC 풀 (0.05%)",
+        "kind": "lp_volatile",
+        "apy": 6.81,
+        "reasons": [
+          "ETH 절반이 USDC로 바뀜 (코인을 다른 자산으로 바꾸는 건 허용 안 함)"
+        ]
+      }
+    ],
+    "also_idle": [],
+    "notes": [],
+    "key": "coin:ETH->lido_steth"
+  },
+  "state_after": {
+    "pending": {
+      "key": "coin:ETH->lido_steth",
+      "coin": "ETH",
+      "option": "lido_steth",
+      "name": "Lido stETH (유동성 스테이킹)",
+      "amount": 1.45,
+      "gain": 4.15,
+      "date": "2026-12-12"
+    },
+    "declined": {},
+    "positions": {},
+    "noted": {},
+    "history": []
+  }
+}

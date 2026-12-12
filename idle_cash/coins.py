@@ -64,7 +64,7 @@ def evaluate(opt, amount, price, snap, prefs, today, by_id=None):
                 reasons.append(f"변동성 풀은 위험 성향 4 이상에서만 (지금 {prefs.get('risk_level', 3)})")
             if be["vs_coin_up_pct"] < move:
                 reasons.append(f"{opt['coin']} 가격이 {be['vs_coin_up_pct']}% 넘게 오르면 그냥 들고 있는 것보다 손해, "
-                               f"설정한 예상 변동폭 {move}%보다 좁음 (+{move}%일 때 ${-up['lp_minus_coin_usd']:,.0f} 덜 벌어요)")
+                               f"설정한 예상 변동폭 {move}%보다 좁음 (+{move}%일 때 ${-up['lp_minus_coin_usd']:,.0f} 덜 벌어)")
     age = None
     try:
         age = _days(opt["apy_as_of"][:10], today)
@@ -95,7 +95,8 @@ def evaluate(opt, amount, price, snap, prefs, today, by_id=None):
         "exit": f"바로 스왑 ({exit_pct}%)" if slow else (f"언스테이킹 {opt['exit_wait_days']}일" if opt.get("exit_wait_days") else "바로 출금"),
         "net_usd": round(net, 2), "net_usd_per_month": round(net * 30 / hold, 2),
         "net_apy_pct": round(net / value * 365 / hold * 100, 2) if value else 0.0,
-        "assumed": opt.get("assumed", []), "risks": opt.get("risks", []),
+        "assumed": opt.get("assumed", []) + (opt.get("assumed_if_instant_exit", []) if slow else []),
+        "exposure_kept": opt.get("exposure_kept", 1.0), "risks": opt.get("risks", []),
         "il": il_info,
         "ok": not reasons, "reasons": reasons, "stale": any("오래됨" in r for r in reasons),
     }
@@ -167,12 +168,13 @@ def coin_check(state, wallet, snap, profile, today):
         candidates.sort(key=lambda x: x["best"]["net_usd_per_month"], reverse=True)
         top = candidates[0]
         b = top["best"]
-        c["pending"] = {"key": top["key"], "coin": b["coin"], "option": b["option"], "amount": b["amount"],
+        c["pending"] = {"key": top["key"], "coin": b["coin"], "option": b["option"], "name": b["name"], "amount": b["amount"],
                         "gain": b["net_usd_per_month"], "date": today}
         return {"decision": "propose", "mode": "paper", "coin": b["coin"], "amount": b["amount"],
                 "kept_in_wallet": top["idle"]["kept"], "idle_days": top["idle"]["idle_days"],
                 "pick": b, "others": top["others"],
-                "rejected": [{"option": r["option"], "reasons": r["reasons"]} for r in top["rejected"]],
+                "rejected": [{"option": r["option"], "name": r["name"], "kind": r["kind"], "apy": r["apy"], "reasons": r["reasons"]}
+                             for r in top["rejected"]],
                 "also_idle": [{"coin": x["best"]["coin"], "option": x["best"]["option"],
                                "net_usd_per_month": x["best"]["net_usd_per_month"]} for x in candidates[1:]],
                 "notes": notes, "key": top["key"]}
@@ -195,16 +197,16 @@ def coin_answer(state, choice, today):
         coin, pos = sorted(c["positions"].items(), key=lambda kv: kv[1]["since"])[-1]
         del c["positions"][coin]
         c["history"].append({"date": today, "event": "paper_cancelled", "option": pos["option"]})
-        return {"decision": "paper_cancelled", "mode": "paper", "undone": pos["option"], "coin": coin,
+        return {"decision": "paper_cancelled", "mode": "paper", "undone": pos["option"], "undone_name": pos.get("name", pos["option"]), "coin": coin,
                 "amount": pos["amount"], "note": "paper mode: no real transaction"}
     p = c["pending"]
     if not p:
         return {"decision": "nothing_pending"}
     c["pending"] = None
     if choice == "approve":
-        c["positions"][p["coin"]] = {"option": p["option"], "amount": p["amount"], "since": today}
+        c["positions"][p["coin"]] = {"option": p["option"], "name": p.get("name", p["option"]), "amount": p["amount"], "since": today}
         c["history"].append({"date": today, "event": "paper_executed", "option": p["option"]})
-        return {"decision": "paper_executed", "mode": "paper", "coin": p["coin"], "to": p["option"],
+        return {"decision": "paper_executed", "mode": "paper", "coin": p["coin"], "to": p["option"], "to_name": p.get("name", p["option"]),
                 "amount": p["amount"], "note": "paper mode: no real transaction"}
     c["declined"][p["key"]] = {"gain": p["gain"], "date": today}
     return {"decision": "hold", "declined": p["key"]}

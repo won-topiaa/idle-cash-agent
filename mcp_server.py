@@ -13,7 +13,9 @@ from idle_cash.engine import daily_check, answer
 from idle_cash.messages import render
 from idle_cash.scoring import rank_pools
 from idle_cash.wallet_reader import load_wallet
-from idle_cash.evidence import venue_evidence, pool_evidence, why_not
+from idle_cash.evidence import venue_evidence, pool_evidence, why_not, coin_evidence, coin_why_not
+from idle_cash.coins import coin_check, coin_answer, rank as rank_coin_options
+from idle_cash.messages import render_coin
 from idle_cash.trace import record
 from idle_cash.recommend import recommend, render_ko, load as load_data
 
@@ -23,7 +25,7 @@ STATE = State(os.getenv("IDLE_CASH_STATE", os.path.join(HERE, "memory/state.json
 
 server = MCPServer(
     name="idle-cash-agent",
-    instructions=("Finds idle stablecoins and proposes where to put them, after costs and risk limits. "
+    instructions=("Finds idle stablecoins, SOL and ETH and proposes where to put them, after costs and risk limits. "
                   "Never claim a move happened unless answer_proposal returned paper_executed. "
                   "If check_idle_cash returns silent, tell the user nothing needs them."),
 )
@@ -61,7 +63,7 @@ def list_pools(snapshot: str | None = None, amount: float = 2000, asset: str = "
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
 def get_status() -> dict:
     """Current paper position, the pending proposal and declined proposals."""
-    return {k: STATE.data.get(k) for k in ("position", "pending", "declined", "alerts", "history")}
+    return {k: STATE.data.get(k) for k in ("position", "pending", "declined", "alerts", "history", "coins")}
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
@@ -114,6 +116,51 @@ def explain_why_not(option_id: str, snapshot: str | None = None, amount: float =
     """Answer 'why not X?' from the engine's own pool comparison."""
     passed, rejected = rank_pools(_pools(snapshot), amount, asset, PROFILE["preferences"])
     return why_not(option_id, {"ranked": passed, "rejected": rejected})
+
+
+def _coins(snapshot: str | None):
+    return json.load(open(os.path.join(HERE, f"data/coins/{snapshot or 'day1'}.json")))
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def check_idle_coins(today: str | None = None, snapshot: str | None = None) -> dict:
+    """Check the wallet for idle SOL and ETH and return one decision: propose, reject, stale or silent.
+    Options keep the coin (liquid staking, lending); pools that turn half into USDC need the user's permission.
+    Exit cost uses an instant swap when unstaking is slower than the user's cash need. snapshot: 'day1'."""
+    t = today or date.today().isoformat()
+    res = coin_check(STATE, _wallet(), _coins(snapshot), PROFILE, t)
+    STATE.save()
+    record("coin_check", {"today": t, "snapshot": snapshot}, res)
+    return {**res, "message": render_coin(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def answer_coin_proposal(choice: str, today: str | None = None) -> dict:
+    """Record the user's answer to the pending SOL/ETH proposal: 'approve', 'decline' or 'cancel'.
+    Call only after the user said so in their own words. Paper mode only."""
+    if choice not in ("approve", "decline", "cancel"):
+        return {"error": "choice must be approve, decline or cancel"}
+    res = coin_answer(STATE, choice, today or date.today().isoformat())
+    STATE.save()
+    record("coin_answer", {"choice": choice}, res)
+    return {**res, "message": render_coin(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def compare_coin_options(coin: str = "SOL", amount: float = 10, snapshot: str | None = None,
+                         today: str | None = None, option_id: str | None = None) -> dict:
+    """Compare every option for SOL or ETH after costs, with the loss table for volatile pools.
+    With option_id, also answer 'why not this one?' and return its evidence."""
+    t = today or date.today().isoformat()
+    snap = _coins(snapshot)
+    ok, bad = rank_coin_options(coin, amount, snap, PROFILE["coin_preferences"], t)
+    out = {"coin": coin, "amount": amount, "price_usd": snap["prices_usd"][coin], "ranked": ok, "rejected": bad,
+           "not_used": snap.get("not_used", [])}
+    if option_id:
+        opt = next((o for o in snap["options"] if o["id"] == option_id), None)
+        out["why_not"] = coin_why_not(option_id, ok, bad)
+        out["evidence"] = coin_evidence(opt, t, PROFILE["coin_preferences"].get("max_data_age_days", 3)) if opt else None
+    return out
 
 
 if __name__ == "__main__":

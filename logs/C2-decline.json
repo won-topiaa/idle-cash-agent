@@ -1,0 +1,40 @@
+{
+  "step": "C2-decline",
+  "today": "2026-12-12",
+  "event": "coin_answer",
+  "story": null,
+  "settings_changed": null,
+  "expected": "hold",
+  "got": "hold",
+  "pass": true,
+  "message_to_user": "알겠어, 그대로 둘게. 확실히 나아지기 전엔 같은 제안 다시 안 할게.",
+  "result": {
+    "decision": "hold",
+    "declined": "coin:ETH->lido_steth"
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {
+      "coin:ETH->lido_steth": {
+        "gain": 3.09,
+        "date": "2026-12-12"
+      }
+    },
+    "positions": {
+      "SOL": {
+        "option": "jitosol",
+        "name": "JitoSOL (유동성 스테이킹)",
+        "amount": 39.5,
+        "since": "2026-12-12"
+      }
+    },
+    "noted": {},
+    "history": [
+      {
+        "date": "2026-12-12",
+        "event": "paper_executed",
+        "option": "jitosol"
+      }
+    ]
+  }
+}

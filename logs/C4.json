@@ -1,0 +1,44 @@
+{
+  "step": "C4",
+  "today": "2026-12-20",
+  "event": "coin_check",
+  "story": "A week later the stored rates are too old to act on: the agent says so once.",
+  "settings_changed": null,
+  "expected": "stale",
+  "got": "stale",
+  "pass": true,
+  "message_to_user": "ETH 쪽 금리 데이터가 다 오래돼서, 새 데이터가 들어오기 전까지 제안 안 할게.",
+  "result": {
+    "decision": "stale",
+    "coin": "ETH",
+    "why": "선택지 데이터가 모두 오래돼서 판단 보류",
+    "more": []
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {
+      "coin:ETH->lido_steth": {
+        "gain": 3.09,
+        "date": "2026-12-12"
+      }
+    },
+    "positions": {
+      "SOL": {
+        "option": "jitosol",
+        "name": "JitoSOL (유동성 스테이킹)",
+        "amount": 39.5,
+        "since": "2026-12-12"
+      }
+    },
+    "noted": {
+      "stale:ETH": "2026-12-12"
+    },
+    "history": [
+      {
+        "date": "2026-12-12",
+        "event": "paper_executed",
+        "option": "jitosol"
+      }
+    ]
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "step": "C5",
+  "today": "2026-12-12",
+  "event": "coin_check",
+  "story": "An aggressive user allows half the SOL to become USDC and expects SOL to move only 3% in a month. The SOL-USDC pool (lowest sourced fee rate 26.3%) breaks even up to +4.28%, so it is proposed, with the loss table.",
+  "settings_changed": {
+    "allow_exposure_change": true,
+    "risk_level": 4,
+    "max_expected_move_pct": 3
+  },
+  "expected": "propose",
+  "got": "propose",
+  "pass": true,
+  "message_to_user": "SOL 39.5개가 7일째 지갑에서 놀고 있어 (바로 쓸 0.5개는 남겨둘게). Orca SOL-USDC 풀에 넣으면 연 26.3% (2026-12-12 기준), 비용 빼고 한 달 약 $47.11야. 뺄 때는 바로 출금. SOL 가격이 30일 안에 4.28% 넘게 오르면, 풀에 넣는 것보다 SOL 그대로 들고 있는 게 나아. 반대로 떨어지면 절반이 USDC라 덜 잃지만, 그건 코인을 절반 판 것과 같아. 설정한 예상 변동폭은 ±3%야. 좁은 구간 풀은 실제 손실이 이 계산보다 커. 다음은 JitoSOL (유동성 스테이킹)인데 한 달 $9.47로 덜 벌어. ETH도 놀고 있는데, 이거 정하고 나서 볼게. 가정한 것: SOL 절반을 USDC로 바꾸는 비용 0.05% (풀 수수료 구간 확인 안 함). 이건 코인 절반이 USDC로 바뀌는 방식이야. 모의 실행할까?",
+  "result": {
+    "decision": "propose",
+    "mode": "paper",
+    "coin": "SOL",
+    "amount": 39.5,
+    "kept_in_wallet": 0.5,
+    "idle_days": 7,
+    "pick": {
+      "option": "orca_sol_usdc_lp",
+      "name": "Orca SOL-USDC 풀",
+      "coin": "SOL",
+      "kind": "lp_volatile",
+      "apy": 26.3,
+      "apy_status": "secondary",
+      "apy_as_of": "2026-12-12",
+      "amount": 39.5,
+      "value_usd": 2286.66,
+      "hold_days": 30,
+      "gross_usd": 49.43,
+      "cost_usd": 2.32,
+      "exit": "바로 출금",
+      "net_usd": 47.11,
+      "net_usd_per_month": 47.11,
+      "net_apy_pct": 25.07,
+      "assumed": [
+        "SOL 절반을 USDC로 바꾸는 비용 0.05% (풀 수수료 구간 확인 안 함)"
+      ],
+      "exposure_kept": 0.5,
+      "risks": [
+        "SOL 절반이 USDC가 됨",
+        "가격이 움직이면 비영구적 손실",
+        "좁은 구간 포지션은 수수료도 손실도 커짐"
+      ],
+      "il": {
+        "apy_used": 26.3,
+        "apy_seen": [
+          79.02,
+          26.3
+        ],
+        "fee_share_pct": 2.162,
+        "vs_coin_up_pct": 4.28,
+        "vs_5050_up_pct": 45.91,
+        "vs_5050_down_pct": -37.26,
+        "expected_move_pct": 3,
+        "lp_minus_coin_usd_if_up": 14.88,
+        "explain": "SOL 가격이 30일 안에 4.28% 넘게 오르면, 풀에 넣는 것보다 SOL 그대로 들고 있는 게 나아. 반대로 떨어지면 절반이 USDC라 덜 잃지만, 그건 코인을 절반 판 것과 같아. 설정한 예상 변동폭은 ±3%야. 좁은 구간 풀은 실제 손실이 이 계산보다 커.",
+        "table": [
+          {
+            "move_pct": -30,
+            "lp_usd": 1962.58,
+            "hold_coin_usd": 1600.66,
+            "hold_5050_usd": 1943.66,
+            "lp_minus_coin_usd": 361.92,
+            "lp_minus_5050_usd": 18.93
+          },
+          {
+            "move_pct": -20,
+            "lp_usd": 2094.68,
+            "hold_coin_usd": 1829.32,
+            "hold_5050_usd": 2057.99,
+            "lp_minus_coin_usd": 265.35,
+            "lp_minus_5050_usd": 36.69
+          },
+          {
+            "move_pct": -10,
+            "lp_usd": 2218.74,
+            "hold_coin_usd": 2057.99,
+            "hold_5050_usd": 2172.32,
+            "lp_minus_coin_usd": 160.75,
+            "lp_minus_5050_usd": 46.42
+          },
+          {
+            "move_pct": 0,
+            "lp_usd": 2336.08,
+            "hold_coin_usd": 2286.66,
+            "hold_5050_usd": 2286.66,
+            "lp_minus_coin_usd": 49.43,
+            "lp_minus_5050_usd": 49.43
+          },
+          {
+            "move_pct": 10,
+            "lp_usd": 2447.69,
+            "hold_coin_usd": 2515.32,
+            "hold_5050_usd": 2400.99,
+            "lp_minus_coin_usd": -67.63,
+            "lp_minus_5050_usd": 46.71
+          },
+          {
+            "move_pct": 20,
+            "lp_usd": 2554.33,
+            "hold_coin_usd": 2743.99,
+            "hold_5050_usd": 2515.32,
+            "lp_minus_coin_usd": -189.65,
+            "lp_minus_5050_usd": 39.01
+          },
+          {
+            "move_pct": 30,
+            "lp_usd": 2656.62,
+            "hold_coin_usd": 2972.65,
+            "hold_5050_usd": 2629.65,
+            "lp_minus_coin_usd": -316.03,
+            "lp_minus_5050_usd": 26.96
+          }
+        ]
+      },
+      "ok": true,
+      "reasons": [],
+      "stale": false
+    },
+    "others": [
+      {
+        "option": "jitosol",
+        "name": "JitoSOL (유동성 스테이킹)",
+        "coin": "SOL",
+        "kind": "lst",
+        "apy": 5.05,
+        "apy_status": "data",
+        "apy_as_of": "2026-12-12",
+        "amount": 39.5,
+        "value_usd": 2286.66,
+        "hold_days": 30,
+        "gross_usd": 9.49,
+        "cost_usd": 0.02,
+        "exit": "언스테이킹 1일",
+        "net_usd": 9.47,
+        "net_usd_per_month": 9.47,
+        "net_apy_pct": 5.04,
+        "assumed": [],
+        "exposure_kept": 1.0,
+        "risks": [
+          "스마트컨트랙트",
+          "급락장에서 JitoSOL이 SOL보다 싸게 거래될 수 있음"
+        ],
+        "il": null,
+        "ok": true,
+        "reasons": [],
+        "stale": false
+      },
+      {
+        "option": "kamino_sol_lend",
+        "name": "Kamino Lend SOL 예치",
+        "coin": "SOL",
+        "kind": "lending",
+        "apy": 2.93,
+        "apy_status": "secondary",
+        "apy_as_of": "2026-12-12",
+        "amount": 39.5,
+        "value_usd": 2286.66,
+        "hold_days": 30,
+        "gross_usd": 5.51,
+        "cost_usd": 0.02,
+        "exit": "바로 출금",
+        "net_usd": 5.49,
+        "net_usd_per_month": 5.49,
+        "net_apy_pct": 2.92,
+        "assumed": [],
+        "exposure_kept": 1.0,
+        "risks": [
+          "스마트컨트랙트",
+          "빌려간 비율이 높으면 바로 못 뺄 수 있음"
+        ],
+        "il": null,
+        "ok": true,
+        "reasons": [],
+        "stale": false
+      }
+    ],
+    "rejected": [
+      {
+        "option": "orca_sol_jitosol_lp",
+        "name": "Orca SOL-JitoSOL 풀",
+        "kind": "lp_correlated",
+        "apy": 3.495,
+        "reasons": [
+          "풀 규모 $2.7M, 기준 $10M 미만"
+        ]
+      }
+    ],
+    "also_idle": [
+      {
+        "coin": "ETH",
+        "option": "lido_steth",
+        "net_usd_per_month": 3.09
+      }
+    ],
+    "notes": [],
+    "key": "coin:SOL->orca_sol_usdc_lp"
+  },
+  "state_after": {
+    "pending": {
+      "key": "coin:SOL->orca_sol_usdc_lp",
+      "coin": "SOL",
+      "option": "orca_sol_usdc_lp",
+      "name": "Orca SOL-USDC 풀",
+      "amount": 39.5,
+      "gain": 47.11,
+      "date": "2026-12-12"
+    },
+    "declined": {},
+    "positions": {},
+    "noted": {},
+    "history": []
+  }
+}

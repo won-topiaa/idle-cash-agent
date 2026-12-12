@@ -1,0 +1,42 @@
+{
+  "step": "C4b",
+  "today": "2026-12-20",
+  "event": "coin_check",
+  "story": "Same stale data again: no repeat message.",
+  "settings_changed": null,
+  "expected": "silent",
+  "got": "silent",
+  "pass": true,
+  "message_to_user": null,
+  "result": {
+    "decision": "silent",
+    "why": "새로 말할 것 없음"
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {
+      "coin:ETH->lido_steth": {
+        "gain": 3.09,
+        "date": "2026-12-12"
+      }
+    },
+    "positions": {
+      "SOL": {
+        "option": "jitosol",
+        "name": "JitoSOL (유동성 스테이킹)",
+        "amount": 39.5,
+        "since": "2026-12-12"
+      }
+    },
+    "noted": {
+      "stale:ETH": "2026-12-12"
+    },
+    "history": [
+      {
+        "date": "2026-12-12",
+        "event": "paper_executed",
+        "option": "jitosol"
+      }
+    ]
+  }
+}
