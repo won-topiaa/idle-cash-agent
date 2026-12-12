@@ -21,9 +21,9 @@ MCP 서버로 만들어서 Claude(커스텀 커넥터)나 ChatGPT(개발자 모�
 | apy_status | 뜻 | 개수 |
 |---|---|---|
 | official | 운영사 공식 화면 | 1 |
-| data | 독립 데이터 사이트(aavescan, rwa.xyz, aprscope 등) | 6 |
+| data | 독립 데이터 사이트(aavescan, rwa.xyz, aprscope 등) | 7 |
 | news | 날짜 있는 기사 | 2 |
-| secondary | 공식 수치를 옮긴 정리 글 | 3 |
+| secondary | 공식 수치를 옮긴 정리 글 | 2 |
 | estimate | 실제 수치로 계산한 값 | 0 |
 | unconfirmed | 최근 수치를 못 찾음 → **추천에서 뺌** | 4 |
 
