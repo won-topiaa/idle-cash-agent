@@ -14,6 +14,7 @@ user allows exposure change; the impermanent-loss check lives in il.py.
 """
 from __future__ import annotations
 from datetime import date
+from . import il
 
 
 def _days(a, b):
@@ -46,6 +47,24 @@ def evaluate(opt, amount, price, snap, prefs, today, by_id=None):
     value = amount * price
     apy = option_apy(opt, by_id)
     reasons = []
+    il_info = None
+    if opt["kind"] == "lp_volatile" and apy is not None:
+        # Fees swing a lot day to day: use the lowest rate we have a source for.
+        seen = [apy] + [h["apy"] for h in opt.get("apy_history", []) if h.get("apy") is not None]
+        apy = min(seen)
+        move = prefs.get("max_expected_move_pct", 20)
+        be = il.break_even(apy, hold)
+        up = il.scenario(value, apy, hold, move)
+        il_info = {"apy_used": apy, "apy_seen": seen, **be, "expected_move_pct": move,
+                   "lp_minus_coin_usd_if_up": up["lp_minus_coin_usd"],
+                   "explain": il.explain(opt["coin"], apy, hold, move),
+                   "table": il.table(value, apy, hold)}
+        if prefs.get("allow_exposure_change", False):
+            if prefs.get("risk_level", 3) < 4:
+                reasons.append(f"변동성 풀은 위험 성향 4 이상에서만 (지금 {prefs.get('risk_level', 3)})")
+            if be["vs_coin_up_pct"] < move:
+                reasons.append(f"{opt['coin']} 가격이 {be['vs_coin_up_pct']}% 넘게 오르면 그냥 들고 있는 것보다 손해, "
+                               f"설정한 예상 변동폭 {move}%보다 좁음 (+{move}%일 때 ${-up['lp_minus_coin_usd']:,.0f} 덜 벌어요)")
     age = None
     try:
         age = _days(opt["apy_as_of"][:10], today)
@@ -77,6 +96,7 @@ def evaluate(opt, amount, price, snap, prefs, today, by_id=None):
         "net_usd": round(net, 2), "net_usd_per_month": round(net * 30 / hold, 2),
         "net_apy_pct": round(net / value * 365 / hold * 100, 2) if value else 0.0,
         "assumed": opt.get("assumed", []), "risks": opt.get("risks", []),
+        "il": il_info,
         "ok": not reasons, "reasons": reasons, "stale": any("오래됨" in r for r in reasons),
     }
 
