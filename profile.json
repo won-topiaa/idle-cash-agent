@@ -36,6 +36,26 @@
   "language": "ko",
   "assumptions": {
     "bridge_cost_usd": "Assumed cost to move USDC between Solana and Ethereum. Not checked; the wallet shows the real fee before you sign.",
-    "swap_cost_pct": "Assumed swap cost between stablecoins. Not checked."
+    "swap_cost_pct": "Assumed swap cost between stablecoins. Not checked.",
+    "coin_preferences.max_expected_move_pct": "How far the user thinks the coin could move in the hold period. Used only for the volatile-LP loss check. The user's own guess, not a forecast."
+  },
+  "coin_preferences": {
+    "assets": [
+      "SOL",
+      "ETH"
+    ],
+    "keep_liquid": {
+      "SOL": 0.5,
+      "ETH": 0.05
+    },
+    "idle_days_trigger": 5,
+    "expected_hold_days": 30,
+    "need_cash_within_days": 3,
+    "min_net_gain_usd_per_month": 3.0,
+    "min_tvl_usd": 10000000,
+    "allow_exposure_change": false,
+    "max_expected_move_pct": 20,
+    "max_data_age_days": 3,
+    "reask_extra_usd": 1.0
   }
 }

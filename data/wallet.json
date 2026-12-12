@@ -11,8 +11,15 @@
     {
       "asset": "SOL",
       "chain": "solana",
-      "amount": 3.0,
-      "idle_since": "2026-11-20",
+      "amount": 40.0,
+      "idle_since": "2026-12-05",
+      "location": "wallet"
+    },
+    {
+      "asset": "ETH",
+      "chain": "ethereum",
+      "amount": 1.5,
+      "idle_since": "2026-12-01",
       "location": "wallet"
     }
   ],

@@ -1,465 +1,465 @@
 {
- "note": "Places idle money can go. Every rate has apy_as_of, apy_status and apy_source. apy_status: official = operator's own page, data = independent data site, news = dated news report, secondary = blog summary of an official figure, estimate = computed from a real input, unconfirmed = no current figure found (excluded from recommendations). Risk factor scores 0-3 are judgment calls explained in 'why'. Market risk is measured against simply holding the same asset.",
- "as_of": "2026-12-13",
- "venues": [
-  {
-   "id": "defi_lending",
-   "name": "Aave USDC 예치 (이더리움)",
-   "asset": "USD_STABLE",
-   "category": "defi_lending",
-   "yield_source": "빌린 사람이 내는 이자",
-   "withdraw_days": 0,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "지갑만 있으면 됨",
-   "apy_source": "Aave v3 USDC(이더리움) 7일 평균 3.39% (The Block 2026-12-10)",
-   "risk": {
-    "contract": 1,
-    "counterparty": 0,
-    "peg": 1,
-    "market": 0,
-    "liquidity": 1,
-    "regulatory": 1
-   },
-   "why": "빌려간 돈이 꽉 차면(이용률 100%) 출금이 막힐 수 있음 (Aave 문서)",
-   "refs": [
-    "https://aave.com/docs/concepts/withdraw",
-    "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-10-tokenized-treasuries-pay-more-yield-than-aave-451595"
-   ],
-   "apy": 3.39,
-   "apy_as_of": "2026-12-07",
-   "apy_status": "news",
-   "chain": "ethereum"
-  },
-  {
-   "id": "sky_susds",
-   "name": "Sky 저축 sUSDS",
-   "asset": "USD_STABLE",
-   "category": "savings_token",
-   "yield_source": "Sky 프로토콜 잉여수익, 거버넌스가 금리 결정",
-   "withdraw_days": 0,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "USDS로 바꿔야 함",
-   "apy_source": "sUSDS 3.80% (지난 24시간), 예치 28억 USDS (aavescan 2026-12-12 스냅숏). sky.money 표시도 3.80%",
-   "risk": {
-    "contract": 1,
-    "counterparty": 1,
-    "peg": 1,
-    "market": 0,
-    "liquidity": 0,
-    "regulatory": 1
-   },
-   "why": "락업·만기 없음, 언제든 USDS로 출금. 금리는 거버넌스 투표로 바뀜 (sky.money)",
-   "refs": [
-    "https://sky.money/susds",
-    "https://aavescan.com/rates/sky-susds"
-   ],
-   "apy": 3.8,
-   "apy_as_of": "2026-12-12",
-   "apy_status": "data",
-   "chain": "ethereum"
-  },
-  {
-   "id": "ethena_susde",
-   "name": "Ethena sUSDe",
-   "asset": "USD_STABLE",
-   "category": "synthetic_dollar",
-   "yield_source": "ETH 스테이킹 보상 + 선물 펀딩비·베이시스",
-   "withdraw_days": 7,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "EU·EEA 거주자 제외",
-   "apy_source": "sUSDe 일간 5.27% (aavescan 2026-12-12), 11월 30일 평균 5.07%",
-   "risk": {
-    "contract": 2,
-    "counterparty": 2,
-    "peg": 2,
-    "market": 1,
-    "liquidity": 1,
-    "regulatory": 1
-   },
-   "why": "펀딩비가 마이너스면 보상이 0일 수 있고, 출금 전 쿨다운 기간이 있음 (Ethena 문서)",
-   "refs": [
-    "https://docs.ethena.fi/technical-design/staking-usde",
-    "https://aavescan.com/rates/ethena-susde"
-   ],
-   "apy": 5.27,
-   "apy_as_of": "2026-12-12",
-   "apy_status": "data",
-   "chain": "ethereum"
-  },
-  {
-   "id": "tbill_usdy",
-   "name": "토큰화 미국 국채 USDY (Ondo)",
-   "asset": "USD_STABLE",
-   "category": "tokenized_tbill",
-   "yield_source": "미국 단기국채·은행 예금",
-   "withdraw_days": 1,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "Ondo 자격요건·금지국가 확인 필요 (KYC)",
-   "kyc_required": true,
-   "apy_source": "USDY 7일 수익률 3.78% (rwa.xyz)",
-   "risk": {
-    "contract": 1,
-    "counterparty": 1,
-    "peg": 0,
-    "market": 0,
-    "liquidity": 1,
-    "regulatory": 2
-   },
-   "why": "자격요건은 Ondo Stocks 기준을 따름 (Ondo 문서). 한국 거주자 가능 여부 미확인",
-   "refs": [
-    "https://docs.ondo.finance/general-access-products/usdy/faq/eligibility",
-    "https://app.rwa.xyz/assets/USDY"
-   ],
-   "apy": 3.78,
-   "apy_as_of": "2026-12-12",
-   "apy_status": "data",
-   "chain": "ethereum"
-  },
-  {
-   "id": "tbill_buidl",
-   "name": "BlackRock BUIDL",
-   "asset": "USD_STABLE",
-   "category": "tokenized_tbill",
-   "yield_source": "현금·미국 국채·RP",
-   "withdraw_days": 1,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "적격투자자만, 최소 500만 달러",
-   "kyc_required": true,
-   "min_amount_usd": 5000000,
-   "apy_source": "BUIDL 7일 수익률 3.83% (rwa.xyz)",
-   "risk": {
-    "contract": 1,
-    "counterparty": 0,
-    "peg": 0,
-    "market": 0,
-    "liquidity": 1,
-    "regulatory": 2
-   },
-   "why": "개인은 사실상 불가. 비교 기준용 (BlackRock 보도자료)",
-   "refs": [
-    "https://www.nasdaq.com/press-release/blackrock-launches-its-first-tokenized-fund-buidl-on-the-ethereum-network-2024-03-20",
-    "https://app.rwa.xyz/assets/BUIDL"
-   ],
-   "apy": 3.83,
-   "apy_as_of": "2026-12-12",
-   "apy_status": "data",
-   "chain": "ethereum"
-  },
-  {
-   "id": "pendle_pt",
-   "name": "Pendle PT-USDe 고정금리 (3~12개월 만기)",
-   "asset": "USD_STABLE",
-   "category": "fixed_yield",
-   "yield_source": "할인 매수한 원금토큰이 만기에 액면으로 수렴 (제로쿠폰 채권과 같음)",
-   "withdraw_days": 0,
-   "lockup_days": 80,
-   "protected": false,
-   "eligibility": "지갑",
-   "apy_source": "Pendle 고정만기 USDe 시장 출시 시 예상 고정 APY 5.24~6.00% (KuCoin 뉴스 2026-11-10). 보수적으로 하단 사용",
-   "risk": {
-    "contract": 2,
-    "counterparty": 1,
-    "peg": 1,
-    "market": 1,
-    "liquidity": 1,
-    "regulatory": 1
-   },
-   "why": "만기까지 들고 있으면 고정수익, 중간에 팔면 시장가격 (Pendle 문서). 기초자산 위험도 그대로",
-   "refs": [
-    "https://docs.pendle.finance/pendle-v2/ProtocolMechanics/YieldTokenization/PT",
-    "https://www.kucoin.com/news/flash/pendle-launches-fixed-term-usde-markets-with-yields-up-to-6-00"
-   ],
-   "apy": 5.24,
-   "apy_as_of": "2026-11-10",
-   "apy_status": "news",
-   "chain": "ethereum",
-   "lockup_note": "가장 가까운 만기가 2027년 2월(정확한 날짜는 확인 안 함)이라 약 80일로 둠. 만기 전에도 팔 수는 있지만 그때 시세로 팔아야 함"
-  },
-  {
-   "id": "stable_lp",
-   "name": "스테이블코인 유동성풀 (Curve 등)",
-   "asset": "USD_STABLE",
-   "category": "stable_lp",
-   "yield_source": "거래 수수료 + 보상토큰",
-   "withdraw_days": 0,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "지갑",
-   "apy_source": "최근 수치를 찾은 Curve 공식 주간 자료가 2026년 7월이 마지막. 실데이터는 live.py로 받아야 함",
-   "risk": {
-    "contract": 2,
-    "counterparty": 0,
-    "peg": 2,
-    "market": 1,
-    "liquidity": 0,
-    "regulatory": 1
-   },
-   "why": "풀 안의 코인 하나가 디페그되면 그 코인을 떠안음. 보상토큰 가격 변동",
-   "refs": [],
-   "apy": null,
-   "apy_as_of": null,
-   "apy_status": "unconfirmed",
-   "chain": "ethereum"
-  },
-  {
-   "id": "cefi_earn_offshore",
-   "name": "해외 거래소 예치 상품",
-   "asset": "USD_STABLE",
-   "category": "cefi",
-   "yield_source": "거래소가 운용 (대출 등)",
-   "withdraw_days": 0,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "국내 미신고 해외 거래소는 내국인 영업 불법·접속차단 대상",
-   "blocked_kr": true,
-   "apy_source": "국내 이용 불가라 금리 확인 안 함",
-   "risk": {
-    "contract": 0,
-    "counterparty": 3,
-    "peg": 1,
-    "market": 0,
-    "liquidity": 1,
-    "regulatory": 3
-   },
-   "why": "FIU가 미신고 해외 사업자 접속차단 요청 (법무법인 태평양 뉴스레터, FIU 2026-06-25 발표). 추천 대상에서 기본 제외",
-   "refs": [
-    "https://www.bkl.co.kr/law/insight/newsletter/6614"
-   ],
-   "apy": null,
-   "apy_as_of": null,
-   "apy_status": "unconfirmed",
-   "chain": "ethereum"
-  },
-  {
-   "id": "exchange_staking_kr",
-   "name": "국내 거래소 스테이킹 (업비트 등)",
-   "asset": "ETH",
-   "category": "cefi_staking",
-   "yield_source": "이더리움 검증 보상 (거래소 수수료 차감)",
-   "withdraw_days": 4,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "국내 거래소 계정",
-   "apy_source": "업비트 ETH 연 추정 보상률 약 2.5%, 언스테이킹 4일~2주 (피플로 2026-09-02 정리)",
-   "risk": {
-    "contract": 0,
-    "counterparty": 1,
-    "peg": 0,
-    "market": 0,
-    "liquidity": 1,
-    "regulatory": 0
-   },
-   "why": "ETH 가격 변동은 그대로 받음. 해제에 시간 걸림",
-   "refs": [
-    "https://pflowmoney.com/contents/upbit-staking-yield-comparison-2026"
-   ],
-   "apy": 2.5,
-   "apy_as_of": "2026-09",
-   "apy_status": "secondary",
-   "chain": "ethereum"
-  },
-  {
-   "id": "lido_steth",
-   "name": "Lido stETH 리퀴드 스테이킹",
-   "asset": "ETH",
-   "category": "liquid_staking",
-   "yield_source": "이더리움 검증 보상",
-   "withdraw_days": 5,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "지갑",
-   "apy_source": "lido.fi 표시 stETH APR 3.0%, TVL $14.1B",
-   "risk": {
-    "contract": 1,
-    "counterparty": 0,
-    "peg": 1,
-    "market": 0,
-    "liquidity": 1,
-    "regulatory": 1
-   },
-   "why": "출금 대기 보통 1~5일, 대기열이 길면 더 걸림 (Lido 도움말)",
-   "refs": [
-    "https://help.lido.fi/en/articles/7858315-how-long-does-an-ethereum-withdrawal-take",
-    "https://lido.fi/"
-   ],
-   "apy": 3.0,
-   "apy_as_of": "2026-12-12",
-   "apy_status": "official",
-   "chain": "ethereum"
-  },
-  {
-   "id": "eth_restaking",
-   "name": "ETH 리스테이킹 (LRT)",
-   "asset": "ETH",
-   "category": "restaking",
-   "yield_source": "스테이킹 보상 + 추가 서비스 보상",
-   "withdraw_days": 14,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "지갑",
-   "apy_source": "ether.fi가 2026년 weETH에서 리스테이킹을 빼고 EigenLayer에서 거의 철수 (The Defiant 2026-08-06). 현재 금리 못 찾음",
-   "risk": {
-    "contract": 3,
-    "counterparty": 1,
-    "peg": 2,
-    "market": 0,
-    "liquidity": 2,
-    "regulatory": 1
-   },
-   "why": "여러 프로토콜이 겹쳐 위험이 쌓임. 2026년 rsETH 사태 때 Aave 대규모 출금 사례",
-   "refs": [
-    "https://onekey.so/blog/ecosystem/aave-withstands-an-845b-withdrawal-wave-during-the-rseth-crisisdefi-risk-management-faces-renewed-scrutiny-20260620045405/",
-    "https://thedefiant.io/news/defi/etherfi-removes-restaking-from-weeth-nearing-full-eigenlayer-exit"
-   ],
-   "apy": null,
-   "apy_as_of": null,
-   "apy_status": "unconfirmed",
-   "chain": "ethereum"
-  },
-  {
-   "id": "jupiter_lend_usdc",
-   "name": "Jupiter Lend USDC (솔라나)",
-   "asset": "USD_STABLE",
-   "chain": "solana",
-   "category": "defi_lending",
-   "yield_source": "빌린 사람이 내는 이자",
-   "withdraw_days": 0,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "팬텀 등 솔라나 지갑",
-   "apy": 3.23,
-   "apy_as_of": "2026-12-11",
-   "apy_status": "data",
-   "apy_source": "Jupiter Lend USDC 3.23%, TVL $452M (aprscope Kamino 페이지의 '비슷한 풀' 목록, 2026-12-11)",
-   "risk": {
-    "contract": 1,
-    "counterparty": 0,
-    "peg": 1,
-    "market": 0,
-    "liquidity": 1,
-    "regulatory": 1
-   },
-   "why": "솔라나 최대 USDC 대출풀 중 하나. 이용률이 차면 출금 지연 가능",
-   "refs": [
-    "https://aprscope.com/yields/pool/kamino-lend-solana-usdc/"
-   ]
-  },
-  {
-   "id": "save_usdc",
-   "name": "Save USDC 메인풀 (솔라나)",
-   "asset": "USD_STABLE",
-   "chain": "solana",
-   "category": "defi_lending",
-   "yield_source": "빌린 사람이 내는 이자",
-   "withdraw_days": 0,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "솔라나 지갑",
-   "apy": 3.77,
-   "apy_as_of": "2026-12-11",
-   "apy_status": "data",
-   "apy_source": "Save USDC 3.77%, TVL $4.62M (aprscope Kamino 페이지의 '비슷한 풀' 목록, 2026-12-11)",
-   "risk": {
-    "contract": 2,
-    "counterparty": 0,
-    "peg": 1,
-    "market": 0,
-    "liquidity": 2,
-    "regulatory": 1
-   },
-   "why": "풀 규모가 작아(약 460만 달러) 큰 금액은 출금이 막힐 위험이 큼",
-   "refs": [
-    "https://aprscope.com/yields/pool/kamino-lend-solana-usdc/"
-   ]
-  },
-  {
-   "id": "kamino_usdc",
-   "name": "Kamino Lend USDC (솔라나)",
-   "asset": "USD_STABLE",
-   "chain": "solana",
-   "category": "defi_lending",
-   "yield_source": "빌린 사람이 내는 이자",
-   "withdraw_days": 0,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "솔라나 지갑",
-   "apy": null,
-   "apy_as_of": null,
-   "apy_status": "unconfirmed",
-   "apy_source": "aprscope 한 페이지 안에서 9.14%·5.56%·30일 평균 5.33%·3.71%로 수치가 엇갈려 확정 못 함",
-   "risk": {
-    "contract": 1,
-    "counterparty": 0,
-    "peg": 1,
-    "market": 0,
-    "liquidity": 1,
-    "regulatory": 1
-   },
-   "why": "시장(마켓)별로 금리가 크게 다름. 실데이터로 받아야 함",
-   "refs": [
-    "https://aprscope.com/yields/pool/kamino-lend-solana-usdc/"
-   ]
-  },
-  {
-   "id": "jitosol",
-   "name": "JitoSOL 리퀴드 스테이킹",
-   "asset": "SOL",
-   "chain": "solana",
-   "category": "liquid_staking",
-   "yield_source": "솔라나 검증 보상 + MEV",
-   "withdraw_days": 3,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "솔라나 지갑",
-   "apy": 5.0,
-   "apy_as_of": "2026-12",
-   "apy_status": "secondary",
-   "apy_source": "2026년 내내 솔라나 일반 스테이킹 수준인 연 5% 안팎 (Solana Compass)",
-   "risk": {
-    "contract": 1,
-    "counterparty": 0,
-    "peg": 1,
-    "market": 0,
-    "liquidity": 1,
-    "regulatory": 1
-   },
-   "why": "SOL 가격 위험은 SOL을 그냥 들고 있는 것과 같음. 해제는 에포크(2~3일) 단위",
-   "refs": [
-    "https://solanacompass.com/projects/jito"
-   ]
-  },
-  {
-   "id": "exchange_staking_kr_sol",
-   "name": "국내 거래소 SOL 스테이킹 (업비트)",
-   "asset": "SOL",
-   "chain": null,
-   "category": "cefi_staking",
-   "yield_source": "솔라나 검증 보상 (거래소 수수료 차감)",
-   "withdraw_days": 3,
-   "lockup_days": 0,
-   "protected": false,
-   "eligibility": "국내 거래소 계정",
-   "apy": 5.0,
-   "apy_as_of": "2026-09",
-   "apy_status": "secondary",
-   "apy_source": "업비트 SOL 연 추정 보상률 약 5%, 언스테이킹 1에포크(2~3일) (피플로 2026-09-02)",
-   "risk": {
-    "contract": 0,
-    "counterparty": 1,
-    "peg": 0,
-    "market": 0,
-    "liquidity": 1,
-    "regulatory": 0
-   },
-   "why": "거래소에 맡기는 위험",
-   "refs": [
-    "https://pflowmoney.com/contents/upbit-staking-yield-comparison-2026"
-   ]
-  }
- ]
+  "note": "Places idle money can go. Every rate has apy_as_of, apy_status and apy_source. apy_status: official = operator's own page, data = independent data site, news = dated news report, secondary = blog summary of an official figure, estimate = computed from a real input, unconfirmed = no current figure found (excluded from recommendations). Risk factor scores 0-3 are judgment calls explained in 'why'. Market risk is measured against simply holding the same asset.",
+  "as_of": "2026-12-13",
+  "venues": [
+    {
+      "id": "defi_lending",
+      "name": "Aave USDC 예치 (이더리움)",
+      "asset": "USD_STABLE",
+      "category": "defi_lending",
+      "yield_source": "빌린 사람이 내는 이자",
+      "withdraw_days": 0,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "지갑만 있으면 됨",
+      "apy_source": "Aave v3 USDC(이더리움) 7일 평균 3.39% (The Block 2026-12-10)",
+      "risk": {
+        "contract": 1,
+        "counterparty": 0,
+        "peg": 1,
+        "market": 0,
+        "liquidity": 1,
+        "regulatory": 1
+      },
+      "why": "빌려간 돈이 꽉 차면(이용률 100%) 출금이 막힐 수 있음 (Aave 문서)",
+      "refs": [
+        "https://aave.com/docs/concepts/withdraw",
+        "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-10-tokenized-treasuries-pay-more-yield-than-aave-451595"
+      ],
+      "apy": 3.39,
+      "apy_as_of": "2026-12-07",
+      "apy_status": "news",
+      "chain": "ethereum"
+    },
+    {
+      "id": "sky_susds",
+      "name": "Sky 저축 sUSDS",
+      "asset": "USD_STABLE",
+      "category": "savings_token",
+      "yield_source": "Sky 프로토콜 잉여수익, 거버넌스가 금리 결정",
+      "withdraw_days": 0,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "USDS로 바꿔야 함",
+      "apy_source": "sUSDS 3.80% (지난 24시간), 예치 28억 USDS (aavescan 2026-12-12 스냅숏). sky.money 표시도 3.80%",
+      "risk": {
+        "contract": 1,
+        "counterparty": 1,
+        "peg": 1,
+        "market": 0,
+        "liquidity": 0,
+        "regulatory": 1
+      },
+      "why": "락업·만기 없음, 언제든 USDS로 출금. 금리는 거버넌스 투표로 바뀜 (sky.money)",
+      "refs": [
+        "https://sky.money/susds",
+        "https://aavescan.com/rates/sky-susds"
+      ],
+      "apy": 3.8,
+      "apy_as_of": "2026-12-12",
+      "apy_status": "data",
+      "chain": "ethereum"
+    },
+    {
+      "id": "ethena_susde",
+      "name": "Ethena sUSDe",
+      "asset": "USD_STABLE",
+      "category": "synthetic_dollar",
+      "yield_source": "ETH 스테이킹 보상 + 선물 펀딩비·베이시스",
+      "withdraw_days": 7,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "EU·EEA 거주자 제외",
+      "apy_source": "sUSDe 일간 5.27% (aavescan 2026-12-12), 11월 30일 평균 5.07%",
+      "risk": {
+        "contract": 2,
+        "counterparty": 2,
+        "peg": 2,
+        "market": 1,
+        "liquidity": 1,
+        "regulatory": 1
+      },
+      "why": "펀딩비가 마이너스면 보상이 0일 수 있고, 출금 전 쿨다운 기간이 있음 (Ethena 문서)",
+      "refs": [
+        "https://docs.ethena.fi/technical-design/staking-usde",
+        "https://aavescan.com/rates/ethena-susde"
+      ],
+      "apy": 5.27,
+      "apy_as_of": "2026-12-12",
+      "apy_status": "data",
+      "chain": "ethereum"
+    },
+    {
+      "id": "tbill_usdy",
+      "name": "토큰화 미국 국채 USDY (Ondo)",
+      "asset": "USD_STABLE",
+      "category": "tokenized_tbill",
+      "yield_source": "미국 단기국채·은행 예금",
+      "withdraw_days": 1,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "Ondo 자격요건·금지국가 확인 필요 (KYC)",
+      "kyc_required": true,
+      "apy_source": "USDY 7일 수익률 3.78% (rwa.xyz)",
+      "risk": {
+        "contract": 1,
+        "counterparty": 1,
+        "peg": 0,
+        "market": 0,
+        "liquidity": 1,
+        "regulatory": 2
+      },
+      "why": "자격요건은 Ondo Stocks 기준을 따름 (Ondo 문서). 한국 거주자 가능 여부 미확인",
+      "refs": [
+        "https://docs.ondo.finance/general-access-products/usdy/faq/eligibility",
+        "https://app.rwa.xyz/assets/USDY"
+      ],
+      "apy": 3.78,
+      "apy_as_of": "2026-12-12",
+      "apy_status": "data",
+      "chain": "ethereum"
+    },
+    {
+      "id": "tbill_buidl",
+      "name": "BlackRock BUIDL",
+      "asset": "USD_STABLE",
+      "category": "tokenized_tbill",
+      "yield_source": "현금·미국 국채·RP",
+      "withdraw_days": 1,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "적격투자자만, 최소 500만 달러",
+      "kyc_required": true,
+      "min_amount_usd": 5000000,
+      "apy_source": "BUIDL 7일 수익률 3.83% (rwa.xyz)",
+      "risk": {
+        "contract": 1,
+        "counterparty": 0,
+        "peg": 0,
+        "market": 0,
+        "liquidity": 1,
+        "regulatory": 2
+      },
+      "why": "개인은 사실상 불가. 비교 기준용 (BlackRock 보도자료)",
+      "refs": [
+        "https://www.nasdaq.com/press-release/blackrock-launches-its-first-tokenized-fund-buidl-on-the-ethereum-network-2024-03-20",
+        "https://app.rwa.xyz/assets/BUIDL"
+      ],
+      "apy": 3.83,
+      "apy_as_of": "2026-12-12",
+      "apy_status": "data",
+      "chain": "ethereum"
+    },
+    {
+      "id": "pendle_pt",
+      "name": "Pendle PT-USDe 고정금리 (3~12개월 만기)",
+      "asset": "USD_STABLE",
+      "category": "fixed_yield",
+      "yield_source": "할인 매수한 원금토큰이 만기에 액면으로 수렴 (제로쿠폰 채권과 같음)",
+      "withdraw_days": 0,
+      "lockup_days": 80,
+      "protected": false,
+      "eligibility": "지갑",
+      "apy_source": "Pendle 고정만기 USDe 시장 출시 시 예상 고정 APY 5.24~6.00% (KuCoin 뉴스 2026-11-10). 보수적으로 하단 사용",
+      "risk": {
+        "contract": 2,
+        "counterparty": 1,
+        "peg": 1,
+        "market": 1,
+        "liquidity": 1,
+        "regulatory": 1
+      },
+      "why": "만기까지 들고 있으면 고정수익, 중간에 팔면 시장가격 (Pendle 문서). 기초자산 위험도 그대로",
+      "refs": [
+        "https://docs.pendle.finance/pendle-v2/ProtocolMechanics/YieldTokenization/PT",
+        "https://www.kucoin.com/news/flash/pendle-launches-fixed-term-usde-markets-with-yields-up-to-6-00"
+      ],
+      "apy": 5.24,
+      "apy_as_of": "2026-11-10",
+      "apy_status": "news",
+      "chain": "ethereum",
+      "lockup_note": "가장 가까운 만기가 2027년 2월(정확한 날짜는 확인 안 함)이라 약 80일로 둠. 만기 전에도 팔 수는 있지만 그때 시세로 팔아야 함"
+    },
+    {
+      "id": "stable_lp",
+      "name": "스테이블코인 유동성풀 (Curve 등)",
+      "asset": "USD_STABLE",
+      "category": "stable_lp",
+      "yield_source": "거래 수수료 + 보상토큰",
+      "withdraw_days": 0,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "지갑",
+      "apy_source": "최근 수치를 찾은 Curve 공식 주간 자료가 2026년 7월이 마지막. 실데이터는 live.py로 받아야 함",
+      "risk": {
+        "contract": 2,
+        "counterparty": 0,
+        "peg": 2,
+        "market": 1,
+        "liquidity": 0,
+        "regulatory": 1
+      },
+      "why": "풀 안의 코인 하나가 디페그되면 그 코인을 떠안음. 보상토큰 가격 변동",
+      "refs": [],
+      "apy": null,
+      "apy_as_of": null,
+      "apy_status": "unconfirmed",
+      "chain": "ethereum"
+    },
+    {
+      "id": "cefi_earn_offshore",
+      "name": "해외 거래소 예치 상품",
+      "asset": "USD_STABLE",
+      "category": "cefi",
+      "yield_source": "거래소가 운용 (대출 등)",
+      "withdraw_days": 0,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "국내 미신고 해외 거래소는 내국인 영업 불법·접속차단 대상",
+      "blocked_kr": true,
+      "apy_source": "국내 이용 불가라 금리 확인 안 함",
+      "risk": {
+        "contract": 0,
+        "counterparty": 3,
+        "peg": 1,
+        "market": 0,
+        "liquidity": 1,
+        "regulatory": 3
+      },
+      "why": "FIU가 미신고 해외 사업자 접속차단 요청 (법무법인 태평양 뉴스레터, FIU 2026-06-25 발표). 추천 대상에서 기본 제외",
+      "refs": [
+        "https://www.bkl.co.kr/law/insight/newsletter/6614"
+      ],
+      "apy": null,
+      "apy_as_of": null,
+      "apy_status": "unconfirmed",
+      "chain": "ethereum"
+    },
+    {
+      "id": "exchange_staking_kr",
+      "name": "국내 거래소 스테이킹 (업비트 등)",
+      "asset": "ETH",
+      "category": "cefi_staking",
+      "yield_source": "이더리움 검증 보상 (거래소 수수료 차감)",
+      "withdraw_days": 4,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "국내 거래소 계정",
+      "apy_source": "업비트 ETH 연 추정 보상률 약 2.5%, 언스테이킹 4일~2주 (피플로 2026-09-02 정리)",
+      "risk": {
+        "contract": 0,
+        "counterparty": 1,
+        "peg": 0,
+        "market": 0,
+        "liquidity": 1,
+        "regulatory": 0
+      },
+      "why": "ETH 가격 변동은 그대로 받음. 해제에 시간 걸림",
+      "refs": [
+        "https://pflowmoney.com/contents/upbit-staking-yield-comparison-2026"
+      ],
+      "apy": 2.5,
+      "apy_as_of": "2026-09",
+      "apy_status": "secondary",
+      "chain": "ethereum"
+    },
+    {
+      "id": "lido_steth",
+      "name": "Lido stETH 리퀴드 스테이킹",
+      "asset": "ETH",
+      "category": "liquid_staking",
+      "yield_source": "이더리움 검증 보상",
+      "withdraw_days": 5,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "지갑",
+      "apy_source": "eth-api.lido.fi stETH APR 7-day average 2.95% (2026-12-11 12:22 UTC); latest daily 2.28%",
+      "risk": {
+        "contract": 1,
+        "counterparty": 0,
+        "peg": 1,
+        "market": 0,
+        "liquidity": 1,
+        "regulatory": 1
+      },
+      "why": "출금 대기 보통 1~5일, 대기열이 길면 더 걸림 (Lido 도움말)",
+      "refs": [
+        "https://help.lido.fi/en/articles/7858315-how-long-does-an-ethereum-withdrawal-take",
+        "https://lido.fi/"
+      ],
+      "apy": 2.95,
+      "apy_as_of": "2026-12-11",
+      "apy_status": "official",
+      "chain": "ethereum"
+    },
+    {
+      "id": "eth_restaking",
+      "name": "ETH 리스테이킹 (LRT)",
+      "asset": "ETH",
+      "category": "restaking",
+      "yield_source": "스테이킹 보상 + 추가 서비스 보상",
+      "withdraw_days": 14,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "지갑",
+      "apy_source": "ether.fi가 2026년 weETH에서 리스테이킹을 빼고 EigenLayer에서 거의 철수 (The Defiant 2026-08-06). 현재 금리 못 찾음",
+      "risk": {
+        "contract": 3,
+        "counterparty": 1,
+        "peg": 2,
+        "market": 0,
+        "liquidity": 2,
+        "regulatory": 1
+      },
+      "why": "여러 프로토콜이 겹쳐 위험이 쌓임. 2026년 rsETH 사태 때 Aave 대규모 출금 사례",
+      "refs": [
+        "https://onekey.so/blog/ecosystem/aave-withstands-an-845b-withdrawal-wave-during-the-rseth-crisisdefi-risk-management-faces-renewed-scrutiny-20260620045405/",
+        "https://thedefiant.io/news/defi/etherfi-removes-restaking-from-weeth-nearing-full-eigenlayer-exit"
+      ],
+      "apy": null,
+      "apy_as_of": null,
+      "apy_status": "unconfirmed",
+      "chain": "ethereum"
+    },
+    {
+      "id": "jupiter_lend_usdc",
+      "name": "Jupiter Lend USDC (솔라나)",
+      "asset": "USD_STABLE",
+      "chain": "solana",
+      "category": "defi_lending",
+      "yield_source": "빌린 사람이 내는 이자",
+      "withdraw_days": 0,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "팬텀 등 솔라나 지갑",
+      "apy": 3.23,
+      "apy_as_of": "2026-12-11",
+      "apy_status": "data",
+      "apy_source": "Jupiter Lend USDC 3.23%, TVL $452M (aprscope Kamino 페이지의 '비슷한 풀' 목록, 2026-12-11)",
+      "risk": {
+        "contract": 1,
+        "counterparty": 0,
+        "peg": 1,
+        "market": 0,
+        "liquidity": 1,
+        "regulatory": 1
+      },
+      "why": "솔라나 최대 USDC 대출풀 중 하나. 이용률이 차면 출금 지연 가능",
+      "refs": [
+        "https://aprscope.com/yields/pool/kamino-lend-solana-usdc/"
+      ]
+    },
+    {
+      "id": "save_usdc",
+      "name": "Save USDC 메인풀 (솔라나)",
+      "asset": "USD_STABLE",
+      "chain": "solana",
+      "category": "defi_lending",
+      "yield_source": "빌린 사람이 내는 이자",
+      "withdraw_days": 0,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "솔라나 지갑",
+      "apy": 3.77,
+      "apy_as_of": "2026-12-11",
+      "apy_status": "data",
+      "apy_source": "Save USDC 3.77%, TVL $4.62M (aprscope Kamino 페이지의 '비슷한 풀' 목록, 2026-12-11)",
+      "risk": {
+        "contract": 2,
+        "counterparty": 0,
+        "peg": 1,
+        "market": 0,
+        "liquidity": 2,
+        "regulatory": 1
+      },
+      "why": "풀 규모가 작아(약 460만 달러) 큰 금액은 출금이 막힐 위험이 큼",
+      "refs": [
+        "https://aprscope.com/yields/pool/kamino-lend-solana-usdc/"
+      ]
+    },
+    {
+      "id": "kamino_usdc",
+      "name": "Kamino Lend USDC (솔라나)",
+      "asset": "USD_STABLE",
+      "chain": "solana",
+      "category": "defi_lending",
+      "yield_source": "빌린 사람이 내는 이자",
+      "withdraw_days": 0,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "솔라나 지갑",
+      "apy": null,
+      "apy_as_of": null,
+      "apy_status": "unconfirmed",
+      "apy_source": "aprscope 한 페이지 안에서 9.14%·5.56%·30일 평균 5.33%·3.71%로 수치가 엇갈려 확정 못 함",
+      "risk": {
+        "contract": 1,
+        "counterparty": 0,
+        "peg": 1,
+        "market": 0,
+        "liquidity": 1,
+        "regulatory": 1
+      },
+      "why": "시장(마켓)별로 금리가 크게 다름. 실데이터로 받아야 함",
+      "refs": [
+        "https://aprscope.com/yields/pool/kamino-lend-solana-usdc/"
+      ]
+    },
+    {
+      "id": "jitosol",
+      "name": "JitoSOL 리퀴드 스테이킹",
+      "asset": "SOL",
+      "chain": "solana",
+      "category": "liquid_staking",
+      "yield_source": "솔라나 검증 보상 + MEV",
+      "withdraw_days": 3,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "솔라나 지갑",
+      "apy": 5.05,
+      "apy_as_of": "2026-12-12",
+      "apy_status": "data",
+      "apy_source": "solanacompass Jito stake pool page: 5.05% APY, 10-epoch realised (epoch 1112, retrieved 2026-12-12)",
+      "risk": {
+        "contract": 1,
+        "counterparty": 0,
+        "peg": 1,
+        "market": 0,
+        "liquidity": 1,
+        "regulatory": 1
+      },
+      "why": "SOL 가격 위험은 SOL을 그냥 들고 있는 것과 같음. 해제는 에포크(2~3일) 단위",
+      "refs": [
+        "https://solanacompass.com/projects/jito"
+      ]
+    },
+    {
+      "id": "exchange_staking_kr_sol",
+      "name": "국내 거래소 SOL 스테이킹 (업비트)",
+      "asset": "SOL",
+      "chain": null,
+      "category": "cefi_staking",
+      "yield_source": "솔라나 검증 보상 (거래소 수수료 차감)",
+      "withdraw_days": 3,
+      "lockup_days": 0,
+      "protected": false,
+      "eligibility": "국내 거래소 계정",
+      "apy": 5.0,
+      "apy_as_of": "2026-09",
+      "apy_status": "secondary",
+      "apy_source": "업비트 SOL 연 추정 보상률 약 5%, 언스테이킹 1에포크(2~3일) (피플로 2026-09-02)",
+      "risk": {
+        "contract": 0,
+        "counterparty": 1,
+        "peg": 0,
+        "market": 0,
+        "liquidity": 1,
+        "regulatory": 0
+      },
+      "why": "거래소에 맡기는 위험",
+      "refs": [
+        "https://pflowmoney.com/contents/upbit-staking-yield-comparison-2026"
+      ]
+    }
+  ]
 }
