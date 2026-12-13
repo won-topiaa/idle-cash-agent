@@ -17,6 +17,8 @@ from idle_cash.evidence import venue_evidence, pool_evidence, why_not, coin_evid
 from idle_cash.coins import coin_check, coin_answer, rank as rank_coin_options
 from idle_cash.messages import render_coin
 from idle_cash.trace import record
+from idle_cash.stocks import invest_check, invest_answer, screen, sector_momentum, macro_flags, stock_evidence
+from idle_cash.messages import render_invest
 from idle_cash.recommend import recommend, render_ko, load as load_data
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -160,6 +162,56 @@ def compare_coin_options(coin: str = "SOL", amount: float = 10, snapshot: str | 
         opt = next((o for o in snap["options"] if o["id"] == option_id), None)
         out["why_not"] = coin_why_not(option_id, ok, bad)
         out["evidence"] = coin_evidence(opt, t, PROFILE["coin_preferences"].get("max_data_age_days", 3)) if opt else None
+    return out
+
+
+def _stocks(snapshot: str | None):
+    return json.load(open(os.path.join(HERE, f"data/stocks/{snapshot or 'day1'}.json")))
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def check_invest(today: str | None = None, snapshot: str | None = None) -> dict:
+    """Should idle stablecoins keep earning yield, or should part go into tokenized stocks (xStocks)?
+    Order: the user's money horizon, then the gap to their own target stock share, then macro flags that only
+    set the speed. Returns propose, park, stale or silent, with candidates by the user's style.
+    Candidates are screening results, not investment advice. Paper mode: nothing is bought."""
+    t = today or date.today().isoformat()
+    res = invest_check(STATE, _wallet(), _stocks(snapshot), PROFILE, t)
+    STATE.save()
+    record("invest_check", {"today": t, "snapshot": snapshot}, res,
+           evidence=[{"plan": res.get("plan"), "macro_on": (res.get("macro") or {}).get("on")}])
+    return {**res, "message": render_invest(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def answer_invest_proposal(choice: str, today: str | None = None) -> dict:
+    """Record the user's answer to the pending stock plan: 'approve', 'decline' or 'cancel'.
+    Call only after the user said so in their own words. Paper mode only."""
+    if choice not in ("approve", "decline", "cancel"):
+        return {"error": "choice must be approve, decline or cancel"}
+    res = invest_answer(STATE, choice, today or date.today().isoformat())
+    STATE.save()
+    record("invest_answer", {"choice": choice}, res)
+    return {**res, "message": render_invest(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def screen_stocks(style: str = "momentum", snapshot: str | None = None, today: str | None = None,
+                  ticker: str | None = None) -> dict:
+    """Screen tokenized stocks by style: momentum (relative strength, sector 12-1 momentum), value (forward PE vs
+    peers) or technical (uptrend + RSI pullback). Shows picks, skipped names with reasons, sector ranking and
+    the macro flags. With ticker (e.g. NVDAx), also returns that stock's numbers, date and source."""
+    if style not in ("momentum", "value", "technical"):
+        return {"error": "style must be momentum, value or technical"}
+    t = today or date.today().isoformat()
+    snap = _stocks(snapshot)
+    ip = PROFILE["invest_preferences"]
+    out = {"screen": screen(snap, style, t, ip.get("max_data_age_days", 10), ip.get("max_picks", 3),
+                            PROFILE["preferences"].get("risk_level", 3)),
+           "sectors_12_1": sector_momentum(snap),
+           "macro": macro_flags(snap, PROFILE["assumptions_invest"]["macro_thresholds"])}
+    if ticker:
+        out["evidence"] = stock_evidence(ticker, snap, t, ip.get("max_data_age_days", 10))
     return out
 
 

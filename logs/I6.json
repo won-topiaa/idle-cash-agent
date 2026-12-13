@@ -1,0 +1,84 @@
+{
+  "step": "I6",
+  "today": "2026-12-15",
+  "event": "invest_check",
+  "story": "Buying in steps: 2 days after the last paper buy, the agent waits (7 days between buys).",
+  "settings_changed": {
+    "style": "value"
+  },
+  "expected": "silent",
+  "got": "silent",
+  "pass": true,
+  "message_to_user": null,
+  "result": {
+    "decision": "silent",
+    "why": "나눠 사는 중: 마지막 모의 매수 2026-12-13, 7일 뒤 다시 봄"
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {},
+    "positions": [
+      {
+        "plan": [
+          {
+            "token": "SPYx",
+            "amount_usd": 230.0,
+            "why": "위험 3단계: 절반은 S&P 500 ETF"
+          },
+          {
+            "token": "MRKx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 17.2로 비교 기준 21.36의 0.81배, PEG 3.81",
+            "caution": null
+          },
+          {
+            "token": "ABBVx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 18.58로 비교 기준 21.36의 0.87배, PEG 1.39",
+            "caution": null
+          },
+          {
+            "token": "NVDAx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 8.83로 비교 기준 19.47의 0.45배, PEG 0.19",
+            "caution": "가격이 200일선 아래라 싼 데는 이유가 있을 수 있음(가치 함정 주의)"
+          }
+        ],
+        "amount_usd": 460.0,
+        "since": "2026-12-13"
+      }
+    ],
+    "noted": {},
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "paper_executed",
+        "plan": [
+          {
+            "token": "SPYx",
+            "amount_usd": 230.0,
+            "why": "위험 3단계: 절반은 S&P 500 ETF"
+          },
+          {
+            "token": "MRKx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 17.2로 비교 기준 21.36의 0.81배, PEG 3.81",
+            "caution": null
+          },
+          {
+            "token": "ABBVx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 18.58로 비교 기준 21.36의 0.87배, PEG 1.39",
+            "caution": null
+          },
+          {
+            "token": "NVDAx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 8.83로 비교 기준 19.47의 0.45배, PEG 0.19",
+            "caution": "가격이 200일선 아래라 싼 데는 이유가 있을 수 있음(가치 함정 주의)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "step": "I9-approve",
+  "today": "2026-12-13",
+  "event": "invest_answer",
+  "story": null,
+  "settings_changed": null,
+  "expected": "paper_executed",
+  "got": "paper_executed",
+  "pass": true,
+  "message_to_user": "모의 매수 기록했어: SPYx $230, KOx $77, AMZNx $77, MRKx $77. 실제 거래는 없어.",
+  "result": {
+    "decision": "paper_executed",
+    "mode": "paper",
+    "plan": [
+      {
+        "token": "SPYx",
+        "amount_usd": 230.0,
+        "why": "위험 3단계: 절반은 S&P 500 ETF"
+      },
+      {
+        "token": "KOx",
+        "amount_usd": 76.67,
+        "why": "200일선 위 13.06%, 50일선>200일선, RSI 51.1(상승 추세 속 눌림)",
+        "caution": null
+      },
+      {
+        "token": "AMZNx",
+        "amount_usd": 76.67,
+        "why": "200일선 위 1.51%, 50일선>200일선, RSI 46.68(상승 추세 속 눌림)",
+        "caution": null
+      },
+      {
+        "token": "MRKx",
+        "amount_usd": 76.67,
+        "why": "200일선 위 11.05%, 50일선>200일선, RSI 53.45(상승 추세 속 눌림)",
+        "caution": null
+      }
+    ],
+    "amount_usd": 460.0,
+    "note": "paper mode: no real transaction"
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {},
+    "positions": [
+      {
+        "plan": [
+          {
+            "token": "SPYx",
+            "amount_usd": 230.0,
+            "why": "위험 3단계: 절반은 S&P 500 ETF"
+          },
+          {
+            "token": "KOx",
+            "amount_usd": 76.67,
+            "why": "200일선 위 13.06%, 50일선>200일선, RSI 51.1(상승 추세 속 눌림)",
+            "caution": null
+          },
+          {
+            "token": "AMZNx",
+            "amount_usd": 76.67,
+            "why": "200일선 위 1.51%, 50일선>200일선, RSI 46.68(상승 추세 속 눌림)",
+            "caution": null
+          },
+          {
+            "token": "MRKx",
+            "amount_usd": 76.67,
+            "why": "200일선 위 11.05%, 50일선>200일선, RSI 53.45(상승 추세 속 눌림)",
+            "caution": null
+          }
+        ],
+        "amount_usd": 460.0,
+        "since": "2026-12-13"
+      }
+    ],
+    "noted": {},
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "paper_executed",
+        "plan": [
+          {
+            "token": "SPYx",
+            "amount_usd": 230.0,
+            "why": "위험 3단계: 절반은 S&P 500 ETF"
+          },
+          {
+            "token": "KOx",
+            "amount_usd": 76.67,
+            "why": "200일선 위 13.06%, 50일선>200일선, RSI 51.1(상승 추세 속 눌림)",
+            "caution": null
+          },
+          {
+            "token": "AMZNx",
+            "amount_usd": 76.67,
+            "why": "200일선 위 1.51%, 50일선>200일선, RSI 46.68(상승 추세 속 눌림)",
+            "caution": null
+          },
+          {
+            "token": "MRKx",
+            "amount_usd": 76.67,
+            "why": "200일선 위 11.05%, 50일선>200일선, RSI 53.45(상승 추세 속 눌림)",
+            "caution": null
+          }
+        ]
+      }
+    ]
+  }
+}

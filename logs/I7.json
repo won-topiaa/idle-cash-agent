@@ -1,0 +1,311 @@
+{
+  "step": "I7",
+  "today": "2026-12-20",
+  "event": "invest_check",
+  "story": "A week later the next step is proposed against the smaller remaining gap.",
+  "settings_changed": {
+    "style": "value"
+  },
+  "expected": "propose",
+  "got": "propose",
+  "pass": true,
+  "message_to_user": "이 돈은 730일 동안 안 쓴다고 했고, 목표 주식 비중 40%까지 $460가 비어 있어. 시장 경고 신호가 2개(SPY 705.29 vs 200일선 733.24, VIX 26.23 (기준 25))라서 이번엔 차이의 절반인 $230만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 $1,610는 계속 이자 받는 데 둘게. 가치(상대 저평가) 기준 후보: SPYx $115, ABBVx $38, METAx $38, NVDAx $38. 주의: NVDAx: 가격이 200일선 아래라 싼 데는 이유가 있을 수 있음(가치 함정 주의). 네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함. 모의 매수로 기록할까?",
+  "result": {
+    "decision": "propose",
+    "mode": "paper",
+    "cash_usd": 1840.0,
+    "reserve_usd": 300,
+    "stocks_usd": 460.0,
+    "target_stock_pct": 40,
+    "money_horizon_days": 730,
+    "min_hold_days": 365,
+    "gap_usd": 460.0,
+    "amount_usd": 230.0,
+    "left_parked_usd": 1610.0,
+    "macro": {
+      "flags": {
+        "trend": {
+          "on": true,
+          "value": "SPY 705.29 vs 200일선 733.24",
+          "as_of": "2026-12-11"
+        },
+        "vix": {
+          "on": true,
+          "value": "VIX 26.23 (기준 25)",
+          "as_of": "2026-12-10"
+        },
+        "credit": {
+          "on": false,
+          "value": "HY 가산금리 3.76% (기준 5.0%)",
+          "as_of": "2026-12-10"
+        },
+        "curve": {
+          "on": false,
+          "value": "10년-2년 0.14%p (기준 0.0%p 미만이면 경고)",
+          "as_of": "2026-12-11"
+        },
+        "liquidity": {
+          "on": false,
+          "value": "연준 자산 4주 변화 -0.23% (기준 -0.5%)",
+          "as_of": "2026-12-09"
+        }
+      },
+      "on": [
+        "trend",
+        "vix"
+      ],
+      "count": 2,
+      "speed": 0.5,
+      "speed_text": "차이의 절반",
+      "cash_yield_context": "3개월 미국 국채 4.25% (2026-12-10)"
+    },
+    "screen": {
+      "style": "value",
+      "style_ko": "가치(상대 저평가)",
+      "picks": [
+        {
+          "ticker": "ABBV",
+          "token": "ABBVx",
+          "sector": "Healthcare",
+          "score": -0.82,
+          "why": "예상 PER 18.58로 비교 기준 22.66의 0.82배, PEG 1.39",
+          "caution": null
+        },
+        {
+          "ticker": "META",
+          "token": "METAx",
+          "sector": "Communication Services",
+          "score": -0.93,
+          "why": "예상 PER 21.15로 비교 기준 22.66의 0.93배, PEG 1.09",
+          "caution": null
+        },
+        {
+          "ticker": "NVDA",
+          "token": "NVDAx",
+          "sector": "Technology",
+          "score": -0.45,
+          "why": "예상 PER 8.83로 비교 기준 19.47의 0.45배, PEG 0.19",
+          "caution": "가격이 200일선 아래라 싼 데는 이유가 있을 수 있음(가치 함정 주의)"
+        }
+      ],
+      "core": "SPYx",
+      "excluded": [
+        {
+          "ticker": "NFLX",
+          "reason": "가격 자료가 30일 지남 (2026-11-20), 기준 10일"
+        },
+        {
+          "ticker": "HD",
+          "reason": "가격 자료가 23일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "WMT",
+          "reason": "가격 자료가 23일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "COST",
+          "reason": "토큰화 주식(xStocks) 목록에 없어서 살 수 없음"
+        },
+        {
+          "ticker": "KO",
+          "reason": "가격 자료가 16일 지남 (2026-12-04), 기준 10일"
+        },
+        {
+          "ticker": "LLY",
+          "reason": "가격 자료가 16일 지남 (2026-12-04), 기준 10일"
+        },
+        {
+          "ticker": "MRK",
+          "reason": "가격 자료가 16일 지남 (2026-12-04), 기준 10일"
+        },
+        {
+          "ticker": "UNH",
+          "reason": "가격 자료가 23일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "JPM",
+          "reason": "가격 자료가 16일 지남 (2026-12-04), 기준 10일"
+        },
+        {
+          "ticker": "BAC",
+          "reason": "가격 자료가 16일 지남 (2026-12-04), 기준 10일"
+        },
+        {
+          "ticker": "XOM",
+          "reason": "가격 자료가 23일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "GE",
+          "reason": "가격 자료가 30일 지남 (2026-11-20), 기준 10일"
+        },
+        {
+          "ticker": "RTX",
+          "reason": "가격 자료가 30일 지남 (2026-11-20), 기준 10일"
+        }
+      ],
+      "skipped": [
+        {
+          "ticker": "AAPL",
+          "reason": "예상 PER 35.97가 비교 기준 19.47보다 높음"
+        },
+        {
+          "ticker": "MSFT",
+          "reason": "예상 PER 21.18가 비교 기준 19.47보다 높음"
+        },
+        {
+          "ticker": "AMZN",
+          "reason": "예상 PER 25.48가 비교 기준 22.66보다 높음"
+        },
+        {
+          "ticker": "TSLA",
+          "reason": "예상 PER 164.19가 비교 기준 22.66보다 높음"
+        },
+        {
+          "ticker": "PG",
+          "reason": "예상 PER 24.4가 비교 기준 22.66보다 높음"
+        },
+        {
+          "ticker": "JNJ",
+          "reason": "예상 PER 24.14가 비교 기준 22.66보다 높음"
+        },
+        {
+          "ticker": "V",
+          "reason": "예상 PER 28.57가 비교 기준 22.66보다 높음"
+        },
+        {
+          "ticker": "MA",
+          "reason": "예상 PER 29.72가 비교 기준 22.66보다 높음"
+        }
+      ],
+      "meta": {
+        "peer_rule": "같은 섹터 3종목 이상이면 섹터 중앙값, 아니면 전체 중앙값",
+        "universe_median_forward_pe": 22.66
+      },
+      "universe_size": 14,
+      "spy_age_days": 9
+    },
+    "plan": [
+      {
+        "token": "SPYx",
+        "amount_usd": 115.0,
+        "why": "위험 3단계: 절반은 S&P 500 ETF"
+      },
+      {
+        "token": "ABBVx",
+        "amount_usd": 38.33,
+        "why": "예상 PER 18.58로 비교 기준 22.66의 0.82배, PEG 1.39",
+        "caution": null
+      },
+      {
+        "token": "METAx",
+        "amount_usd": 38.33,
+        "why": "예상 PER 21.15로 비교 기준 22.66의 0.93배, PEG 1.09",
+        "caution": null
+      },
+      {
+        "token": "NVDAx",
+        "amount_usd": 38.33,
+        "why": "예상 PER 8.83로 비교 기준 19.47의 0.45배, PEG 0.19",
+        "caution": "가격이 200일선 아래라 싼 데는 이유가 있을 수 있음(가치 함정 주의)"
+      }
+    ],
+    "key": "invest:value:SPYx+ABBVx+METAx+NVDAx",
+    "disclaimer": "네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함."
+  },
+  "state_after": {
+    "pending": {
+      "key": "invest:value:SPYx+ABBVx+METAx+NVDAx",
+      "plan": [
+        {
+          "token": "SPYx",
+          "amount_usd": 115.0,
+          "why": "위험 3단계: 절반은 S&P 500 ETF"
+        },
+        {
+          "token": "ABBVx",
+          "amount_usd": 38.33,
+          "why": "예상 PER 18.58로 비교 기준 22.66의 0.82배, PEG 1.39",
+          "caution": null
+        },
+        {
+          "token": "METAx",
+          "amount_usd": 38.33,
+          "why": "예상 PER 21.15로 비교 기준 22.66의 0.93배, PEG 1.09",
+          "caution": null
+        },
+        {
+          "token": "NVDAx",
+          "amount_usd": 38.33,
+          "why": "예상 PER 8.83로 비교 기준 19.47의 0.45배, PEG 0.19",
+          "caution": "가격이 200일선 아래라 싼 데는 이유가 있을 수 있음(가치 함정 주의)"
+        }
+      ],
+      "amount_usd": 230.0,
+      "date": "2026-12-20"
+    },
+    "declined": {},
+    "positions": [
+      {
+        "plan": [
+          {
+            "token": "SPYx",
+            "amount_usd": 230.0,
+            "why": "위험 3단계: 절반은 S&P 500 ETF"
+          },
+          {
+            "token": "MRKx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 17.2로 비교 기준 21.36의 0.81배, PEG 3.81",
+            "caution": null
+          },
+          {
+            "token": "ABBVx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 18.58로 비교 기준 21.36의 0.87배, PEG 1.39",
+            "caution": null
+          },
+          {
+            "token": "NVDAx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 8.83로 비교 기준 19.47의 0.45배, PEG 0.19",
+            "caution": "가격이 200일선 아래라 싼 데는 이유가 있을 수 있음(가치 함정 주의)"
+          }
+        ],
+        "amount_usd": 460.0,
+        "since": "2026-12-13"
+      }
+    ],
+    "noted": {},
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "paper_executed",
+        "plan": [
+          {
+            "token": "SPYx",
+            "amount_usd": 230.0,
+            "why": "위험 3단계: 절반은 S&P 500 ETF"
+          },
+          {
+            "token": "MRKx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 17.2로 비교 기준 21.36의 0.81배, PEG 3.81",
+            "caution": null
+          },
+          {
+            "token": "ABBVx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 18.58로 비교 기준 21.36의 0.87배, PEG 1.39",
+            "caution": null
+          },
+          {
+            "token": "NVDAx",
+            "amount_usd": 76.67,
+            "why": "예상 PER 8.83로 비교 기준 19.47의 0.45배, PEG 0.19",
+            "caution": "가격이 200일선 아래라 싼 데는 이유가 있을 수 있음(가치 함정 주의)"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "step": "I2",
+  "today": "2026-12-14",
+  "event": "invest_check",
+  "story": "Same plan, same amount: not asked again after a no.",
+  "settings_changed": null,
+  "expected": "silent",
+  "got": "silent",
+  "pass": true,
+  "message_to_user": null,
+  "result": {
+    "decision": "silent",
+    "why": "거절한 제안과 같고 금액도 크게 안 늘어남",
+    "cash_usd": 2300.0,
+    "reserve_usd": 300,
+    "stocks_usd": 0,
+    "target_stock_pct": 40,
+    "money_horizon_days": 730,
+    "min_hold_days": 365
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {
+      "invest:momentum:SPYx+MRKx+LLYx+KOx": {
+        "amount": 460.0,
+        "date": "2026-12-13"
+      }
+    },
+    "positions": [],
+    "noted": {},
+    "history": []
+  }
+}

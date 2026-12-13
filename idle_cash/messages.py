@@ -79,3 +79,33 @@ def render_coin(r: dict) -> str | None:
     if d == "hold":
         return "알겠어, 그대로 둘게. 확실히 나아지기 전엔 같은 제안 다시 안 할게."
     return None
+
+
+def render_invest(r: dict) -> str | None:
+    """Korean message for invest-or-park results (stocks.py). Numbers come from the engine."""
+    d = r["decision"]
+    if d == "propose":
+        m = r["macro"]
+        flags = ", ".join(m["flags"][k]["value"] for k in m["on"]) or "없음"
+        plan = ", ".join(f"{p['token']} ${p['amount_usd']:,.0f}" for p in r["plan"])
+        caution = [f"{p['token']}: {p['caution']}" for p in r["plan"] if p.get("caution")]
+        style = r["screen"].get("style_ko", "지수 ETF")
+        return (f"이 돈은 {r['money_horizon_days']}일 동안 안 쓴다고 했고, 목표 주식 비중 {r['target_stock_pct']}%까지 "
+                f"${r['gap_usd']:,.0f}가 비어 있어. 시장 경고 신호가 {m['count']}개({flags})라서 이번엔 {m['speed_text']}인 "
+                f"${r['amount_usd']:,.0f}만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 ${r['left_parked_usd']:,.0f}는 "
+                f"계속 이자 받는 데 둘게. {style} 기준 후보: {plan}."
+                + (f" 주의: {'; '.join(caution)}." if caution else "")
+                + f" {r['disclaimer']} 모의 매수로 기록할까?")
+    if d == "park":
+        return f"이번엔 주식 말고 계속 이자 받는 쪽이 맞아: {r['reason']}."
+    if d == "stale":
+        return (f"주가·시장 자료가 {r['oldest']} 기준이라 {r['max_age_days']}일을 넘었어. 새 자료가 들어오기 전엔 "
+                f"주식 쪽 제안 안 할게.")
+    if d == "paper_executed":
+        return (f"모의 매수 기록했어: " + ", ".join(f"{p['token']} ${p['amount_usd']:,.0f}" for p in r["plan"])
+                + ". 실제 거래는 없어.")
+    if d == "hold":
+        return "알겠어, 계속 이자 받는 데 둘게. 금액이 크게 늘거나 후보가 바뀌기 전엔 같은 제안 다시 안 할게."
+    if d == "paper_cancelled":
+        return f"모의 매수 ${r['amount_usd']:,.0f} 취소했어. 실제 거래는 없어."
+    return None

@@ -36,6 +36,14 @@ script = iter([
     AIMessage(content="근거 강함(2026-12-12, solanacompass)."),
     call("propose_coin_move", {"summary": "SOL 39.5개 JitoSOL", "today": "2026-12-12"}, 8),
     AIMessage(content="SOL도 모의로 JitoSOL에 넣었어."),
+    # third turn: invest or keep parking
+    call("run_invest_check", {"today": "2026-12-13"}, 9),
+    call("task", {"description": "모멘텀 후보 전망", "subagent_type": "market-analyst"}, 10),
+    call("get_evidence", {"option_id": "macro", "today": "2026-12-13"}, 11),
+    call("screen_stocks", {"style": "momentum", "today": "2026-12-13"}, 12),
+    AIMessage(content="경고 2개(200일선 아래, VIX 26.23)라 속도만 절반. 강한 섹터 에너지·헬스케어. SPY가 200일선 위로 오면 전부."),
+    call("propose_stock_plan", {"summary": "SPYx 230 + MRKx LLYx KOx", "today": "2026-12-13"}, 13),
+    AIMessage(content="모의 매수로 기록했어."),
 ])
 agent = build_agent(model=Scripted(messages=script))
 cfg = {"configurable": {"thread_id": "offline"}}
@@ -57,8 +65,17 @@ assert "solanacompass" in ev["source"] and ev["grade"] == "강함", ev
 out = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), cfg)
 last_tool = [m for m in out["messages"] if m.type == "tool"][-1]
 assert "paper_executed" in last_tool.content and "jitosol" in last_tool.content, last_tool.content
+out = agent.invoke({"messages": [{"role": "user", "content": "남는 현금 주식으로 돌릴 때야?"}]}, cfg)
+assert out.get("__interrupt__"), "propose_stock_plan must stop for approval"
+tools_run = [m.name for m in out["messages"] if m.type == "tool"]
+assert "run_invest_check" in tools_run and tools_run[-1] == "task", tools_run
+out = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), cfg)
+last_tool = [m for m in out["messages"] if m.type == "tool"][-1]
+assert "paper_executed" in last_tool.content and "MRKx" in last_tool.content, last_tool.content
 rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
-assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer", "coin_check", "coin_answer"], rows
+assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer", "coin_check", "coin_answer",
+                                      "invest_check", "invest_answer"], rows
+assert rows[4]["decision"] == "propose" and rows[4]["evidence"][0]["macro_on"] == ["trend", "vix"], rows[4]
 assert rows[2]["decision"] == "propose" and rows[2]["pick"] == "jitosol" and rows[2]["evidence"], rows[2]
 assert rows[0]["decision"] == "propose" and rows[0]["pick"], rows[0]
 print("trace:", [(r["event"], r["decision"], r["pick"]) for r in rows])

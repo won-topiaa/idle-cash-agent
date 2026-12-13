@@ -1,0 +1,69 @@
+{
+  "step": "I11",
+  "today": "2026-12-13",
+  "event": "invest_check",
+  "story": "Target stock share 3%: half of the small gap is under the $50 minimum ticket, so the cash keeps earning.",
+  "settings_changed": {
+    "target_stock_pct": 3
+  },
+  "expected": "park",
+  "got": "park",
+  "pass": true,
+  "message_to_user": "이번엔 주식 말고 계속 이자 받는 쪽이 맞아: 시장 신호 2개라 이번에 살 금액이 최소 주문($50)보다 작음.",
+  "result": {
+    "decision": "park",
+    "reason": "시장 신호 2개라 이번에 살 금액이 최소 주문($50)보다 작음",
+    "cash_usd": 2300.0,
+    "reserve_usd": 300,
+    "stocks_usd": 0,
+    "target_stock_pct": 3,
+    "money_horizon_days": 730,
+    "min_hold_days": 365,
+    "macro": {
+      "flags": {
+        "trend": {
+          "on": true,
+          "value": "SPY 705.29 vs 200일선 733.24",
+          "as_of": "2026-12-11"
+        },
+        "vix": {
+          "on": true,
+          "value": "VIX 26.23 (기준 25)",
+          "as_of": "2026-12-10"
+        },
+        "credit": {
+          "on": false,
+          "value": "HY 가산금리 3.76% (기준 5.0%)",
+          "as_of": "2026-12-10"
+        },
+        "curve": {
+          "on": false,
+          "value": "10년-2년 0.14%p (기준 0.0%p 미만이면 경고)",
+          "as_of": "2026-12-11"
+        },
+        "liquidity": {
+          "on": false,
+          "value": "연준 자산 4주 변화 -0.23% (기준 -0.5%)",
+          "as_of": "2026-12-09"
+        }
+      },
+      "on": [
+        "trend",
+        "vix"
+      ],
+      "count": 2,
+      "speed": 0.5,
+      "speed_text": "차이의 절반",
+      "cash_yield_context": "3개월 미국 국채 4.25% (2026-12-10)"
+    }
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {},
+    "positions": [],
+    "noted": {
+      "park:시장 신호 2개라 이번에 살 금액이 최소 주문($50)보다 작음": "2026-12-13"
+    },
+    "history": []
+  }
+}

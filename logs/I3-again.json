@@ -1,0 +1,32 @@
+{
+  "step": "I3-again",
+  "today": "2026-12-14",
+  "event": "invest_check",
+  "story": "Same reason the next day: no repeat.",
+  "settings_changed": {
+    "money_horizon_days": 90
+  },
+  "expected": "silent",
+  "got": "silent",
+  "pass": true,
+  "message_to_user": null,
+  "result": {
+    "decision": "silent",
+    "why": "계속 이자 받기, 이유는 이미 말함",
+    "cash_usd": 2300.0,
+    "reserve_usd": 300,
+    "stocks_usd": 0,
+    "target_stock_pct": 40,
+    "money_horizon_days": 90,
+    "min_hold_days": 365
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {},
+    "positions": [],
+    "noted": {
+      "park:이 돈을 90일 안에 쓸 수 있어서 주식에 둘 기간(365일 이상)이 안 됨": "2026-12-13"
+    },
+    "history": []
+  }
+}

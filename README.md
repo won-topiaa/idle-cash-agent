@@ -1,6 +1,7 @@
 # Idle Cash Agent
 
 지갑에서 놀고 있는 스테이블코인과 SOL·ETH를 찾아서, 비용과 위험 한도를 따진 뒤 가장 나은 곳을 제안하는 에이전트. 코인은 팔지 않고 그대로 들고 있는 방식을 먼저 찾는다.
+오래 안 쓸 스테이블코인이라면 이자만 받을지, 일부를 토큰화 주식(xStocks)으로 옮길지도 판단하고, 사용자 투자 스타일(모멘텀·가치·기술적)에 맞는 후보를 근거와 함께 보여준다.
 MCP 서버로 만들어서 Claude(커스텀 커넥터)나 ChatGPT(개발자 모드)에서 바로 쓸 수 있다.
 
 **실제 거래는 하지 않는다.** 승인하면 모의 실행 기록만 남는다(paper mode).
@@ -52,6 +53,23 @@ MCP 서버로 만들어서 Claude(커스텀 커넥터)나 ChatGPT(개발자 모�
 
 솔라나 언스테이킹은 이제 하루 정도라(에포크 약 26시간), "언스테이킹이 느려서 유동성 스테이킹이 낫다"는 점은 이더리움 쪽에서 더 커.
 
+## 이자 받기 vs 토큰화 주식 (idle_cash/stocks.py, data/stocks/day1.json)
+판단 순서. 매크로는 마지막이고, 방향이 아니라 속도만 정한다.
+1. **기간**: 사용자가 이 돈을 `money_horizon_days` 동안 안 쓴다고 했는데 그게 `min_hold_days`(기본 365일)보다 짧으면 계속 이자 받기(park).
+2. **목표 비중**: 차이 = 목표 주식 비중 × (스테이블 + 주식) − 지금 주식. 예비 현금(`keep_liquid_usd`)은 빼고 계산. 차이가 최소 주문(`min_ticket_usd`)보다 작으면 park.
+3. **속도(매크로)**: 경고 신호 5개 중 켜진 개수로 이번에 살 몫을 정함. 0~1개 전부, 2~3개 절반, 4~5개 3분의 1. 나머지는 계속 이자 받고 7일 뒤 다시 봄.
+   신호: SPY 200일선 아래, VIX > 25, 하이일드 가산금리 > 5%, 10년-2년 < 0, 연준 자산 4주 변화 < −0.5%. 기준값은 `profile.json`의 `assumptions_invest`에서 바꿀 수 있는 가정이다.
+   매크로로 주식 수익률을 맞히는 건 표본 밖에서 대부분 실패한다는 연구(Goyal & Welch 2008, 2024) 때문에 예측이 아니라 나눠 사는 속도로만 쓴다.
+4. **후보**: 위험 1~2단계는 SPYx만. 3단계는 절반 SPYx + 절반 스타일 후보. 4~5단계는 스타일 후보만.
+   - 모멘텀: 1년 수익률 − SPY(상대강도) > 0이고 200일선 위. 섹터는 12-1 모멘텀(지난 12개월에서 최근 1개월 제외)으로 순위.
+   - 가치: 예상 PER이 같은 섹터 중앙값보다 낮은 종목. 200일선 아래면 "가치 함정 주의"를 붙임.
+   - 기술적: 가격 > 200일선, 50일선 > 200일선, RSI 40~60(상승 추세 속 눌림). RSI 70 이상은 대기.
+5. 가격 자료가 10일보다 오래됐거나 xStocks 목록에 없으면 뺀다(이유 표시). 2026-12-13 기준 NFLX·HD·WMT·UNH·XOM·GE·RTX는 오래된 자료, COST는 목록에 없음.
+
+2026-12-13 결과: 경고 2개(SPY 705.29 < 200일선 733.24, VIX 26.23) → 차이 $920의 절반 $460. 모멘텀 후보 SPYx $230 + MRKx·LLYx·KOx 각 $77.
+xStocks는 미국인·미국·영국에서 살 수 없고 지역 제한이 있다. 후보는 사용자 기준으로 거른 목록이지 투자 권유가 아니다.
+`data/stocks/stress_test.json`은 매크로 숫자만 손으로 바꾼 가상 시나리오(실제 자료 아님)다.
+
 ## 위험 성향 + 목표 수익률로 추천 (idle_cash/recommend.py)
 1. 사용자가 위험 단계(1 안정 ~ 5 공격)와 목표 기대수익률, 맡길 기간을 고른다.
 2. 각 투자처의 위험 요인 6개(스마트컨트랙트, 거래상대방, 디페그, 가격·환율, 유동성, 규제)를 0~3점으로 매기고, 가중합으로 1~5단계를 정한다.
@@ -63,8 +81,9 @@ MCP 서버로 만들어서 Claude(커스텀 커넥터)나 ChatGPT(개발자 모�
 - `idle_cash/scoring.py` 순기대수익률 = 기본 APY − (진입+출금+스왑+체인 간 이동 비용을 연환산). 보상토큰 APY는 빼고 따로 보여줌. 위험 한도(TVL, 보상 비중, 락업, 감사, KYC, 페그) 필터.
 - `idle_cash/engine.py` 결정 엔진: propose / revise / reject / silent. 같은 제안·거절한 제안은 다시 안 묻는다(dedupe).
 - `idle_cash/coins.py` SOL·ETH 결정 엔진: propose / reject / stale / silent. `idle_cash/il.py` 비영구적 손실 계산.
-- `idle_cash/agent.py` LangChain Deep Agents: 메인 에이전트 + 서브에이전트 2개(evidence-checker, why-not-explainer). `propose_move`, `propose_coin_move`, 취소 도구는 `interrupt_on`으로 사람 승인 필수.
-- `mcp_server.py` MCP 도구 11개: `check_idle_cash`, `list_pools`, `get_status`, `answer_proposal`, `list_venues`, `recommend_venues`, `get_evidence`, `explain_why_not`, `check_idle_coins`, `answer_coin_proposal`, `compare_coin_options`.
+- `idle_cash/stocks.py` 이자 vs 토큰화 주식 엔진: propose / park / stale / silent. 스타일 3개(모멘텀, 가치, 기술적).
+- `idle_cash/agent.py` LangChain Deep Agents: 메인 에이전트 + 서브에이전트 3개(evidence-checker, why-not-explainer, market-analyst). 도구 18개 중 `propose_move`, `propose_coin_move`, `propose_stock_plan`과 취소 도구 3개는 `interrupt_on`으로 사람 승인 필수.
+- `mcp_server.py` MCP 도구 14개: `check_idle_cash`, `list_pools`, `get_status`, `answer_proposal`, `list_venues`, `recommend_venues`, `get_evidence`, `explain_why_not`, `check_idle_coins`, `answer_coin_proposal`, `compare_coin_options`, `check_invest`, `answer_invest_proposal`, `screen_stocks`.
 - `idle_cash/wallet_reader.py` 공개 주소로 잔액만 읽는다(솔라나 RPC, 이더리움 RPC). 개인키·복구 문구는 받지도 쓰지도 않고, 서명·전송 기능이 없다.
 - `idle_cash/live.py` DefiLlama 무료 yields API에서 실시간 풀 데이터 읽기(본인 컴퓨터에서 실행).
 - `data/pools/` 풀 스냅샷. day1~day3은 출처와 날짜가 붙은 실제 수치, day4만 일부러 숫자 하나를 바꾼 가정(what-if). 수수료·브리지 비용·페그는 가정값이고 파일에 그렇게 적어둠.
@@ -73,7 +92,7 @@ MCP 서버로 만들어서 Claude(커스텀 커넥터)나 ChatGPT(개발자 모�
 ## 실행
 ```
 pip install -r requirements.txt
-python run_replay.py            # LLM·네트워크 없이 시나리오 37단계 재생, logs/에 실행 로그
+python run_replay.py            # LLM·네트워크 없이 시나리오 53단계 재생, logs/에 실행 로그
 python tests/mcp_client_smoke.py # MCP 클라이언트로 서버 호출 테스트
 python tests/agent_offline_test.py # API 키 없이 딥에이전트 그래프 점검
 python mcp_server.py             # stdio (Claude Desktop)
@@ -122,9 +141,19 @@ cp .env.example .env    # 그다음 .env를 열어 ANTHROPIC_API_KEY, LANGSMITH_
 | C6 | 공격형인데 예상 변동 20% | propose: JitoSOL. 풀은 +20%일 때 $190 덜 벌어서 제외 |
 | C7 | 답하기 전에 사용자가 SOL을 직접 옮김 | 묻던 제안은 조용히 지우고 ETH 제안 |
 | C8 | 7일은 기다릴 수 있는 사용자의 ETH | propose: Lido, 바로 팔 필요 없어서 한 달 $4.15 |
+| I1 | USDC 2년 안 씀, 목표 주식 40%, 경고 2개 | propose: 차이 $920의 절반 $460 (SPYx $230 + MRKx·LLYx·KOx) |
+| I1-decline / I2 | 거절, 다음 날 같은 조건 | hold, silent |
+| I3 / I3-again | 90일 안에 쓸 수도 있는 돈 | park 한 번, 그다음 silent |
+| I4 | 하루 넘은 자료는 안 받는 사용자 | stale |
+| I5 / I5-approve | 가치 스타일 | propose: MRKx·ABBVx·NVDAx, NVDA는 가치 함정 주의. 승인 → paper_executed |
+| I6 / I7 | 이틀 뒤 / 일주일 뒤 | silent(나눠 사는 중) / propose: 남은 차이 $460의 절반 $230, MRK는 자료가 오래돼 빠짐 |
+| I8 | 위험 2단계 | propose: SPYx $460만 |
+| I9 / approve / cancel | 기술적 스타일 | propose: KOx·AMZNx·MRKx(RSI 40~60), 승인 후 취소 |
+| I10 | **가정** 스트레스(경고 4개) | propose: 3분의 1인 $307 |
+| I11 | 목표 비중 3% | park: 살 금액이 최소 주문 $50보다 작음 |
 
 ## 주의
-투자 권유가 아니다. 금리는 적힌 날짜의 실제 자료지만 계속 바뀐다. 예상손실·수수료·브리지 비용·스왑 비용은 가정값이다. 비영구적 손실 계산은 전체 구간 풀 기준이라 좁은 구간 풀의 실제 손실은 더 크다. 실제 거래 기능은 없다(모의 실행만).
+투자 권유가 아니다. 주식 후보는 사용자가 정한 스타일 규칙으로 거른 목록이고, 주가·지표는 적힌 날짜의 스냅샷이다(실시간 아님). 금리는 적힌 날짜의 실제 자료지만 계속 바뀐다. 예상손실·수수료·브리지 비용·스왑 비용은 가정값이다. 비영구적 손실 계산은 전체 구간 풀 기준이라 좁은 구간 풀의 실제 손실은 더 크다. 실제 거래 기능은 없다(모의 실행만).
 
 ## 딥에이전트가 하는 일
 
@@ -134,13 +163,14 @@ cp .env.example .env    # 그다음 .env를 열어 ANTHROPIC_API_KEY, LANGSMITH_
 |---|---|---|
 | 계획 | 지갑을 점검하고, 근거 확인 후 묻는 순서를 `write_todos`로 세움 | 내장 |
 | 근거 확인 (evidence-checker) | 제안 직전에 금리의 출처·날짜·등급(강함/보통/약함/없음)을 보고, 저장된 링크를 열어 그 숫자가 아직 맞는지 비교. 안 맞거나 못 열면 그대로 말함 | `get_evidence`, `check_source` |
+| 시장 전망 (market-analyst) | 주식 제안 전에 켜진 경고 신호, 강한·약한 섹터, 후보별 위험, "무엇이 바뀌면 계획이 바뀌는지"를 3줄로 씀. 가격 예측은 안 함 | `get_evidence('macro')`, `screen_stocks` |
 | 반문 답하기 (why-not-explainer) | "왜 SOL-USDC 풀은 아니야?" 같은 질문에 엔진이 쓴 비교표로 답함 | `explain_why_not`, `compare_coin_options` |
 | 기록 | 점검·답변마다 결정과 근거를 `memory/decisions.jsonl`에 한 줄씩 남김 | `trace.py` |
 
-`propose_move`, `cancel_last_move`, `propose_coin_move`, `cancel_coin_move`는 `interrupt_on`으로 막혀 있어서 사람이 승인해야 실행되고, 실행도 모의로만 기록돼.
+`propose_move`, `cancel_last_move`, `propose_coin_move`, `cancel_coin_move`, `propose_stock_plan`, `cancel_stock_plan`은 `interrupt_on`으로 막혀 있어서 사람이 승인해야 실행되고, 실행도 모의로만 기록돼.
 
 `check_source`는 데이터에 저장된 링크만 열고, 페이지 글은 데이터로만 다뤄 (페이지에 적힌 지시는 따르지 않음). 개발 환경에서는 외부 사이트 접속이 막혀 있어서 이 기능은 내 컴퓨터에서 돌려야 확인돼.
 
-`tests/agent_offline_test.py`는 API 키 없이 대본대로 움직이는 가짜 모델로 실제 딥에이전트 그래프를 돌려. 지갑 점검 → 근거 확인 서브에이전트 호출 → 승인 대기 → 승인 → 기록까지, 스테이블코인과 SOL 두 번 확인해.
+`tests/agent_offline_test.py`는 API 키 없이 대본대로 움직이는 가짜 모델로 실제 딥에이전트 그래프를 돌려. 지갑 점검 → 근거 확인 서브에이전트 호출 → 승인 대기 → 승인 → 기록까지, 스테이블코인, SOL, 토큰화 주식(시장 전망 서브에이전트 포함) 세 번 확인해.
 
 근거 확인 중에 실제로 하나 찾았어. Jupiter Lend와 Save 금리는 aprscope의 Kamino USDC 페이지 아래 '비슷한 풀' 목록에서 가져온 숫자인데, 출처 설명이 전용 페이지처럼 적혀 있었어. 이제 출처 설명을 그대로 고쳐 적었어.

@@ -1,0 +1,235 @@
+{
+  "step": "I9",
+  "today": "2026-12-13",
+  "event": "invest_check",
+  "story": "Technical style: uptrend (price and 50-day line above the 200-day line) and RSI 40-60 (pullback). Hot names (RSI 70+) wait.",
+  "settings_changed": {
+    "style": "technical"
+  },
+  "expected": "propose",
+  "got": "propose",
+  "pass": true,
+  "message_to_user": "이 돈은 730일 동안 안 쓴다고 했고, 목표 주식 비중 40%까지 $920가 비어 있어. 시장 경고 신호가 2개(SPY 705.29 vs 200일선 733.24, VIX 26.23 (기준 25))라서 이번엔 차이의 절반인 $460만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 $1,840는 계속 이자 받는 데 둘게. 기술적(추세·눌림목) 기준 후보: SPYx $230, KOx $77, AMZNx $77, MRKx $77. 네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함. 모의 매수로 기록할까?",
+  "result": {
+    "decision": "propose",
+    "mode": "paper",
+    "cash_usd": 2300.0,
+    "reserve_usd": 300,
+    "stocks_usd": 0,
+    "target_stock_pct": 40,
+    "money_horizon_days": 730,
+    "min_hold_days": 365,
+    "gap_usd": 920.0,
+    "amount_usd": 460.0,
+    "left_parked_usd": 1840.0,
+    "macro": {
+      "flags": {
+        "trend": {
+          "on": true,
+          "value": "SPY 705.29 vs 200일선 733.24",
+          "as_of": "2026-12-11"
+        },
+        "vix": {
+          "on": true,
+          "value": "VIX 26.23 (기준 25)",
+          "as_of": "2026-12-10"
+        },
+        "credit": {
+          "on": false,
+          "value": "HY 가산금리 3.76% (기준 5.0%)",
+          "as_of": "2026-12-10"
+        },
+        "curve": {
+          "on": false,
+          "value": "10년-2년 0.14%p (기준 0.0%p 미만이면 경고)",
+          "as_of": "2026-12-11"
+        },
+        "liquidity": {
+          "on": false,
+          "value": "연준 자산 4주 변화 -0.23% (기준 -0.5%)",
+          "as_of": "2026-12-09"
+        }
+      },
+      "on": [
+        "trend",
+        "vix"
+      ],
+      "count": 2,
+      "speed": 0.5,
+      "speed_text": "차이의 절반",
+      "cash_yield_context": "3개월 미국 국채 4.25% (2026-12-10)"
+    },
+    "screen": {
+      "style": "technical",
+      "style_ko": "기술적(추세·눌림목)",
+      "picks": [
+        {
+          "ticker": "KO",
+          "token": "KOx",
+          "sector": "Consumer Defensive",
+          "score": -1.1000000000000014,
+          "why": "200일선 위 13.06%, 50일선>200일선, RSI 51.1(상승 추세 속 눌림)"
+        },
+        {
+          "ticker": "AMZN",
+          "token": "AMZNx",
+          "sector": "Consumer Cyclical",
+          "score": -3.3200000000000003,
+          "why": "200일선 위 1.51%, 50일선>200일선, RSI 46.68(상승 추세 속 눌림)"
+        },
+        {
+          "ticker": "MRK",
+          "token": "MRKx",
+          "sector": "Healthcare",
+          "score": -3.450000000000003,
+          "why": "200일선 위 11.05%, 50일선>200일선, RSI 53.45(상승 추세 속 눌림)"
+        }
+      ],
+      "core": "SPYx",
+      "excluded": [
+        {
+          "ticker": "NFLX",
+          "reason": "가격 자료가 23일 지남 (2026-11-20), 기준 10일"
+        },
+        {
+          "ticker": "HD",
+          "reason": "가격 자료가 16일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "WMT",
+          "reason": "가격 자료가 16일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "COST",
+          "reason": "토큰화 주식(xStocks) 목록에 없어서 살 수 없음"
+        },
+        {
+          "ticker": "UNH",
+          "reason": "가격 자료가 16일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "XOM",
+          "reason": "가격 자료가 16일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "GE",
+          "reason": "가격 자료가 23일 지남 (2026-11-20), 기준 10일"
+        },
+        {
+          "ticker": "RTX",
+          "reason": "가격 자료가 23일 지남 (2026-11-20), 기준 10일"
+        }
+      ],
+      "skipped": [
+        {
+          "ticker": "MSFT",
+          "reason": "상승 추세 아님(가격 또는 50일선이 200일선 아래)"
+        },
+        {
+          "ticker": "NVDA",
+          "reason": "상승 추세 아님(가격 또는 50일선이 200일선 아래)"
+        },
+        {
+          "ticker": "AVGO",
+          "reason": "상승 추세 아님(가격 또는 50일선이 200일선 아래)"
+        },
+        {
+          "ticker": "GOOGL",
+          "reason": "상승 추세 아님(가격 또는 50일선이 200일선 아래)"
+        },
+        {
+          "ticker": "META",
+          "reason": "RSI 62.53가 눌림 구간 40~60 밖"
+        },
+        {
+          "ticker": "TSLA",
+          "reason": "상승 추세 아님(가격 또는 50일선이 200일선 아래)"
+        },
+        {
+          "ticker": "JNJ",
+          "reason": "RSI 38.03가 눌림 구간 40~60 밖"
+        },
+        {
+          "ticker": "JPM",
+          "reason": "상승 추세 아님(가격 또는 50일선이 200일선 아래)"
+        },
+        {
+          "ticker": "BAC",
+          "reason": "상승 추세 아님(가격 또는 50일선이 200일선 아래)"
+        },
+        {
+          "ticker": "CVX",
+          "reason": "상승 추세 아님(가격 또는 50일선이 200일선 아래)"
+        }
+      ],
+      "meta": {
+        "rule": "가격>200일선, 50일선>200일선, RSI 40~60; 70 이상은 대기"
+      },
+      "universe_size": 19,
+      "spy_age_days": 2
+    },
+    "plan": [
+      {
+        "token": "SPYx",
+        "amount_usd": 230.0,
+        "why": "위험 3단계: 절반은 S&P 500 ETF"
+      },
+      {
+        "token": "KOx",
+        "amount_usd": 76.67,
+        "why": "200일선 위 13.06%, 50일선>200일선, RSI 51.1(상승 추세 속 눌림)",
+        "caution": null
+      },
+      {
+        "token": "AMZNx",
+        "amount_usd": 76.67,
+        "why": "200일선 위 1.51%, 50일선>200일선, RSI 46.68(상승 추세 속 눌림)",
+        "caution": null
+      },
+      {
+        "token": "MRKx",
+        "amount_usd": 76.67,
+        "why": "200일선 위 11.05%, 50일선>200일선, RSI 53.45(상승 추세 속 눌림)",
+        "caution": null
+      }
+    ],
+    "key": "invest:technical:SPYx+KOx+AMZNx+MRKx",
+    "disclaimer": "네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함."
+  },
+  "state_after": {
+    "pending": {
+      "key": "invest:technical:SPYx+KOx+AMZNx+MRKx",
+      "plan": [
+        {
+          "token": "SPYx",
+          "amount_usd": 230.0,
+          "why": "위험 3단계: 절반은 S&P 500 ETF"
+        },
+        {
+          "token": "KOx",
+          "amount_usd": 76.67,
+          "why": "200일선 위 13.06%, 50일선>200일선, RSI 51.1(상승 추세 속 눌림)",
+          "caution": null
+        },
+        {
+          "token": "AMZNx",
+          "amount_usd": 76.67,
+          "why": "200일선 위 1.51%, 50일선>200일선, RSI 46.68(상승 추세 속 눌림)",
+          "caution": null
+        },
+        {
+          "token": "MRKx",
+          "amount_usd": 76.67,
+          "why": "200일선 위 11.05%, 50일선>200일선, RSI 53.45(상승 추세 속 눌림)",
+          "caution": null
+        }
+      ],
+      "amount_usd": 460.0,
+      "date": "2026-12-13"
+    },
+    "declined": {},
+    "positions": [],
+    "noted": {},
+    "history": []
+  }
+}

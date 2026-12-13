@@ -1,0 +1,27 @@
+{
+  "step": "I4",
+  "today": "2026-12-13",
+  "event": "invest_check",
+  "story": "A strict user who accepts only 1-day-old prices: the SPY close is 2 days old, so nothing is proposed.",
+  "settings_changed": {
+    "max_data_age_days": 1
+  },
+  "expected": "stale",
+  "got": "stale",
+  "pass": true,
+  "message_to_user": "주가·시장 자료가 2026-12-11 기준이라 1일을 넘었어. 새 자료가 들어오기 전엔 주식 쪽 제안 안 할게.",
+  "result": {
+    "decision": "stale",
+    "oldest": "2026-12-11",
+    "max_age_days": 1
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {},
+    "positions": [],
+    "noted": {
+      "stale:2026-12-11": "2026-12-13"
+    },
+    "history": []
+  }
+}

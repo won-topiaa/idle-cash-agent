@@ -1,394 +1,553 @@
 {
- "note": "Replayed events. S1-S3 and the recommendations use real dated data; S4-S6 change one real number on purpose (what-if).",
- "steps": [
-  {
-   "id": "S1",
-   "today": "2026-12-10",
-   "pools": "day1",
-   "event": "daily_check",
-   "expect": "propose",
-   "story": "USDC (Solana, sample wallet) has sat idle 5 days. Real rates: Jupiter Lend 3.23% beats Aave on Ethereum once bridge and fees are counted."
-  },
-  {
-   "id": "S1-approve",
-   "today": "2026-12-10",
-   "event": "user_answer",
-   "answer": "approve",
-   "expect": "paper_executed"
-  },
-  {
-   "id": "S2",
-   "today": "2026-12-11",
-   "pools": "day2",
-   "event": "daily_check",
-   "expect": "silent",
-   "story": "Same real data. Nothing changed, so stay quiet."
-  },
-  {
-   "id": "S3",
-   "today": "2026-12-12",
-   "pools": "day3",
-   "event": "daily_check",
-   "expect": "reject",
-   "story": "The real Save USDC pool shows 3.77%, above what we earn, but holds only $4.6M. Say once why we skip it."
-  },
-  {
-   "id": "S4",
-   "today": "2026-12-13",
-   "pools": "day4",
-   "event": "daily_check",
-   "expect": "revise",
-   "story": "WHAT-IF: Jupiter Lend falls to 1.0%. Is moving to Aave on Ethereum worth the bridge and fees?"
-  },
-  {
-   "id": "S5",
-   "today": "2026-12-13",
-   "event": "user_answer",
-   "answer": "decline",
-   "expect": "hold",
-   "story": "The user says no. Hold, remember it, do not ask again for the same thing."
-  },
-  {
-   "id": "S6",
-   "today": "2026-12-14",
-   "pools": "day4",
-   "event": "daily_check",
-   "expect": "silent",
-   "story": "Same what-if as the declined proposal. Stay quiet."
-  },
-  {
-   "id": "R1",
-   "event": "recommend",
-   "asset": "USD_STABLE",
-   "amount": 2000,
-   "risk_level": 3,
-   "target": 4.0,
-   "hold_days": 30,
-   "expect": "sky_susds",
-   "story": "Real rates (2026-12): at risk level 3 nothing reaches 4%. Pick the best one and say how far short it is."
-  },
-  {
-   "id": "R2",
-   "event": "recommend",
-   "asset": "USD_STABLE",
-   "amount": 2000,
-   "risk_level": 2,
-   "target": 4.0,
-   "hold_days": 30,
-   "expect": "none",
-   "story": "보수: 스테이블코인엔 맞는 곳 없음, 3단계가 필요하다고 알려줌"
-  },
-  {
-   "id": "R3",
-   "event": "recommend",
-   "asset": "USD_STABLE",
-   "amount": 2000,
-   "risk_level": 4,
-   "target": 4.0,
-   "hold_days": 120,
-   "expect": "pendle_pt",
-   "story": "Willing to take level-4 risk and leave the money for about 4 months: a Pendle fixed rate reaches 4%."
-  },
-  {
-   "id": "S7",
-   "today": "2026-12-14",
-   "pools": "day5",
-   "event": "daily_check",
-   "expect": "revise",
-   "story": "WHAT-IF: after the decline, Jupiter falls further to 0.1%. The gap grew by more than 0.5%p, so ask again once."
-  },
-  {
-   "id": "S7-decline",
-   "today": "2026-12-14",
-   "event": "user_answer",
-   "answer": "decline",
-   "expect": "hold"
-  },
-  {
-   "id": "T1",
-   "reset": true,
-   "today": "2026-12-10",
-   "pools": "day1",
-   "event": "daily_check",
-   "expect": "propose",
-   "story": "New run. Same start as S1: propose Jupiter Lend."
-  },
-  {
-   "id": "T2",
-   "today": "2026-12-11",
-   "pools": "day1",
-   "wallet": {
-    "note": "Sample wallet after the user moved the USDC out by themselves.",
-    "balances": [
-     {
-      "asset": "USDC",
-      "chain": "solana",
-      "amount": 0.0,
-      "idle_since": "2026-12-11",
-      "location": "wallet"
-     }
-    ],
-    "positions": []
-   },
-   "event": "daily_check",
-   "expect": "silent",
-   "story": "The user moved the USDC out by themselves before answering. Drop the proposal quietly (resolved)."
-  },
-  {
-   "id": "T3",
-   "reset": true,
-   "today": "2026-12-10",
-   "pools": "day1",
-   "wallet": {
-    "note": "Sample wallet with two idle stablecoins.",
-    "balances": [
-     {
-      "asset": "USDC",
-      "chain": "solana",
-      "amount": 2300.0,
-      "idle_since": "2026-12-05",
-      "location": "wallet"
-     },
-     {
-      "asset": "USDT",
-      "chain": "ethereum",
-      "amount": 5000.0,
-      "idle_since": "2026-12-01",
-      "location": "wallet"
-     }
-    ],
-    "positions": []
-   },
-   "event": "daily_check",
-   "expect": "propose",
-   "story": "USDC 2,300 (Solana) and USDT 5,000 (Ethereum) are both idle. Pick the one with the bigger monthly gain and mention the other."
-  },
-  {
-   "id": "T3-approve",
-   "today": "2026-12-10",
-   "event": "user_answer",
-   "answer": "approve",
-   "expect": "paper_executed"
-  },
-  {
-   "id": "T4",
-   "today": "2026-12-10",
-   "event": "user_answer",
-   "answer": "cancel",
-   "expect": "paper_cancelled",
-   "story": "The user changes their mind right after approving. Undo the paper move."
-  },
-  {
-   "id": "T5",
-   "reset": true,
-   "today": "2026-12-10",
-   "pools": "day1",
-   "event": "daily_check",
-   "expect": "propose",
-   "story": "New run."
-  },
-  {
-   "id": "T5-approve",
-   "today": "2026-12-10",
-   "event": "user_answer",
-   "answer": "approve",
-   "expect": "paper_executed"
-  },
-  {
-   "id": "T6",
-   "today": "2026-12-11",
-   "pools": "whatif_tvl_crash",
-   "event": "daily_check",
-   "expect": "alert",
-   "story": "WHAT-IF: the pool holding the money shrinks 99% in a day. Warn at once."
-  },
-  {
-   "id": "T7",
-   "today": "2026-12-12",
-   "pools": "whatif_tvl_crash",
-   "event": "daily_check",
-   "expect": "silent",
-   "story": "Same situation next day. The warning was already sent; don't repeat it."
-  },
-  {
-   "id": "T8",
-   "today": "2026-12-12",
-   "pools": "whatif_depeg",
-   "event": "daily_check",
-   "expect": "alert",
-   "story": "WHAT-IF: USDC trades at 0.97. A different danger, so warn."
-  },
-  {
-   "id": "T9",
-   "today": "2026-12-12",
-   "pools": "whatif_missing",
-   "event": "daily_check",
-   "expect": "alert",
-   "story": "WHAT-IF: no data for the pool holding the money. Say it can't be checked instead of calling it 0%."
-  },
-  {
-   "id": "T10",
-   "today": "2027-03-01",
-   "pools": "day1",
-   "event": "daily_check",
-   "expect": "stale",
-   "story": "Months later with no new data. Say once that it can't be checked; propose nothing."
-  },
-  {
-   "id": "T11",
-   "today": "2027-03-02",
-   "pools": "day1",
-   "event": "daily_check",
-   "expect": "silent",
-   "story": "Still old data. Already said so; stay quiet."
-  },
-  {
-   "id": "C1",
-   "reset": true,
-   "today": "2026-12-12",
-   "event": "coin_check",
-   "snapshot": "day1",
-   "expect": "propose",
-   "story": "SOL 40 has sat idle 7 days. JitoSOL 5.05% (solanacompass) wins; SOL unstakes in about a day so no swap cost. Volatile SOL-USDC pool is skipped: it would turn half the SOL into USDC."
-  },
-  {
-   "id": "C1-approve",
-   "today": "2026-12-12",
-   "event": "coin_answer",
-   "answer": "approve",
-   "expect": "paper_executed"
-  },
-  {
-   "id": "C2",
-   "today": "2026-12-12",
-   "event": "coin_check",
-   "snapshot": "day1",
-   "expect": "propose",
-   "story": "ETH 1.5 idle 11 days. Lido 2.95% (official 7-day average). Unstaking takes 1-5 days, longer than the 3-day cash need, so the exit is priced as an instant swap. Clears the $3/month bar just barely; Aave ETH lending ($1.38) does not."
-  },
-  {
-   "id": "C2-decline",
-   "today": "2026-12-12",
-   "event": "coin_answer",
-   "answer": "decline",
-   "expect": "hold"
-  },
-  {
-   "id": "C3",
-   "today": "2026-12-13",
-   "event": "coin_check",
-   "snapshot": "day1",
-   "expect": "silent",
-   "story": "Next day: SOL is placed and the ETH proposal was declined, nothing got better, so the agent stays quiet."
-  },
-  {
-   "id": "C4",
-   "today": "2026-12-20",
-   "event": "coin_check",
-   "snapshot": "day1",
-   "expect": "stale",
-   "story": "A week later the stored rates are too old to act on: the agent says so once."
-  },
-  {
-   "id": "C4b",
-   "today": "2026-12-20",
-   "event": "coin_check",
-   "snapshot": "day1",
-   "expect": "silent",
-   "story": "Same stale data again: no repeat message."
-  },
-  {
-   "id": "C5",
-   "reset": true,
-   "today": "2026-12-12",
-   "event": "coin_check",
-   "snapshot": "day1",
-   "expect": "propose",
-   "prefs": {
-    "allow_exposure_change": true,
-    "risk_level": 4,
-    "max_expected_move_pct": 3
-   },
-   "story": "An aggressive user allows half the SOL to become USDC and expects SOL to move only 3% in a month. The SOL-USDC pool (lowest sourced fee rate 26.3%) breaks even up to +4.28%, so it is proposed, with the loss table."
-  },
-  {
-   "id": "C5-decline",
-   "today": "2026-12-12",
-   "event": "coin_answer",
-   "answer": "decline",
-   "expect": "hold"
-  },
-  {
-   "id": "C6",
-   "reset": true,
-   "today": "2026-12-12",
-   "event": "coin_check",
-   "snapshot": "day1",
-   "expect": "propose",
-   "prefs": {
-    "allow_exposure_change": true,
-    "risk_level": 4,
-    "max_expected_move_pct": 20
-   },
-   "story": "Same aggressive user but expecting a 20% move: the pool would earn $190 less than holding SOL if SOL rose 20%, so JitoSOL is proposed and the pool is listed as rejected with that reason."
-  },
-  {
-   "id": "C7",
-   "today": "2026-12-13",
-   "event": "coin_check",
-   "snapshot": "day1",
-   "wallet": {
-    "note": "Sample wallet for the demo. Not a real address. Set SOLANA_ADDRESS / EVM_ADDRESS in .env to read a real wallet (read-only).",
-    "balances": [
-     {
-      "asset": "USDC",
-      "chain": "solana",
-      "amount": 2300.0,
-      "idle_since": "2026-12-05",
-      "location": "wallet"
-     },
-     {
-      "asset": "SOL",
-      "chain": "solana",
-      "amount": 0.5,
-      "idle_since": "2026-12-05",
-      "location": "wallet"
-     },
-     {
-      "asset": "ETH",
-      "chain": "ethereum",
-      "amount": 1.5,
-      "idle_since": "2026-12-01",
-      "location": "wallet"
-     }
-    ],
-    "positions": []
-   },
-   "expect": "propose",
-   "story": "The user moved the SOL themselves before answering. The pending SOL question is dropped quietly and the ETH proposal comes next."
-  },
-  {
-   "id": "C8",
-   "reset": true,
-   "today": "2026-12-12",
-   "event": "coin_check",
-   "snapshot": "day1",
-   "wallet": {
-    "balances": [
-     {
-      "asset": "ETH",
-      "chain": "ethereum",
-      "amount": 1.5,
-      "idle_since": "2026-12-01",
-      "location": "wallet"
-     }
-    ]
-   },
-   "prefs": {
-    "need_cash_within_days": 7
-   },
-   "expect": "propose",
-   "story": "A user who can wait a week for cash: Lido exit is priced as normal unstaking (no swap cost), so the monthly gain rises from $3.09 to about $4.15."
-  }
- ]
+  "note": "Replayed events. S1-S3 and the recommendations use real dated data; S4-S6 change one real number on purpose (what-if).",
+  "steps": [
+    {
+      "id": "S1",
+      "today": "2026-12-10",
+      "pools": "day1",
+      "event": "daily_check",
+      "expect": "propose",
+      "story": "USDC (Solana, sample wallet) has sat idle 5 days. Real rates: Jupiter Lend 3.23% beats Aave on Ethereum once bridge and fees are counted."
+    },
+    {
+      "id": "S1-approve",
+      "today": "2026-12-10",
+      "event": "user_answer",
+      "answer": "approve",
+      "expect": "paper_executed"
+    },
+    {
+      "id": "S2",
+      "today": "2026-12-11",
+      "pools": "day2",
+      "event": "daily_check",
+      "expect": "silent",
+      "story": "Same real data. Nothing changed, so stay quiet."
+    },
+    {
+      "id": "S3",
+      "today": "2026-12-12",
+      "pools": "day3",
+      "event": "daily_check",
+      "expect": "reject",
+      "story": "The real Save USDC pool shows 3.77%, above what we earn, but holds only $4.6M. Say once why we skip it."
+    },
+    {
+      "id": "S4",
+      "today": "2026-12-13",
+      "pools": "day4",
+      "event": "daily_check",
+      "expect": "revise",
+      "story": "WHAT-IF: Jupiter Lend falls to 1.0%. Is moving to Aave on Ethereum worth the bridge and fees?"
+    },
+    {
+      "id": "S5",
+      "today": "2026-12-13",
+      "event": "user_answer",
+      "answer": "decline",
+      "expect": "hold",
+      "story": "The user says no. Hold, remember it, do not ask again for the same thing."
+    },
+    {
+      "id": "S6",
+      "today": "2026-12-14",
+      "pools": "day4",
+      "event": "daily_check",
+      "expect": "silent",
+      "story": "Same what-if as the declined proposal. Stay quiet."
+    },
+    {
+      "id": "R1",
+      "event": "recommend",
+      "asset": "USD_STABLE",
+      "amount": 2000,
+      "risk_level": 3,
+      "target": 4.0,
+      "hold_days": 30,
+      "expect": "sky_susds",
+      "story": "Real rates (2026-12): at risk level 3 nothing reaches 4%. Pick the best one and say how far short it is."
+    },
+    {
+      "id": "R2",
+      "event": "recommend",
+      "asset": "USD_STABLE",
+      "amount": 2000,
+      "risk_level": 2,
+      "target": 4.0,
+      "hold_days": 30,
+      "expect": "none",
+      "story": "보수: 스테이블코인엔 맞는 곳 없음, 3단계가 필요하다고 알려줌"
+    },
+    {
+      "id": "R3",
+      "event": "recommend",
+      "asset": "USD_STABLE",
+      "amount": 2000,
+      "risk_level": 4,
+      "target": 4.0,
+      "hold_days": 120,
+      "expect": "pendle_pt",
+      "story": "Willing to take level-4 risk and leave the money for about 4 months: a Pendle fixed rate reaches 4%."
+    },
+    {
+      "id": "S7",
+      "today": "2026-12-14",
+      "pools": "day5",
+      "event": "daily_check",
+      "expect": "revise",
+      "story": "WHAT-IF: after the decline, Jupiter falls further to 0.1%. The gap grew by more than 0.5%p, so ask again once."
+    },
+    {
+      "id": "S7-decline",
+      "today": "2026-12-14",
+      "event": "user_answer",
+      "answer": "decline",
+      "expect": "hold"
+    },
+    {
+      "id": "T1",
+      "reset": true,
+      "today": "2026-12-10",
+      "pools": "day1",
+      "event": "daily_check",
+      "expect": "propose",
+      "story": "New run. Same start as S1: propose Jupiter Lend."
+    },
+    {
+      "id": "T2",
+      "today": "2026-12-11",
+      "pools": "day1",
+      "wallet": {
+        "note": "Sample wallet after the user moved the USDC out by themselves.",
+        "balances": [
+          {
+            "asset": "USDC",
+            "chain": "solana",
+            "amount": 0.0,
+            "idle_since": "2026-12-11",
+            "location": "wallet"
+          }
+        ],
+        "positions": []
+      },
+      "event": "daily_check",
+      "expect": "silent",
+      "story": "The user moved the USDC out by themselves before answering. Drop the proposal quietly (resolved)."
+    },
+    {
+      "id": "T3",
+      "reset": true,
+      "today": "2026-12-10",
+      "pools": "day1",
+      "wallet": {
+        "note": "Sample wallet with two idle stablecoins.",
+        "balances": [
+          {
+            "asset": "USDC",
+            "chain": "solana",
+            "amount": 2300.0,
+            "idle_since": "2026-12-05",
+            "location": "wallet"
+          },
+          {
+            "asset": "USDT",
+            "chain": "ethereum",
+            "amount": 5000.0,
+            "idle_since": "2026-12-01",
+            "location": "wallet"
+          }
+        ],
+        "positions": []
+      },
+      "event": "daily_check",
+      "expect": "propose",
+      "story": "USDC 2,300 (Solana) and USDT 5,000 (Ethereum) are both idle. Pick the one with the bigger monthly gain and mention the other."
+    },
+    {
+      "id": "T3-approve",
+      "today": "2026-12-10",
+      "event": "user_answer",
+      "answer": "approve",
+      "expect": "paper_executed"
+    },
+    {
+      "id": "T4",
+      "today": "2026-12-10",
+      "event": "user_answer",
+      "answer": "cancel",
+      "expect": "paper_cancelled",
+      "story": "The user changes their mind right after approving. Undo the paper move."
+    },
+    {
+      "id": "T5",
+      "reset": true,
+      "today": "2026-12-10",
+      "pools": "day1",
+      "event": "daily_check",
+      "expect": "propose",
+      "story": "New run."
+    },
+    {
+      "id": "T5-approve",
+      "today": "2026-12-10",
+      "event": "user_answer",
+      "answer": "approve",
+      "expect": "paper_executed"
+    },
+    {
+      "id": "T6",
+      "today": "2026-12-11",
+      "pools": "whatif_tvl_crash",
+      "event": "daily_check",
+      "expect": "alert",
+      "story": "WHAT-IF: the pool holding the money shrinks 99% in a day. Warn at once."
+    },
+    {
+      "id": "T7",
+      "today": "2026-12-12",
+      "pools": "whatif_tvl_crash",
+      "event": "daily_check",
+      "expect": "silent",
+      "story": "Same situation next day. The warning was already sent; don't repeat it."
+    },
+    {
+      "id": "T8",
+      "today": "2026-12-12",
+      "pools": "whatif_depeg",
+      "event": "daily_check",
+      "expect": "alert",
+      "story": "WHAT-IF: USDC trades at 0.97. A different danger, so warn."
+    },
+    {
+      "id": "T9",
+      "today": "2026-12-12",
+      "pools": "whatif_missing",
+      "event": "daily_check",
+      "expect": "alert",
+      "story": "WHAT-IF: no data for the pool holding the money. Say it can't be checked instead of calling it 0%."
+    },
+    {
+      "id": "T10",
+      "today": "2027-03-01",
+      "pools": "day1",
+      "event": "daily_check",
+      "expect": "stale",
+      "story": "Months later with no new data. Say once that it can't be checked; propose nothing."
+    },
+    {
+      "id": "T11",
+      "today": "2027-03-02",
+      "pools": "day1",
+      "event": "daily_check",
+      "expect": "silent",
+      "story": "Still old data. Already said so; stay quiet."
+    },
+    {
+      "id": "C1",
+      "reset": true,
+      "today": "2026-12-12",
+      "event": "coin_check",
+      "snapshot": "day1",
+      "expect": "propose",
+      "story": "SOL 40 has sat idle 7 days. JitoSOL 5.05% (solanacompass) wins; SOL unstakes in about a day so no swap cost. Volatile SOL-USDC pool is skipped: it would turn half the SOL into USDC."
+    },
+    {
+      "id": "C1-approve",
+      "today": "2026-12-12",
+      "event": "coin_answer",
+      "answer": "approve",
+      "expect": "paper_executed"
+    },
+    {
+      "id": "C2",
+      "today": "2026-12-12",
+      "event": "coin_check",
+      "snapshot": "day1",
+      "expect": "propose",
+      "story": "ETH 1.5 idle 11 days. Lido 2.95% (official 7-day average). Unstaking takes 1-5 days, longer than the 3-day cash need, so the exit is priced as an instant swap. Clears the $3/month bar just barely; Aave ETH lending ($1.38) does not."
+    },
+    {
+      "id": "C2-decline",
+      "today": "2026-12-12",
+      "event": "coin_answer",
+      "answer": "decline",
+      "expect": "hold"
+    },
+    {
+      "id": "C3",
+      "today": "2026-12-13",
+      "event": "coin_check",
+      "snapshot": "day1",
+      "expect": "silent",
+      "story": "Next day: SOL is placed and the ETH proposal was declined, nothing got better, so the agent stays quiet."
+    },
+    {
+      "id": "C4",
+      "today": "2026-12-20",
+      "event": "coin_check",
+      "snapshot": "day1",
+      "expect": "stale",
+      "story": "A week later the stored rates are too old to act on: the agent says so once."
+    },
+    {
+      "id": "C4b",
+      "today": "2026-12-20",
+      "event": "coin_check",
+      "snapshot": "day1",
+      "expect": "silent",
+      "story": "Same stale data again: no repeat message."
+    },
+    {
+      "id": "C5",
+      "reset": true,
+      "today": "2026-12-12",
+      "event": "coin_check",
+      "snapshot": "day1",
+      "expect": "propose",
+      "prefs": {
+        "allow_exposure_change": true,
+        "risk_level": 4,
+        "max_expected_move_pct": 3
+      },
+      "story": "An aggressive user allows half the SOL to become USDC and expects SOL to move only 3% in a month. The SOL-USDC pool (lowest sourced fee rate 26.3%) breaks even up to +4.28%, so it is proposed, with the loss table."
+    },
+    {
+      "id": "C5-decline",
+      "today": "2026-12-12",
+      "event": "coin_answer",
+      "answer": "decline",
+      "expect": "hold"
+    },
+    {
+      "id": "C6",
+      "reset": true,
+      "today": "2026-12-12",
+      "event": "coin_check",
+      "snapshot": "day1",
+      "expect": "propose",
+      "prefs": {
+        "allow_exposure_change": true,
+        "risk_level": 4,
+        "max_expected_move_pct": 20
+      },
+      "story": "Same aggressive user but expecting a 20% move: the pool would earn $190 less than holding SOL if SOL rose 20%, so JitoSOL is proposed and the pool is listed as rejected with that reason."
+    },
+    {
+      "id": "C7",
+      "today": "2026-12-13",
+      "event": "coin_check",
+      "snapshot": "day1",
+      "wallet": {
+        "note": "Sample wallet for the demo. Not a real address. Set SOLANA_ADDRESS / EVM_ADDRESS in .env to read a real wallet (read-only).",
+        "balances": [
+          {
+            "asset": "USDC",
+            "chain": "solana",
+            "amount": 2300.0,
+            "idle_since": "2026-12-05",
+            "location": "wallet"
+          },
+          {
+            "asset": "SOL",
+            "chain": "solana",
+            "amount": 0.5,
+            "idle_since": "2026-12-05",
+            "location": "wallet"
+          },
+          {
+            "asset": "ETH",
+            "chain": "ethereum",
+            "amount": 1.5,
+            "idle_since": "2026-12-01",
+            "location": "wallet"
+          }
+        ],
+        "positions": []
+      },
+      "expect": "propose",
+      "story": "The user moved the SOL themselves before answering. The pending SOL question is dropped quietly and the ETH proposal comes next."
+    },
+    {
+      "id": "C8",
+      "reset": true,
+      "today": "2026-12-12",
+      "event": "coin_check",
+      "snapshot": "day1",
+      "wallet": {
+        "balances": [
+          {
+            "asset": "ETH",
+            "chain": "ethereum",
+            "amount": 1.5,
+            "idle_since": "2026-12-01",
+            "location": "wallet"
+          }
+        ]
+      },
+      "prefs": {
+        "need_cash_within_days": 7
+      },
+      "expect": "propose",
+      "story": "A user who can wait a week for cash: Lido exit is priced as normal unstaking (no swap cost), so the monthly gain rises from $3.09 to about $4.15."
+    },
+    {
+      "id": "I1",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "expect": "propose",
+      "story": "USDC can stay put for 2 years (user's own horizon) and the target stock share is 40%. Two warning flags are on (SPY below its 200-day line, VIX 26.23), so only half the gap, $460, is proposed: half SPYx, half momentum picks. The other $1,840 keeps earning."
+    },
+    {
+      "id": "I1-decline",
+      "today": "2026-12-13",
+      "event": "invest_answer",
+      "answer": "decline",
+      "expect": "hold"
+    },
+    {
+      "id": "I2",
+      "today": "2026-12-14",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "expect": "silent",
+      "story": "Same plan, same amount: not asked again after a no."
+    },
+    {
+      "id": "I3",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "prefs": {
+        "money_horizon_days": 90
+      },
+      "expect": "park",
+      "story": "The user may need this money in 90 days. Stocks need at least a year here, so the cash stays in yield and the agent says why once."
+    },
+    {
+      "id": "I3-again",
+      "today": "2026-12-14",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "prefs": {
+        "money_horizon_days": 90
+      },
+      "expect": "silent",
+      "story": "Same reason the next day: no repeat."
+    },
+    {
+      "id": "I4",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "prefs": {
+        "max_data_age_days": 1
+      },
+      "expect": "stale",
+      "story": "A strict user who accepts only 1-day-old prices: the SPY close is 2 days old, so nothing is proposed."
+    },
+    {
+      "id": "I5",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "prefs": {
+        "style": "value"
+      },
+      "expect": "propose",
+      "story": "Value style: names with a forward PE below their peers. NVDA is cheap but below its 200-day line, so it comes with a value-trap warning."
+    },
+    {
+      "id": "I5-approve",
+      "today": "2026-12-13",
+      "event": "invest_answer",
+      "answer": "approve",
+      "expect": "paper_executed"
+    },
+    {
+      "id": "I6",
+      "today": "2026-12-15",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "prefs": {
+        "style": "value"
+      },
+      "expect": "silent",
+      "story": "Buying in steps: 2 days after the last paper buy, the agent waits (7 days between buys)."
+    },
+    {
+      "id": "I7",
+      "today": "2026-12-20",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "prefs": {
+        "style": "value"
+      },
+      "expect": "propose",
+      "story": "A week later the next step is proposed against the smaller remaining gap."
+    },
+    {
+      "id": "I8",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "risk": {
+        "risk_level": 2
+      },
+      "expect": "propose",
+      "story": "Risk level 2: no single stocks, the whole step goes to the S&P 500 ETF (SPYx)."
+    },
+    {
+      "id": "I9",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "prefs": {
+        "style": "technical"
+      },
+      "expect": "propose",
+      "story": "Technical style: uptrend (price and 50-day line above the 200-day line) and RSI 40-60 (pullback). Hot names (RSI 70+) wait."
+    },
+    {
+      "id": "I9-approve",
+      "today": "2026-12-13",
+      "event": "invest_answer",
+      "answer": "approve",
+      "expect": "paper_executed"
+    },
+    {
+      "id": "I9-cancel",
+      "today": "2026-12-13",
+      "event": "invest_answer",
+      "answer": "cancel",
+      "expect": "paper_cancelled"
+    },
+    {
+      "id": "I10",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "invest_check",
+      "snapshot": "stress_test",
+      "expect": "propose",
+      "story": "Hand-made stress test (not real data): 4 flags on, so only a third of the gap is proposed."
+    },
+    {
+      "id": "I11",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "invest_check",
+      "snapshot": "day1",
+      "prefs": {
+        "target_stock_pct": 3
+      },
+      "expect": "park",
+      "story": "Target stock share 3%: half of the small gap is under the $50 minimum ticket, so the cash keeps earning."
+    }
+  ]
 }

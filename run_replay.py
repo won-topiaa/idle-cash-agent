@@ -5,6 +5,8 @@ from idle_cash.state import State
 from idle_cash.engine import daily_check, answer
 from idle_cash.messages import render, render_coin
 from idle_cash.coins import coin_check, coin_answer
+from idle_cash.stocks import invest_check, invest_answer
+from idle_cash.messages import render_invest
 import copy
 from idle_cash.recommend import recommend, render_ko
 
@@ -37,6 +39,27 @@ def main():
                        "message_to_user": msg, "result": r},
                       open(os.path.join(logs_dir, f"{s['id']}.json"), "w"), indent=2, ensure_ascii=False)
             print(f"[{'PASS' if passed else 'FAIL'}] {s['id']:<10} expect={s['expect']:<15} got={got:<15} {msg}")
+            continue
+        if s["event"] in ("invest_check", "invest_answer"):
+            if s["event"] == "invest_check":
+                prof = copy.deepcopy(profile)
+                prof["invest_preferences"].update(s.get("prefs", {}))
+                prof["preferences"].update(s.get("risk", {}))
+                snap = json.load(open(os.path.join(HERE, f"data/stocks/{s['snapshot']}.json")))
+                res = invest_check(state, step_wallet, snap, prof, s["today"])
+            else:
+                res = invest_answer(state, s["answer"], s["today"])
+            msg = render_invest(res)
+            passed = res["decision"] == s["expect"]
+            ok &= passed
+            json.dump({"step": s["id"], "today": s["today"], "event": s["event"], "story": s.get("story"),
+                       "settings_changed": {**s.get("prefs", {}), **s.get("risk", {})} or None, "expected": s["expect"],
+                       "got": res["decision"], "pass": passed, "message_to_user": msg, "result": res,
+                       "state_after": state.data.get("stocks")},
+                      open(os.path.join(logs_dir, f"{s['id']}.json"), "w"), indent=2, ensure_ascii=False)
+            state.save()
+            print(f"[{'PASS' if passed else 'FAIL'}] {s['id']:<10} expect={s['expect']:<15} got={res['decision']:<15} "
+                  f"{msg or '(조용히 넘어감)'}")
             continue
         if s["event"] in ("coin_check", "coin_answer"):
             if s["event"] == "coin_check":

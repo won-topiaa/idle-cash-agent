@@ -1,0 +1,132 @@
+{
+  "step": "I8",
+  "today": "2026-12-13",
+  "event": "invest_check",
+  "story": "Risk level 2: no single stocks, the whole step goes to the S&P 500 ETF (SPYx).",
+  "settings_changed": {
+    "risk_level": 2
+  },
+  "expected": "propose",
+  "got": "propose",
+  "pass": true,
+  "message_to_user": "이 돈은 730일 동안 안 쓴다고 했고, 목표 주식 비중 40%까지 $920가 비어 있어. 시장 경고 신호가 2개(SPY 705.29 vs 200일선 733.24, VIX 26.23 (기준 25))라서 이번엔 차이의 절반인 $460만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 $1,840는 계속 이자 받는 데 둘게. 지수 ETF 기준 후보: SPYx $460. 네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함. 모의 매수로 기록할까?",
+  "result": {
+    "decision": "propose",
+    "mode": "paper",
+    "cash_usd": 2300.0,
+    "reserve_usd": 300,
+    "stocks_usd": 0,
+    "target_stock_pct": 40,
+    "money_horizon_days": 730,
+    "min_hold_days": 365,
+    "gap_usd": 920.0,
+    "amount_usd": 460.0,
+    "left_parked_usd": 1840.0,
+    "macro": {
+      "flags": {
+        "trend": {
+          "on": true,
+          "value": "SPY 705.29 vs 200일선 733.24",
+          "as_of": "2026-12-11"
+        },
+        "vix": {
+          "on": true,
+          "value": "VIX 26.23 (기준 25)",
+          "as_of": "2026-12-10"
+        },
+        "credit": {
+          "on": false,
+          "value": "HY 가산금리 3.76% (기준 5.0%)",
+          "as_of": "2026-12-10"
+        },
+        "curve": {
+          "on": false,
+          "value": "10년-2년 0.14%p (기준 0.0%p 미만이면 경고)",
+          "as_of": "2026-12-11"
+        },
+        "liquidity": {
+          "on": false,
+          "value": "연준 자산 4주 변화 -0.23% (기준 -0.5%)",
+          "as_of": "2026-12-09"
+        }
+      },
+      "on": [
+        "trend",
+        "vix"
+      ],
+      "count": 2,
+      "speed": 0.5,
+      "speed_text": "차이의 절반",
+      "cash_yield_context": "3개월 미국 국채 4.25% (2026-12-10)"
+    },
+    "screen": {
+      "style": "index",
+      "picks": [],
+      "core": "SPYx",
+      "excluded": [
+        {
+          "ticker": "NFLX",
+          "reason": "가격 자료가 23일 지남 (2026-11-20), 기준 10일"
+        },
+        {
+          "ticker": "HD",
+          "reason": "가격 자료가 16일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "WMT",
+          "reason": "가격 자료가 16일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "COST",
+          "reason": "토큰화 주식(xStocks) 목록에 없어서 살 수 없음"
+        },
+        {
+          "ticker": "UNH",
+          "reason": "가격 자료가 16일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "XOM",
+          "reason": "가격 자료가 16일 지남 (2026-11-27), 기준 10일"
+        },
+        {
+          "ticker": "GE",
+          "reason": "가격 자료가 23일 지남 (2026-11-20), 기준 10일"
+        },
+        {
+          "ticker": "RTX",
+          "reason": "가격 자료가 23일 지남 (2026-11-20), 기준 10일"
+        }
+      ],
+      "skipped": [],
+      "note": "위험 단계 1~2: 개별 종목 없이 S&P 500 ETF(SPYx)만",
+      "spy_age_days": 2
+    },
+    "plan": [
+      {
+        "token": "SPYx",
+        "amount_usd": 460.0,
+        "why": "S&P 500 전체에 나눠 담기"
+      }
+    ],
+    "key": "invest:momentum:SPYx",
+    "disclaimer": "네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함."
+  },
+  "state_after": {
+    "pending": {
+      "key": "invest:momentum:SPYx",
+      "plan": [
+        {
+          "token": "SPYx",
+          "amount_usd": 460.0,
+          "why": "S&P 500 전체에 나눠 담기"
+        }
+      ],
+      "amount_usd": 460.0,
+      "date": "2026-12-13"
+    },
+    "declined": {},
+    "positions": [],
+    "noted": {},
+    "history": []
+  }
+}

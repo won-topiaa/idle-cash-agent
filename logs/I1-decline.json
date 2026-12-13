@@ -1,0 +1,27 @@
+{
+  "step": "I1-decline",
+  "today": "2026-12-13",
+  "event": "invest_answer",
+  "story": null,
+  "settings_changed": null,
+  "expected": "hold",
+  "got": "hold",
+  "pass": true,
+  "message_to_user": "알겠어, 계속 이자 받는 데 둘게. 금액이 크게 늘거나 후보가 바뀌기 전엔 같은 제안 다시 안 할게.",
+  "result": {
+    "decision": "hold",
+    "declined": "invest:momentum:SPYx+MRKx+LLYx+KOx"
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {
+      "invest:momentum:SPYx+MRKx+LLYx+KOx": {
+        "amount": 460.0,
+        "date": "2026-12-13"
+      }
+    },
+    "positions": [],
+    "noted": {},
+    "history": []
+  }
+}
