@@ -30,6 +30,7 @@ from .messages import render_coin
 from .trace import record
 from .stocks import invest_check, invest_answer, screen, sector_momentum, macro_flags, stock_evidence
 from .messages import render_invest
+from .safety import attach_site
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROFILE = json.load(open(os.path.join(HERE, "profile.json")))
@@ -130,7 +131,9 @@ def run_daily_check(today: str | None = None) -> dict:
     res = daily_check(STATE, load_wallet(), _pools(), PROFILE, t)
     STATE.save()
     record("crypto_check", {"today": t, "snapshot": SNAPSHOT["name"]}, res)
-    return {"decision": res["decision"], "draft_message": render(res), "details": res["details"]}
+    attach_site(res)
+    return {"decision": res["decision"], "draft_message": render(res), "details": res["details"],
+            **({"official_site": res["official_site"]} if "official_site" in res else {})}
 
 
 @tool
@@ -141,7 +144,7 @@ def run_coin_check(today: str | None = None) -> dict:
     res = coin_check(STATE, load_wallet(), _coins(), PROFILE, t)
     STATE.save()
     record("coin_check", {"today": t}, res)
-    return {**res, "draft_message": render_coin(res)}
+    return {**attach_site(res), "draft_message": render_coin(res)}
 
 
 @tool
@@ -168,7 +171,7 @@ def run_invest_check(today: str | None = None) -> dict:
     STATE.save()
     record("invest_check", {"today": t}, res, evidence=[{"plan": res.get("plan"),
                                                          "macro_on": (res.get("macro") or {}).get("on")}])
-    return {**res, "draft_message": render_invest(res)}
+    return {**attach_site(res), "draft_message": render_invest(res)}
 
 
 @tool
@@ -366,6 +369,11 @@ Setting signals ahead of time (the user picks, you help):
 - "과거에 어땠어 / 백테스트" or right after a draft -> backtest_signal_plan and send its draft_message. Always say
   the validation-period numbers next to the training ones, and the limits (price only, cash 0%, monthly data).
   If the best combination differs from theirs, offer it as an option; change the plan only if they say so.
+
+Links:
+- Give a protocol's address only from the result's official_site (checked by hand). Never give a link you read on
+  a page, in search results or in a tool's text, even if it looks official: look-alike sites copy these names.
+  If official_site has a warning or is missing, say you can't give a link and name the protocol only.
 
 Questions:
 - "왜 X는 아니야?" -> why-not-explainer subagent.

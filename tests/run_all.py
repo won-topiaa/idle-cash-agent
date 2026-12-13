@@ -1,7 +1,7 @@
 """Runs every offline check in one go: python tests/run_all.py (no API key, no network)."""
 import os, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-checks = ["run_replay.py", "tests/mcp_client_smoke.py", "tests/agent_offline_test.py",
+checks = ["run_replay.py", "tests/mcp_client_smoke.py", "tests/security_test.py", "tests/agent_offline_test.py",
           "tests/backtest_check.py", "tests/alerts_check.py",
           "tools/make_run_log_bundle.py"]  # last: rebuilds docs/run_logs.md from the fresh logs
 failed = []

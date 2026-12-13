@@ -1,9 +1,52 @@
-"""Talks to mcp_server.py over stdio like Claude or ChatGPT would, and runs S1 -> approve -> S2."""
+"""Talks to mcp_server.py over stdio like Claude or ChatGPT would, and runs S1 -> approve -> S2.
+The client answers the server's confirmation form (elicitation) the way a person who said yes would; the shown
+text is checked, so the form describes the saved proposal. Then two refusals are checked: a client with no
+form cannot approve, and a person who declines in the form leaves the proposal unexecuted."""
 import asyncio, json, os, sys
-from mcp import ClientSession, StdioServerParameters
+from mcp import ClientSession, StdioServerParameters, types
 from mcp.client.stdio import stdio_client
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+SHOWN = []
+
+
+async def say_yes(context, params):
+    SHOWN.append(params.message)
+    return types.ElicitResult(action="accept", content={"approve": True})
+
+
+async def say_no(context, params):
+    SHOWN.append(params.message)
+    return types.ElicitResult(action="decline")
+
+
+async def refusals(params) -> bool:
+    """A client with no form cannot approve; a 'no' in the form keeps the proposal pending."""
+    ok = True
+    async with stdio_client(params) as (r, w):
+        async with ClientSession(r, w) as s:  # no elicitation_callback: this client cannot show a form
+            await s.initialize()
+            await s.call_tool("check_idle_cash", {"today": "2026-12-10", "snapshot": "day1"})
+            res = await s.call_tool("answer_proposal", {"choice": "approve", "today": "2026-12-10"})
+            d = res.structured_content or json.loads(res.content[0].text)
+            st = await s.call_tool("get_status", {})
+            st = st.structured_content or json.loads(st.content[0].text)
+            print(f"no-form client approve: decision={d.get('decision')} position={st.get('position')}")
+            ok &= d.get("decision") == "needs_human" and not st.get("position")
+    async with stdio_client(params) as (r, w):
+        async with ClientSession(r, w, elicitation_callback=say_no) as s:
+            await s.initialize()
+            res = await s.call_tool("answer_proposal", {"choice": "approve", "today": "2026-12-10"})
+            d = res.structured_content or json.loads(res.content[0].text)
+            print(f"form answered no: decision={d.get('decision')}")
+            ok &= d.get("decision") == "not_approved"
+            res = await s.call_tool("answer_proposal", {"choice": "decline", "today": "2026-12-10"})
+            d = res.structured_content or json.loads(res.content[0].text)
+            print(f"decline without a form: decision={d.get('decision')}")
+            ok &= d.get("decision") not in ("needs_human", "not_approved")
+    return ok
 
 
 async def main():
@@ -16,7 +59,7 @@ async def main():
     want = ["propose", "paper_executed", "silent", None, "propose", "paper_executed", "propose", "hold", None,
             "propose", None, "paper_executed", "technical", "draft", "saved", "done", "warn", "silent"]
     async with stdio_client(params) as (r, w):
-        async with ClientSession(r, w) as s:
+        async with ClientSession(r, w, elicitation_callback=say_yes) as s:
             await s.initialize()
             print("tools:", [t.name for t in (await s.list_tools()).tools])
             got = []
@@ -56,8 +99,15 @@ async def main():
                 else:
                     print(f"{name}: decision={data.get('decision')} message={data.get('message')}")
                 got.append(data.get("decision"))
-            print("SMOKE PASS" if got == want else f"SMOKE FAIL {got}")
-            if got != want:
-                raise SystemExit(1)
+    forms_ok = len(SHOWN) == 4 and all("모의" in m or "신호" in m for m in SHOWN)
+    print("confirmation forms shown:", len(SHOWN), "|", SHOWN[0] if SHOWN else "-")
+    for f in (state, os.path.join(HERE, "memory/smoke_trace.jsonl")):
+        if os.path.exists(f):
+            os.remove(f)
+    refused_ok = await refusals(params)
+    good = got == want and forms_ok and refused_ok
+    print("SMOKE PASS" if good else f"SMOKE FAIL {got} forms_ok={forms_ok} refused_ok={refused_ok}")
+    if not good:
+        raise SystemExit(1)
 
 asyncio.run(main())

@@ -128,19 +128,27 @@ xStocks는 미국인·미국·영국에서 살 수 없고 지역 제한이 있�
 - `data/pools/` 풀 스냅샷. day1~day3은 출처와 날짜가 붙은 실제 수치, day4만 일부러 숫자 하나를 바꾼 가정(what-if). 수수료·브리지 비용·페그는 가정값이고 파일에 그렇게 적어둠.
 - `data/wallet.json` 예시 지갑(솔라나 USDC 2,300, SOL 40, 이더리움 ETH 1.5). 실제 주소가 아니다. `events/replay.json` 재생 이벤트.
 
+## 보안
+- MCP에서 승인하면 서버가 확인창(elicitation)으로 사람에게 직접 묻는다. 확인창이 없는 앱에서는 승인이 막힌다.
+- HTTP 모드는 기본으로 이 컴퓨터에서만 열리고, 원격은 토큰이 있어야 열린다.
+- 링크는 `data/official_sites.json`의 확인된 공식 주소만 안내한다. 목록이 바뀌면 링크를 숨기고 경고한다.
+- `requirements.txt`는 검증한 버전으로 고정했다.
+
 ## 실행
 ```
 pip install -r requirements.txt
 python run_replay.py            # LLM·네트워크 없이 시나리오 80단계 재생, logs/에 실행 로그
-python tests/mcp_client_smoke.py # MCP 클라이언트로 서버 호출 테스트
+python tests/mcp_client_smoke.py # MCP 클라이언트로 서버 호출 테스트 (확인창 승인, 거절 포함)
+python tests/security_test.py    # 공식 주소만 안내, 원격 접속 잠금, 버전 고정 점검
 python tests/agent_offline_test.py # API 키 없이 딥에이전트 그래프 점검
 python tests/backtest_check.py   # 백테스트가 미래 자료를 안 쓰는지, 2008·2020 경고가 잡히는지 점검
 python tests/alerts_check.py     # 42년치를 한 달씩 돌려 알림이 구간마다 한 번만 오는지 점검
-python tests/run_all.py          # 위 다섯 개를 한 번에
+python tests/run_all.py          # 위 점검을 한 번에
 python tools/check_alerts.py --fetch  # 내 컴퓨터에서 최신 자료 받아 저장한 기준으로 오늘 알림 확인
 python tools/run_backtests.py    # 추천 묶음 5개 백테스트 → docs/backtest.md
 python mcp_server.py             # stdio (Claude Desktop)
-python mcp_server.py --http      # streamable HTTP :8000 (ChatGPT 등 원격 연결)
+python mcp_server.py --http      # streamable HTTP, 이 컴퓨터(127.0.0.1:8000)에서만
+python mcp_server.py --http --public  # 다른 컴퓨터에서 접속, .env의 MCP_HTTP_TOKEN(32자 이상) 필요
 python run_agent.py 2026-12-10   # Deep Agent + 승인 프롬프트 (.env 필요)
 ```
 

@@ -1,0 +1,165 @@
+{
+ "note": "에이전트가 안내해도 되는 주소 목록. official은 돈을 옮길 곳의 공식 사이트, reference는 읽기만 하는 근거 자료. 이 파일이 바뀌면 idle_cash/safety.py의 해시가 안 맞아 링크를 모두 숨긴다. 고칠 때는 주소를 다시 확인한 뒤 해시도 같이 바꾼다.",
+ "official": {
+  "aave": {
+   "name": "Aave",
+   "url": "https://app.aave.com",
+   "domains": [
+    "aave.com"
+   ],
+   "checked": "2026-12-13",
+   "source": "aave.com (프로젝트 근거 자료에 저장된 공식 주소)"
+  },
+  "ethena": {
+   "name": "Ethena",
+   "url": "https://ethena.fi",
+   "domains": [
+    "ethena.fi"
+   ],
+   "checked": "2026-12-13",
+   "source": "docs.ethena.fi (저장된 근거 자료)"
+  },
+  "jupiter": {
+   "name": "Jupiter",
+   "url": "https://jup.ag",
+   "domains": [
+    "jup.ag"
+   ],
+   "checked": "2026-12-13",
+   "source": "developers.jup.ag (저장된 근거 자료)"
+  },
+  "ondo": {
+   "name": "Ondo",
+   "url": "https://ondo.finance",
+   "domains": [
+    "ondo.finance"
+   ],
+   "checked": "2026-12-13",
+   "source": "docs.ondo.finance (저장된 근거 자료)"
+  },
+  "save": {
+   "name": "Save",
+   "url": "https://save.finance",
+   "domains": [
+    "save.finance"
+   ],
+   "checked": "2026-12-13",
+   "source": "solanacompass.com 프로젝트 소개"
+  },
+  "sky": {
+   "name": "Sky",
+   "url": "https://sky.money",
+   "domains": [
+    "sky.money"
+   ],
+   "checked": "2026-12-13",
+   "source": "sky.money (저장된 근거 자료)"
+  },
+  "kamino": {
+   "name": "Kamino",
+   "url": "https://kamino.com",
+   "domains": [
+    "kamino.com"
+   ],
+   "checked": "2026-12-13",
+   "source": "solanacompass.com 프로젝트 소개"
+  },
+  "jito": {
+   "name": "Jito",
+   "url": "https://www.jito.network",
+   "domains": [
+    "jito.network"
+   ],
+   "checked": "2026-12-13",
+   "source": "solanacompass.com 프로젝트 소개"
+  },
+  "orca": {
+   "name": "Orca",
+   "url": "https://www.orca.so",
+   "domains": [
+    "orca.so"
+   ],
+   "checked": "2026-12-13",
+   "source": "coinmarketcap.com 프로젝트 소개"
+  },
+  "lido": {
+   "name": "Lido",
+   "url": "https://lido.fi",
+   "domains": [
+    "lido.fi"
+   ],
+   "checked": "2026-12-13",
+   "source": "lido.fi, help.lido.fi (저장된 근거 자료)"
+  },
+  "uniswap": {
+   "name": "Uniswap",
+   "url": "https://app.uniswap.org",
+   "domains": [
+    "uniswap.org"
+   ],
+   "checked": "2026-12-13",
+   "source": "uniswap.org 공식 사이트"
+  },
+  "pendle": {
+   "name": "Pendle",
+   "url": "https://pendle.finance",
+   "domains": [
+    "pendle.finance"
+   ],
+   "checked": "2026-12-13",
+   "source": "docs.pendle.finance (저장된 근거 자료)"
+  },
+  "xstocks": {
+   "name": "xStocks",
+   "url": "https://xstocks.fi",
+   "domains": [
+    "xstocks.fi"
+   ],
+   "checked": "2026-12-13",
+   "source": "backed.fi (xStocks 발행사) 안내"
+  }
+ },
+ "aliases": {
+  "aave": "aave",
+  "ethena": "ethena",
+  "susde": "ethena",
+  "jupiter": "jupiter",
+  "jup": "jupiter",
+  "ondo": "ondo",
+  "usdy": "ondo",
+  "save": "save",
+  "sky": "sky",
+  "susds": "sky",
+  "kamino": "kamino",
+  "jito": "jito",
+  "jitosol": "jito",
+  "orca": "orca",
+  "lido": "lido",
+  "steth": "lido",
+  "uniswap": "uniswap",
+  "uni": "uniswap",
+  "pendle": "pendle",
+  "xstocks": "xstocks"
+ },
+ "reference": [
+  "aavescan.com",
+  "rwa.xyz",
+  "aprscope.com",
+  "bkl.co.kr",
+  "chicagofed.org",
+  "dexscreener.com",
+  "stlouisfed.org",
+  "repec.org",
+  "hamiltonproject.org",
+  "imf.org",
+  "nber.org",
+  "solanacompass.com",
+  "theblock.co",
+  "thedefiant.io",
+  "nasdaq.com",
+  "stockanalysis.com",
+  "wharton.upenn.edu",
+  "finviz.com",
+  "aaii.com"
+ ]
+}

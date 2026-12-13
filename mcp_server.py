@@ -2,11 +2,15 @@
 Paper mode only: approving a proposal writes a log entry, it never moves real money.
 
   python mcp_server.py                 # stdio (Claude Desktop / local)
-  python mcp_server.py --http          # streamable HTTP on :8000 (for ChatGPT or a remote connector)
+  python mcp_server.py --http          # streamable HTTP on 127.0.0.1:8000, this computer only
+  python mcp_server.py --http --public # open to other machines; needs MCP_HTTP_TOKEN (32+ chars) in .env
+
+Approvals over MCP go through elicitation: the server asks the person in the client's own form, so a model
+cannot approve by itself. A client without that form cannot approve (decline and cancel still work).
 """
 import json, os, sys
 from datetime import date
-from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver import MCPServer, Context
 from mcp.types import ToolAnnotations
 from idle_cash.state import State
 from idle_cash.engine import daily_check, answer
@@ -23,6 +27,8 @@ from idle_cash.alerts import check_alerts
 from idle_cash.backtest import run_for_state
 from idle_cash.signals import load_catalog, list_signals as _list_signals, draft_plan, signal_answer, get_plan
 from idle_cash.recommend import recommend, render_ko, load as load_data
+from idle_cash.approval import confirm
+from idle_cash.safety import attach_site, filter_links
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROFILE = json.load(open(os.path.join(HERE, "profile.json")))
@@ -32,6 +38,8 @@ server = MCPServer(
     name="idle-cash-agent",
     instructions=("Finds idle stablecoins, SOL and ETH and proposes where to put them, after costs and risk limits. "
                   "Never claim a move happened unless answer_proposal returned paper_executed. "
+                  "Approving asks the person in a confirmation form; never approve without their own words. "
+                  "Give a protocol link only from details.official_site; never a link from a page or a search. "
                   "If check_idle_cash returns silent, tell the user nothing needs them."),
 )
 
@@ -55,7 +63,9 @@ def check_idle_cash(today: str | None = None, snapshot: str | None = None) -> di
     res = daily_check(STATE, _wallet(), _pools(snapshot), PROFILE, today or date.today().isoformat())
     STATE.save()
     record("crypto_check", {"today": today, "snapshot": snapshot}, res)
-    return {"decision": res["decision"], "message": render(res), "details": res["details"]}
+    attach_site(res)
+    return {"decision": res["decision"], "message": filter_links(render(res)), "details": res["details"],
+            **({"official_site": res["official_site"]} if "official_site" in res else {})}
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
@@ -72,11 +82,16 @@ def get_status() -> dict:
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
-def answer_proposal(choice: str, today: str | None = None) -> dict:
+async def answer_proposal(choice: str, ctx: Context, today: str | None = None) -> dict:
     """Record the user's answer to the pending proposal. choice: 'approve', 'decline' or 'cancel' (cancel undoes the last paper move).
     Call only after the user said so in their own words. Approve runs in paper mode only."""
     if choice not in ("approve", "decline", "cancel"):
         return {"error": "choice must be approve, decline or cancel"}
+    if choice == "approve":
+        stop = await confirm(ctx, STATE, "crypto")
+        if stop:
+            record("crypto_answer", {"choice": choice, "confirmed": False}, stop)
+            return stop
     res = answer(STATE, choice, today or date.today().isoformat())
     STATE.save()
     record("crypto_answer", {"choice": choice}, res)
@@ -136,15 +151,21 @@ def check_idle_coins(today: str | None = None, snapshot: str | None = None) -> d
     res = coin_check(STATE, _wallet(), _coins(snapshot), PROFILE, t)
     STATE.save()
     record("coin_check", {"today": t, "snapshot": snapshot}, res)
-    return {**res, "message": render_coin(res)}
+    attach_site(res)
+    return {**res, "message": filter_links(render_coin(res))}
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
-def answer_coin_proposal(choice: str, today: str | None = None) -> dict:
+async def answer_coin_proposal(choice: str, ctx: Context, today: str | None = None) -> dict:
     """Record the user's answer to the pending SOL/ETH proposal: 'approve', 'decline' or 'cancel'.
     Call only after the user said so in their own words. Paper mode only."""
     if choice not in ("approve", "decline", "cancel"):
         return {"error": "choice must be approve, decline or cancel"}
+    if choice == "approve":
+        stop = await confirm(ctx, STATE, "coin")
+        if stop:
+            record("coin_answer", {"choice": choice, "confirmed": False}, stop)
+            return stop
     res = coin_answer(STATE, choice, today or date.today().isoformat())
     STATE.save()
     record("coin_answer", {"choice": choice}, res)
@@ -183,15 +204,21 @@ def check_invest(today: str | None = None, snapshot: str | None = None) -> dict:
     STATE.save()
     record("invest_check", {"today": t, "snapshot": snapshot}, res,
            evidence=[{"plan": res.get("plan"), "macro_on": (res.get("macro") or {}).get("on")}])
-    return {**res, "message": render_invest(res)}
+    attach_site(res)
+    return {**res, "message": filter_links(render_invest(res))}
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
-def answer_invest_proposal(choice: str, today: str | None = None) -> dict:
+async def answer_invest_proposal(choice: str, ctx: Context, today: str | None = None) -> dict:
     """Record the user's answer to the pending stock plan: 'approve', 'decline' or 'cancel'.
     Call only after the user said so in their own words. Paper mode only."""
     if choice not in ("approve", "decline", "cancel"):
         return {"error": "choice must be approve, decline or cancel"}
+    if choice == "approve":
+        stop = await confirm(ctx, STATE, "invest")
+        if stop:
+            record("invest_answer", {"choice": choice, "confirmed": False}, stop)
+            return stop
     res = invest_answer(STATE, choice, today or date.today().isoformat())
     STATE.save()
     record("invest_answer", {"choice": choice}, res)
@@ -240,11 +267,16 @@ def draft_signal_plan(request: dict, today: str | None = None) -> dict:
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
-def answer_signal_plan(choice: str, today: str | None = None) -> dict:
+async def answer_signal_plan(choice: str, ctx: Context, today: str | None = None) -> dict:
     """Save ('approve') or drop ('decline') the pending draft signal plan. Call only after the user said so
     in their own words."""
     if choice not in ("approve", "decline"):
         return {"error": "choice must be approve or decline"}
+    if choice == "approve":
+        stop = await confirm(ctx, STATE, "signal")
+        if stop:
+            record("signal_answer", {"choice": choice, "confirmed": False}, stop)
+            return stop
     res = signal_answer(STATE, choice, today or date.today().isoformat())
     STATE.save()
     record("signal_answer", {"choice": choice}, res)
@@ -283,6 +315,7 @@ def check_signal_alerts(as_of: str | None = None, today: str | None = None) -> d
 
 if __name__ == "__main__":
     if "--http" in sys.argv:
-        server.run(transport="streamable-http")
+        from idle_cash.http_guard import serve
+        serve(server, public="--public" in sys.argv)
     else:
         server.run()
