@@ -1,0 +1,15 @@
+"""Runs every offline check in one go: python tests/run_all.py (no API key, no network)."""
+import os, subprocess, sys
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+checks = ["run_replay.py", "tests/mcp_client_smoke.py", "tests/agent_offline_test.py",
+          "tests/backtest_check.py", "tests/alerts_check.py"]
+failed = []
+for c in checks:
+    r = subprocess.run([sys.executable, c], cwd=root, capture_output=True, text=True)
+    last = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
+    print(f"{'ok  ' if r.returncode == 0 else 'FAIL'} {c}: {last[:90]}")
+    if r.returncode:
+        failed.append(c)
+        print(r.stderr[-1500:])
+print("ALL CHECKS PASS" if not failed else f"{len(failed)} FAILED: {failed}")
+sys.exit(1 if failed else 0)

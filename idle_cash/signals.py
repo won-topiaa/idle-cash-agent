@@ -243,7 +243,8 @@ def signal_answer(state, choice: str, today: str) -> dict:
     plan = ns["pending"]; ns["pending"] = None
     if choice == "approve":
         old = ns["plan"]
-        plan = {**plan, "saved": today}
+        n = sum(1 for h in ns["history"] if h.get("event") == "saved") + 1
+        plan = {**plan, "saved": today, "save_no": n}  # save_no tells two saves on the same day apart
         ns["plan"] = plan
         ns["history"].append({"date": today, "event": "saved", "name": plan["name"], "ids": [i["id"] for i in plan["items"]]})
         return {"decision": "saved", "plan": plan, "replaced": old["name"] if old else None}

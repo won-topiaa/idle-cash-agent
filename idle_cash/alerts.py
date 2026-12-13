@@ -138,8 +138,9 @@ def check_alerts(state, cat: dict, today: str, as_of: str | None = None) -> dict
     if missing:
         notes.append(f"{', '.join(missing)}: 이 시점 값이 아직 발표 전이라 꺼진 걸로 봤어.")
     mem = ns.setdefault("alerts", {"plan_saved": None, "warn_from": None, "entry_from": None, "checked": None, "log": []})
-    if mem.get("plan_saved") != plan.get("saved"):  # a new plan starts a new memory
-        mem.update(plan_saved=plan.get("saved"), warn_from=None, entry_from=None, checked=None)
+    plan_id = f"{plan.get('saved')}#{plan.get('save_no', 0)}"
+    if mem.get("plan_saved") != plan_id:  # a new plan (even one saved the same day) starts a new memory
+        mem.update(plan_saved=plan_id, warn_from=None, entry_from=None, checked=None)
     if mem.get("checked") and as_of and as_of < mem["checked"]:  # replaying an earlier date: start over
         mem.update(warn_from=None, entry_from=None)
         notes.append("예전 날짜로 돌아가서 다시 봤어(재생). 그 시점까지 나온 자료만 썼어.")
@@ -150,6 +151,8 @@ def check_alerts(state, cat: dict, today: str, as_of: str | None = None) -> dict
     new_entry = E and e_from != mem.get("entry_from")
     warn_off = (not W) and mem.get("warn_from") is not None and not E
     mem["warn_from"], mem["entry_from"] = w_from, e_from
+    if new_warn and new_entry:  # one message per check: send the warning now, the entry at the next check
+        mem["entry_from"] = None
     mem["checked"] = as_of or today
     base = {"plan_name": plan["name"], "freq": freq, "at": _label(keys[k], freq), "as_of": as_of or today,
             "warn_on": _on_list(c, k, "warn"), "entry_on": _on_list(c, k, "entry"),

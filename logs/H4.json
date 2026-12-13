@@ -135,7 +135,8 @@
       "block_entry_on_warn": true,
       "backtest_from": 1990,
       "drafted": "2026-12-13",
-      "saved": "2026-12-13"
+      "saved": "2026-12-13",
+      "save_no": 1
     },
     "pending": null,
     "history": [
@@ -152,7 +153,7 @@
       }
     ],
     "alerts": {
-      "plan_saved": "2026-12-13",
+      "plan_saved": "2026-12-13#1",
       "warn_from": "2007-11",
       "entry_from": null,
       "checked": "2007-12-31",
