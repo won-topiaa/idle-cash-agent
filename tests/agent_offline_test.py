@@ -57,9 +57,43 @@ script = iter([
     # sixth turn: would an alert have come at the end of 2007-11?
     call("check_signal_alerts", {"as_of": "2007-11-30", "today": "2026-12-13"}, 18),
     AIMessage(content="그때였다면 경고 알림이 갔을 거야. 사고팔지는 네가 정해."),
+    # seventh turn: the user rejects at the gate, so nothing is saved
+    call("draft_signal_plan", {"request": {"preset": "trend", "overrides": {"vix": {"warn": {"op": ">", "value": 35}}}},
+                               "today": "2026-12-13"}, 19),
+    call("save_signal_plan", {"today": "2026-12-13"}, 20),
+    AIMessage(content="알겠어, 저장 안 했어. 전에 저장한 기준 그대로 쓸게."),
 ])
 agent = build_agent(model=Scripted(messages=script))
 cfg = {"configurable": {"thread_id": "offline"}}
+TURNS = []  # what each call did, written to traces/agent_offline.json for the run-log bundle
+_invoke = agent.invoke
+
+
+def logged_invoke(inp, cfg):
+    seen = len(_invoke.__self__.get_state(cfg).values.get("messages", [])) if TURNS else 0
+    out = _invoke(inp, cfg)
+    new = out["messages"][seen:]
+    turn = {"input": ("resume: " + json.dumps(inp.resume, ensure_ascii=False)) if isinstance(inp, Command)
+            else inp["messages"][0]["content"], "steps": []}
+    for m in new:
+        if m.type == "ai" and m.tool_calls:
+            turn["steps"] += [{"call": c["name"], "args": c["args"]} for c in m.tool_calls]
+        elif m.type == "tool":
+            try:
+                dec = json.loads(m.content).get("decision")
+            except (ValueError, AttributeError):
+                dec = None
+            turn["steps"].append({"result_of": m.name, "decision": dec, "content": str(m.content)[:240]})
+        elif m.type == "ai" and m.content:
+            turn["steps"].append({"agent_says": m.content})
+    if out.get("__interrupt__"):
+        reqs = out["__interrupt__"][0].value["action_requests"]
+        turn["stopped_for_approval"] = [{"tool": r["name"], "args": r["args"]} for r in reqs]
+    TURNS.append(turn)
+    return out
+
+
+agent.invoke = logged_invoke
 out = agent.invoke({"messages": [{"role": "user", "content": "놀고 있는 돈 점검해줘"}]}, cfg)
 names = [getattr(m, "name", None) for m in out["messages"] if m.type == "tool"]
 assert "run_daily_check" in names and "task" in names, names
@@ -100,11 +134,25 @@ out = agent.invoke({"messages": [{"role": "user", "content": "2007년 11월 말�
 assert not out.get("__interrupt__"), "an alert changes nothing and needs no approval"
 al = [m for m in out["messages"] if m.type == "tool" and m.name == "check_signal_alerts"][-1]
 assert '"decision": "warn"' in al.content and "네가 정해" in al.content, al.content[:300]
+out = agent.invoke({"messages": [{"role": "user", "content": "VIX 경고를 35로 바꾼 안도 보여줘"}]}, cfg)
+assert out.get("__interrupt__"), "save_signal_plan must stop for approval"
+out = agent.invoke(Command(resume={"decisions": [{"type": "reject", "message": "아니, 저장하지 마"}]}), cfg)
+assert not [m for m in out["messages"] if m.type == "tool" and m.name == "save_signal_plan"
+            and '"decision": "saved"' in m.content and "35" in m.content], "a rejected save must not run"
+from idle_cash.state import State
+saved = State(os.environ["IDLE_CASH_AGENT_STATE"]).data["signals"]["plan"]
+vix = [i for i in saved["items"] if i["id"] == "vix"][0]
+assert vix["warn"]["value"] == 30, vix  # still the plan the user approved earlier
 rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
 assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer", "coin_check", "coin_answer",
-                                      "invest_check", "invest_answer", "signal_draft", "signal_answer", "signal_backtest", "signal_alert"], rows
+                                      "invest_check", "invest_answer", "signal_draft", "signal_answer", "signal_backtest", "signal_alert", "signal_draft"], rows
 assert rows[4]["decision"] == "propose" and rows[4]["evidence"][0]["macro_on"] == ["trend", "vix"], rows[4]
 assert rows[2]["decision"] == "propose" and rows[2]["pick"] == "jitosol" and rows[2]["evidence"], rows[2]
 assert rows[0]["decision"] == "propose" and rows[0]["pick"], rows[0]
 print("trace:", [(r["event"], r["decision"], r["pick"]) for r in rows])
+os.makedirs(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "traces"), exist_ok=True)
+json.dump({"note": "Real Deep Agents graph, real tools and approval gates; the model's words are scripted (no API key).",
+           "turns": TURNS, "decision_log": rows},
+          open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "traces", "agent_offline.json"), "w"),
+          indent=2, ensure_ascii=False)
 print("AGENT OFFLINE PASS")

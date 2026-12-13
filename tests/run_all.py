@@ -2,7 +2,8 @@
 import os, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 checks = ["run_replay.py", "tests/mcp_client_smoke.py", "tests/agent_offline_test.py",
-          "tests/backtest_check.py", "tests/alerts_check.py"]
+          "tests/backtest_check.py", "tests/alerts_check.py",
+          "tools/make_run_log_bundle.py"]  # last: rebuilds docs/run_logs.md from the fresh logs
 failed = []
 for c in checks:
     r = subprocess.run([sys.executable, c], cwd=root, capture_output=True, text=True)

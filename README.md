@@ -14,8 +14,14 @@ LangChain Deep Agents로 만들었고, 같은 기능을 MCP 서버로도 열어�
 ## 바로 돌려보기 (API 키·네트워크 없이)
 ```
 pip install -r requirements.txt
-python tests/run_all.py   # 재생 80단계 + 테스트 4종을 한 번에
+python tests/run_all.py   # 재생 80단계 + 테스트 4종을 한 번에, 끝에 실행 기록 묶음을 다시 만든다
 ```
+
+## 제출 자료
+- [핵심 실행 기록 묶음](docs/run_logs.md): 실행·침묵·거절·보류·취소·경고·신호 알림 12건과, 승인·거절이 담긴 에이전트 그래프 실행 기록
+- [기술 노트](docs/tech_note.md): Deep Agents 구성 단계, 가져다 쓴 것과 직접 만든 것, 한계
+- [데모 영상 대본](docs/demo_script.md): 2분 55초, 장면마다 근거 기록 파일
+- [신호 백테스트 결과](docs/backtest.md)
 
 ## 돈 넣을 곳 (data/venues.json, 16종)
 | 자산 | 넣을 곳 |

@@ -1,0 +1,532 @@
+{
+  "note": "Real Deep Agents graph, real tools and approval gates; the model's words are scripted (no API key).",
+  "turns": [
+    {
+      "input": "놀고 있는 돈 점검해줘",
+      "steps": [
+        {
+          "call": "run_daily_check",
+          "args": {
+            "today": "2026-12-10"
+          }
+        },
+        {
+          "result_of": "run_daily_check",
+          "decision": "propose",
+          "content": "{\"decision\": \"propose\", \"draft_message\": \"USDC 2,000개가 며칠째 놀고 있어. Jupiter Lend (Solana)에 넣으면 (2026-12-11 기준 금리 3.23%) 비용 빼고 연 3.22% 예상, 한 달에 약 $5.36야. 모의 실행할까?\", \"details\": {\"key\": \"enter:wallet->jupiter-lend-sol-usdc\", \"kind\": \"enter\", \"as"
+        },
+        {
+          "call": "task",
+          "args": {
+            "description": "jupiter-lend-sol-usdc 근거 확인",
+            "subagent_type": "evidence-checker"
+          }
+        },
+        {
+          "result_of": "task",
+          "decision": null,
+          "content": "근거 강함(2026-12-11). 수수료·페그는 가정."
+        },
+        {
+          "call": "propose_move",
+          "args": {
+            "summary": "USDC 2,000개 Jupiter Lend",
+            "today": "2026-12-10"
+          }
+        }
+      ],
+      "stopped_for_approval": [
+        {
+          "tool": "propose_move",
+          "args": {
+            "summary": "USDC 2,000개 Jupiter Lend",
+            "today": "2026-12-10"
+          }
+        }
+      ]
+    },
+    {
+      "input": "resume: {\"decisions\": [{\"type\": \"approve\"}]}",
+      "steps": [
+        {
+          "result_of": "propose_move",
+          "decision": "paper_executed",
+          "content": "{\"decision\": \"paper_executed\", \"mode\": \"paper\", \"kind\": \"enter\", \"to\": \"jupiter-lend-sol-usdc\", \"amount\": 2000.0, \"note\": \"paper mode: no real transaction\"}"
+        },
+        {
+          "agent_says": "모의로 옮긴 걸로 기록했어."
+        }
+      ]
+    },
+    {
+      "input": "SOL이랑 ETH도 봐줘",
+      "steps": [
+        {
+          "call": "run_coin_check",
+          "args": {
+            "today": "2026-12-12"
+          }
+        },
+        {
+          "result_of": "run_coin_check",
+          "decision": "propose",
+          "content": "{\"decision\": \"propose\", \"mode\": \"paper\", \"coin\": \"SOL\", \"amount\": 39.5, \"kept_in_wallet\": 0.5, \"idle_days\": 7, \"pick\": {\"option\": \"jitosol\", \"name\": \"JitoSOL (유동성 스테이킹)\", \"coin\": \"SOL\", \"kind\": \"lst\", \"apy\": 5.05, \"apy_status\": \"data\", \"apy"
+        },
+        {
+          "call": "task",
+          "args": {
+            "description": "jitosol 근거 확인",
+            "subagent_type": "evidence-checker"
+          }
+        },
+        {
+          "result_of": "task",
+          "decision": null,
+          "content": "근거 강함(2026-12-12, solanacompass)."
+        },
+        {
+          "call": "propose_coin_move",
+          "args": {
+            "summary": "SOL 39.5개 JitoSOL",
+            "today": "2026-12-12"
+          }
+        }
+      ],
+      "stopped_for_approval": [
+        {
+          "tool": "propose_coin_move",
+          "args": {
+            "summary": "SOL 39.5개 JitoSOL",
+            "today": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "input": "resume: {\"decisions\": [{\"type\": \"approve\"}]}",
+      "steps": [
+        {
+          "result_of": "propose_coin_move",
+          "decision": "paper_executed",
+          "content": "{\"decision\": \"paper_executed\", \"mode\": \"paper\", \"coin\": \"SOL\", \"to\": \"jitosol\", \"to_name\": \"JitoSOL (유동성 스테이킹)\", \"amount\": 39.5, \"note\": \"paper mode: no real transaction\"}"
+        },
+        {
+          "agent_says": "SOL도 모의로 JitoSOL에 넣었어."
+        }
+      ]
+    },
+    {
+      "input": "남는 현금 주식으로 돌릴 때야?",
+      "steps": [
+        {
+          "call": "run_invest_check",
+          "args": {
+            "today": "2026-12-13"
+          }
+        },
+        {
+          "result_of": "run_invest_check",
+          "decision": "propose",
+          "content": "{\"decision\": \"propose\", \"mode\": \"paper\", \"cash_usd\": 2300.0, \"reserve_usd\": 300, \"stocks_usd\": 0, \"target_stock_pct\": 40, \"money_horizon_days\": 730, \"min_hold_days\": 365, \"gap_usd\": 920.0, \"amount_usd\": 460.0, \"left_parked_usd\": 1840.0, \"ma"
+        },
+        {
+          "call": "task",
+          "args": {
+            "description": "모멘텀 후보 전망",
+            "subagent_type": "market-analyst"
+          }
+        },
+        {
+          "result_of": "task",
+          "decision": null,
+          "content": "경고 2개(200일선 아래, VIX 26.23)라 속도만 절반. 강한 섹터 에너지·헬스케어. SPY가 200일선 위로 오면 전부."
+        },
+        {
+          "call": "propose_stock_plan",
+          "args": {
+            "summary": "SPYx 230 + MRKx LLYx KOx",
+            "today": "2026-12-13"
+          }
+        }
+      ],
+      "stopped_for_approval": [
+        {
+          "tool": "propose_stock_plan",
+          "args": {
+            "summary": "SPYx 230 + MRKx LLYx KOx",
+            "today": "2026-12-13"
+          }
+        }
+      ]
+    },
+    {
+      "input": "resume: {\"decisions\": [{\"type\": \"approve\"}]}",
+      "steps": [
+        {
+          "result_of": "propose_stock_plan",
+          "decision": "paper_executed",
+          "content": "{\"decision\": \"paper_executed\", \"mode\": \"paper\", \"plan\": [{\"token\": \"SPYx\", \"amount_usd\": 230.0, \"why\": \"위험 3단계: 절반은 S&P 500 ETF\"}, {\"token\": \"MRKx\", \"amount_usd\": 76.67, \"why\": \"1년 41.35%로 SPY(3.68%)보다 37.67%p 강함, 200일선 위, 강한 섹터\", \"caution\""
+        },
+        {
+          "agent_says": "모의 매수로 기록했어."
+        }
+      ]
+    },
+    {
+      "input": "들어갈 타이밍 신호를 미리 정하자. VIX 경고는 30으로",
+      "steps": [
+        {
+          "call": "list_signal_menu",
+          "args": {}
+        },
+        {
+          "result_of": "list_signal_menu",
+          "decision": null,
+          "content": "{\"groups\": [\"경기\", \"금리\", \"달러·원자재\", \"밸류에이션\", \"변동성·심리\", \"신용\", \"유동성\", \"추세\"], \"presets\": {\"trend\": {\"name\": \"추세 추종형\", \"why\": \"가격 추세가 꺾이면 줄이고, 다시 서면 들어감. 근거가 가장 탄탄한 편\", \"items\": [\"spx_10m\", \"spx_mom12_1\", \"baa10y\", \"vix\"]}, \"recession\": {\"name\": "
+        },
+        {
+          "call": "draft_signal_plan",
+          "args": {
+            "request": {
+              "preset": "trend",
+              "remove": [
+                "spx_mom12_1"
+              ],
+              "add": [
+                "sahm"
+              ],
+              "overrides": {
+                "vix": {
+                  "warn": {
+                    "op": ">",
+                    "value": 30
+                  }
+                }
+              }
+            },
+            "today": "2026-12-13"
+          }
+        },
+        {
+          "result_of": "draft_signal_plan",
+          "decision": "draft",
+          "content": "{\"decision\": \"draft\", \"notes\": [], \"plan\": {\"name\": \"추세 추종형\", \"preset\": \"trend\", \"items\": [{\"id\": \"spx_10m\", \"name\": \"S&P 500이 10개월 평균 위인가(월말 기준)\", \"family\": \"spx_price\", \"warn\": {\"op\": \"cross_below\", \"value\": 0}, \"entry\": {\"op\": \"cross_abo"
+        },
+        {
+          "call": "save_signal_plan",
+          "args": {
+            "today": "2026-12-13"
+          }
+        }
+      ],
+      "stopped_for_approval": [
+        {
+          "tool": "save_signal_plan",
+          "args": {
+            "today": "2026-12-13"
+          }
+        }
+      ]
+    },
+    {
+      "input": "resume: {\"decisions\": [{\"type\": \"approve\"}]}",
+      "steps": [
+        {
+          "result_of": "save_signal_plan",
+          "decision": "saved",
+          "content": "{\"decision\": \"saved\", \"plan\": {\"name\": \"추세 추종형\", \"preset\": \"trend\", \"items\": [{\"id\": \"spx_10m\", \"name\": \"S&P 500이 10개월 평균 위인가(월말 기준)\", \"family\": \"spx_price\", \"warn\": {\"op\": \"cross_below\", \"value\": 0}, \"entry\": {\"op\": \"cross_above\", \"value\":"
+        },
+        {
+          "agent_says": "'추세 추종형' 기준을 저장했어."
+        }
+      ]
+    },
+    {
+      "input": "저장한 기준으로 과거에 어땠는지 돌려줘",
+      "steps": [
+        {
+          "call": "backtest_signal_plan",
+          "args": {
+            "which": "saved",
+            "today": "2026-12-13"
+          }
+        },
+        {
+          "result_of": "backtest_signal_plan",
+          "decision": "done",
+          "content": "{\"decision\": \"done\", \"plan_name\": \"추세 추종형\", \"freq\": \"month\", \"unit\": \"개월\", \"horizons\": [3, 6, 12], \"period\": {\"from\": \"1990-01\", \"split\": \"2012-12\", \"to\": \"2026-11\"}, \"items_used\": [\"S&P 500이 10개월 평균 위인가(월말 기준)\", \"Baa 회사채 - 10년 국채 금리차\", \"VI"
+        },
+        {
+          "agent_says": "1990년부터 돌려봤어. 검증 기간 결과도 같이 볼게."
+        }
+      ]
+    },
+    {
+      "input": "2007년 11월 말이었으면 알림 왔어?",
+      "steps": [
+        {
+          "call": "check_signal_alerts",
+          "args": {
+            "as_of": "2007-11-30",
+            "today": "2026-12-13"
+          }
+        },
+        {
+          "result_of": "check_signal_alerts",
+          "decision": "warn",
+          "content": "{\"plan_name\": \"추세 추종형\", \"freq\": \"month\", \"at\": \"2007-11\", \"as_of\": \"2007-11-30\", \"warn_on\": [{\"id\": \"spx_10m\", \"name\": \"S&P 500이 10개월 평균 위인가(월말 기준)\", \"rule\": \"평균 아래\", \"value\": -1.23, \"unit\": \"%\"}], \"entry_on\": [], \"warn\": true, \"entry\": fal"
+        },
+        {
+          "agent_says": "그때였다면 경고 알림이 갔을 거야. 사고팔지는 네가 정해."
+        }
+      ]
+    },
+    {
+      "input": "VIX 경고를 35로 바꾼 안도 보여줘",
+      "steps": [
+        {
+          "call": "draft_signal_plan",
+          "args": {
+            "request": {
+              "preset": "trend",
+              "overrides": {
+                "vix": {
+                  "warn": {
+                    "op": ">",
+                    "value": 35
+                  }
+                }
+              }
+            },
+            "today": "2026-12-13"
+          }
+        },
+        {
+          "result_of": "draft_signal_plan",
+          "decision": "draft",
+          "content": "{\"decision\": \"draft\", \"notes\": [\"S&P 500이 10개월 평균 위인가(월말 기준)과 12-1개월 모멘텀은 같은 자료에서 나와서 함께 켜지기 쉬워. 몇 개가 동시에 켜져야 한다는 조건이 그만큼 약해져.\"], \"plan\": {\"name\": \"추세 추종형\", \"preset\": \"trend\", \"items\": [{\"id\": \"spx_10m\", \"name\": \"S&P 500이 10개월 평균 위인가(월말 기준)"
+        },
+        {
+          "call": "save_signal_plan",
+          "args": {
+            "today": "2026-12-13"
+          }
+        }
+      ],
+      "stopped_for_approval": [
+        {
+          "tool": "save_signal_plan",
+          "args": {
+            "today": "2026-12-13"
+          }
+        }
+      ]
+    },
+    {
+      "input": "resume: {\"decisions\": [{\"type\": \"reject\", \"message\": \"아니, 저장하지 마\"}]}",
+      "steps": [
+        {
+          "result_of": "save_signal_plan",
+          "decision": null,
+          "content": "User rejected the tool call for `save_signal_plan` with reason: 아니, 저장하지 마"
+        },
+        {
+          "agent_says": "알겠어, 저장 안 했어. 전에 저장한 기준 그대로 쓸게."
+        }
+      ]
+    }
+  ],
+  "decision_log": [
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "crypto_check",
+      "inputs": {
+        "today": "2026-12-10",
+        "snapshot": "day1"
+      },
+      "decision": "propose",
+      "pick": "jupiter-lend-sol-usdc",
+      "reason": null,
+      "evidence": []
+    },
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "crypto_answer",
+      "inputs": {
+        "choice": "approve",
+        "summary": "USDC 2,000개 Jupiter Lend"
+      },
+      "decision": "paper_executed",
+      "pick": null,
+      "reason": null,
+      "evidence": []
+    },
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "coin_check",
+      "inputs": {
+        "today": "2026-12-12"
+      },
+      "decision": "propose",
+      "pick": "jitosol",
+      "reason": null,
+      "evidence": [
+        {
+          "apy": 5.05,
+          "as_of": "2026-12-12",
+          "status": "data",
+          "net_usd_per_month": 9.47,
+          "assumed": []
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "coin_answer",
+      "inputs": {
+        "choice": "approve",
+        "summary": "SOL 39.5개 JitoSOL"
+      },
+      "decision": "paper_executed",
+      "pick": null,
+      "reason": null,
+      "evidence": []
+    },
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "invest_check",
+      "inputs": {
+        "today": "2026-12-13"
+      },
+      "decision": "propose",
+      "pick": null,
+      "reason": null,
+      "evidence": [
+        {
+          "plan": [
+            {
+              "token": "SPYx",
+              "amount_usd": 230.0,
+              "why": "위험 3단계: 절반은 S&P 500 ETF"
+            },
+            {
+              "token": "MRKx",
+              "amount_usd": 76.67,
+              "why": "1년 41.35%로 SPY(3.68%)보다 37.67%p 강함, 200일선 위, 강한 섹터",
+              "caution": null
+            },
+            {
+              "token": "LLYx",
+              "amount_usd": 76.67,
+              "why": "1년 37.78%로 SPY(3.68%)보다 34.1%p 강함, 200일선 위, 강한 섹터",
+              "caution": null
+            },
+            {
+              "token": "KOx",
+              "amount_usd": 76.67,
+              "why": "1년 35.18%로 SPY(3.68%)보다 31.5%p 강함, 200일선 위, 강한 섹터",
+              "caution": null
+            }
+          ],
+          "macro_on": [
+            "trend",
+            "vix"
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "invest_answer",
+      "inputs": {
+        "choice": "approve",
+        "summary": "SPYx 230 + MRKx LLYx KOx"
+      },
+      "decision": "paper_executed",
+      "pick": null,
+      "reason": null,
+      "evidence": []
+    },
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "signal_draft",
+      "inputs": {
+        "request": {
+          "preset": "trend",
+          "remove": [
+            "spx_mom12_1"
+          ],
+          "add": [
+            "sahm"
+          ],
+          "overrides": {
+            "vix": {
+              "warn": {
+                "op": ">",
+                "value": 30
+              }
+            }
+          }
+        }
+      },
+      "decision": "draft",
+      "pick": null,
+      "reason": null,
+      "evidence": []
+    },
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "signal_answer",
+      "inputs": {
+        "choice": "approve"
+      },
+      "decision": "saved",
+      "pick": null,
+      "reason": null,
+      "evidence": []
+    },
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "signal_backtest",
+      "inputs": {
+        "which": "saved"
+      },
+      "decision": "done",
+      "pick": null,
+      "reason": null,
+      "evidence": []
+    },
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "signal_alert",
+      "inputs": {
+        "as_of": "2007-11-30"
+      },
+      "decision": "warn",
+      "pick": null,
+      "reason": null,
+      "evidence": []
+    },
+    {
+      "at": "2026-12-13T06:52:37+00:00",
+      "event": "signal_draft",
+      "inputs": {
+        "request": {
+          "preset": "trend",
+          "overrides": {
+            "vix": {
+              "warn": {
+                "op": ">",
+                "value": 35
+              }
+            }
+          }
+        }
+      },
+      "decision": "draft",
+      "pick": null,
+      "reason": null,
+      "evidence": []
+    }
+  ]
+}
