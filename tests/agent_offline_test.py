@@ -51,6 +51,9 @@ script = iter([
                                "today": "2026-12-13"}, 15),
     call("save_signal_plan", {"today": "2026-12-13"}, 16),
     AIMessage(content="'추세 추종형' 기준을 저장했어."),
+    # fifth turn: how would the saved plan have done in the past
+    call("backtest_signal_plan", {"which": "saved", "today": "2026-12-13"}, 17),
+    AIMessage(content="1990년부터 돌려봤어. 검증 기간 결과도 같이 볼게."),
 ])
 agent = build_agent(model=Scripted(messages=script))
 cfg = {"configurable": {"thread_id": "offline"}}
@@ -86,9 +89,13 @@ assert '"decision": "draft"' in draft.content and "삼의 법칙" in draft.conte
 out = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), cfg)
 last_tool = [m for m in out["messages"] if m.type == "tool"][-1]
 assert '"decision": "saved"' in last_tool.content, last_tool.content[:300]
+out = agent.invoke({"messages": [{"role": "user", "content": "저장한 기준으로 과거에 어땠는지 돌려줘"}]}, cfg)
+assert not out.get("__interrupt__"), "a backtest changes nothing and needs no approval"
+bt = [m for m in out["messages"] if m.type == "tool" and m.name == "backtest_signal_plan"][-1]
+assert '"decision": "done"' in bt.content and "검증 기간" in bt.content and '"which": "saved"' in bt.content, bt.content[:300]
 rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
 assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer", "coin_check", "coin_answer",
-                                      "invest_check", "invest_answer", "signal_draft", "signal_answer"], rows
+                                      "invest_check", "invest_answer", "signal_draft", "signal_answer", "signal_backtest"], rows
 assert rows[4]["decision"] == "propose" and rows[4]["evidence"][0]["macro_on"] == ["trend", "vix"], rows[4]
 assert rows[2]["decision"] == "propose" and rows[2]["pick"] == "jitosol" and rows[2]["evidence"], rows[2]
 assert rows[0]["decision"] == "propose" and rows[0]["pick"], rows[0]

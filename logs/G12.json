@@ -1,0 +1,273 @@
+{
+  "step": "G12",
+  "today": "2026-12-13",
+  "event": "signal_answer",
+  "story": "User keeps the saved plan after seeing both results.",
+  "user_said": "그냥 원래 기준 쓸게.",
+  "request": null,
+  "expected": "kept_old",
+  "got": "kept_old",
+  "pass": true,
+  "message_to_user": "저장 안 했어. 지금까지 쓰던 '추세 추종형' 기준을 그대로 써.",
+  "result": {
+    "decision": "kept_old",
+    "plan": {
+      "name": "추세 추종형",
+      "preset": "trend",
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "value": 30
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": true
+        },
+        {
+          "id": "sahm",
+          "name": "삼의 법칙",
+          "family": "labor",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": null,
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13",
+      "saved": "2026-12-13"
+    }
+  },
+  "state_after": {
+    "plan": {
+      "name": "추세 추종형",
+      "preset": "trend",
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "value": 30
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": true
+        },
+        {
+          "id": "sahm",
+          "name": "삼의 법칙",
+          "family": "labor",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": null,
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13",
+      "saved": "2026-12-13"
+    },
+    "pending": null,
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "saved",
+        "name": "추세 추종형",
+        "ids": [
+          "spx_10m",
+          "baa10y",
+          "vix",
+          "sahm"
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "event": "declined",
+        "name": "기술적 투자형"
+      },
+      {
+        "date": "2026-12-13",
+        "event": "declined",
+        "name": "추세 추종형"
+      }
+    ],
+    "backtests": [
+      {
+        "date": "2026-12-13",
+        "which": "saved",
+        "name": "추세 추종형",
+        "period": {
+          "from": "1990-01",
+          "split": "2012-12",
+          "to": "2026-11"
+        },
+        "mine": {
+          "warn_k": 1,
+          "entry_k": 2,
+          "block_entry_on_warn": true
+        },
+        "best": {
+          "warn_k": 1,
+          "entry_k": 1,
+          "block_entry_on_warn": false
+        },
+        "valid_mine": {
+          "cagr": 4.73,
+          "mdd": -7.9,
+          "growth": 1.89
+        },
+        "valid_best": {
+          "cagr": 6.54,
+          "mdd": -21.2,
+          "growth": 2.39
+        }
+      },
+      {
+        "date": "2026-12-13",
+        "which": "pending",
+        "name": "추세 추종형",
+        "period": {
+          "from": "1991-12",
+          "split": "2012-12",
+          "to": "2026-11"
+        },
+        "mine": {
+          "warn_k": 1,
+          "entry_k": 2,
+          "block_entry_on_warn": true
+        },
+        "best": {
+          "warn_k": 2,
+          "entry_k": 1,
+          "block_entry_on_warn": false
+        },
+        "valid_mine": {
+          "cagr": 4.73,
+          "mdd": -7.9,
+          "growth": 1.89
+        },
+        "valid_best": {
+          "cagr": 9.14,
+          "mdd": -22.6,
+          "growth": 3.33
+        }
+      }
+    ]
+  }
+}

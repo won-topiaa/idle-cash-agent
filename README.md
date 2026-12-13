@@ -77,6 +77,18 @@ xStocks는 미국인·미국·영국에서 살 수 없고 지역 제한이 있�
 4. 자격요건(KYC, 최소금액, 국내 이용 불가), 락업, 출금 기간으로 먼저 거른다.
 5. 위험 단계 안에서 목표를 넘는 것 중 위험이 가장 낮은 곳을 추천한다. 목표에 못 미치면 얼마나 모자라는지, 목표를 채우려면 몇 단계 위험이 필요한지 알려준다.
 
+## 경고·진입 신호를 미리 정하고 과거로 시험하기 (idle_cash/signals.py, idle_cash/backtest.py)
+1. 후보 지표 33개(추세, 변동성·심리, 신용, 금리, 유동성, 고용, 가치 등)를 출처·시작 연도·근거 등급과 함께 보여주고, 투자 스타일별 추천 묶음 5개를 제안한다 (`data/signals/catalog.json`).
+2. 사용자가 대화로 고르고 고친 기준을 초안으로 만들고, 사용자가 승인해야 저장한다(`save_signal_plan`은 사람 승인 필수).
+3. 저장한(또는 초안인) 기준을 과거 자료로 돌린다(`backtest_signal_plan`). 매달 말 그때 발표된 값만 쓰고(발표 지연 반영), 다음 달 가격에 산다고 본다.
+   - 진입·경고 알림이 몇 번 나왔는지, 알림 뒤 3·6·12개월 S&P 500 수익률과 최대 하락폭
+   - '경고 땐 현금, 진입 땐 다시 들어감' 규칙 vs 그냥 들고 있기 (연 수익률, 최대 낙폭)
+   - 학습 기간(대개 ~2012년)에서 가장 나은 개수 조합을 고르고, 그 뒤 검증 기간 성적을 따로 보여줌
+   - 지표 하나씩의 성적, 지금 켜진 지표
+4. 결과: `docs/backtest.md`, `data/signals/backtest_results.json` (`python tools/run_backtests.py`로 다시 만듦).
+
+자료는 `data/history/`에 있다(FRED·DataHub에서 2026-12-13에 읽은 월간 값, 기술적 묶음용 주간 값). `python tools/fetch_history.py`로 내 컴퓨터에서 원본을 다시 받아 대조할 수 있다. 가격만 본 결과(배당 빠짐, 현금 이자 0%)이고, 에이전트는 사고팔지 않고 알림만 준다.
+
 ## 구조
 - `idle_cash/scoring.py` 순기대수익률 = 기본 APY − (진입+출금+스왑+체인 간 이동 비용을 연환산). 보상토큰 APY는 빼고 따로 보여줌. 위험 한도(TVL, 보상 비중, 락업, 감사, KYC, 페그) 필터.
 - `idle_cash/engine.py` 결정 엔진: propose / revise / reject / silent. 같은 제안·거절한 제안은 다시 안 묻는다(dedupe).
@@ -92,9 +104,11 @@ xStocks는 미국인·미국·영국에서 살 수 없고 지역 제한이 있�
 ## 실행
 ```
 pip install -r requirements.txt
-python run_replay.py            # LLM·네트워크 없이 시나리오 53단계 재생, logs/에 실행 로그
+python run_replay.py            # LLM·네트워크 없이 시나리오 68단계 재생, logs/에 실행 로그
 python tests/mcp_client_smoke.py # MCP 클라이언트로 서버 호출 테스트
 python tests/agent_offline_test.py # API 키 없이 딥에이전트 그래프 점검
+python tests/backtest_check.py   # 백테스트가 미래 자료를 안 쓰는지, 2008·2020 경고가 잡히는지 점검
+python tools/run_backtests.py    # 추천 묶음 5개 백테스트 → docs/backtest.md
 python mcp_server.py             # stdio (Claude Desktop)
 python mcp_server.py --http      # streamable HTTP :8000 (ChatGPT 등 원격 연결)
 python run_agent.py 2026-12-10   # Deep Agent + 승인 프롬프트 (.env 필요)

@@ -21,7 +21,8 @@ from .scoring import rank_pools
 from .wallet_reader import load_wallet
 from .recommend import recommend, render_ko
 from .signals import load_catalog, list_signals, draft_plan, signal_answer
-from .messages import render_signals
+from .messages import render_signals, render_backtest
+from .backtest import run_for_state
 from .evidence import venue_evidence, pool_evidence, why_not, fetch_source, coin_evidence, coin_why_not
 from .coins import coin_check, coin_answer, rank as rank_coin_options
 from .messages import render_coin
@@ -303,6 +304,19 @@ def record_signal_decline(today: str | None = None) -> dict:
     return {**res, "draft_message": render_signals(res)}
 
 
+@tool
+def backtest_signal_plan(which: str | None = None, today: str | None = None) -> dict:
+    """Run the user's signal plan over past data (1984-2026 monthly, 2016-2026 weekly for the technical set).
+    which: 'pending' (the draft), 'saved', or None (draft if any, else saved). Returns how often the warning and
+    entry alerts went off, S&P 500 returns 3/6/12 months after them, a cash-on-warning rule vs holding, the best
+    combination picked on the training years and how it did on later years, each indicator alone, today's state,
+    notes and limits, plus draft_message. Read-only: changes no plan."""
+    res = run_for_state(STATE, load_catalog(), which, _today(today))
+    STATE.save()
+    record("signal_backtest", {"which": which}, {"decision": res["decision"]})
+    return {**res, "draft_message": render_backtest(res)}
+
+
 SYSTEM_PROMPT = """You look after the user's idle coins in their crypto wallet. The engine decides; you verify, explain and ask.
 
 Daily run:
@@ -332,6 +346,9 @@ Setting signals ahead of time (the user picks, you help):
   percentile. If draft_signal_plan returns invalid, say the errors and ask.
 - Save only with save_signal_plan after their own yes (human approves); on no, record_signal_decline.
 - A signal plan only decides when to send an alert. Never say a signal means prices will rise.
+- "과거에 어땠어 / 백테스트" or right after a draft -> backtest_signal_plan and send its draft_message. Always say
+  the validation-period numbers next to the training ones, and the limits (price only, cash 0%, monthly data).
+  If the best combination differs from theirs, offer it as an option; change the plan only if they say so.
 
 Questions:
 - "왜 X는 아니야?" -> why-not-explainer subagent.
@@ -381,7 +398,7 @@ TOOLS = [get_wallet_balances, get_user_profile, run_daily_check, run_coin_check,
          compare_coin_options, get_evidence, propose_move, cancel_last_move, record_decline,
          propose_coin_move, cancel_coin_move, record_coin_decline,
          run_invest_check, screen_stocks, propose_stock_plan, cancel_stock_plan, record_invest_decline,
-         list_signal_menu, draft_signal_plan, save_signal_plan, record_signal_decline]
+         list_signal_menu, draft_signal_plan, save_signal_plan, record_signal_decline, backtest_signal_plan]
 GATED = {"propose_move": True, "cancel_last_move": True, "propose_coin_move": True, "cancel_coin_move": True,
          "propose_stock_plan": True, "cancel_stock_plan": True, "save_signal_plan": True}
 

@@ -1,0 +1,842 @@
+{
+  "step": "G11",
+  "today": "2026-12-13",
+  "event": "signal_backtest",
+  "story": "Without 'which', the pending draft is tested first. Nothing is saved by a backtest.",
+  "user_said": "이 초안도 돌려봐.",
+  "expected": "done",
+  "got": "done",
+  "pass": true,
+  "message_to_user": "'추세 추종형' 기준을 1991-12~2026-11 자료로 돌려봤어. 2012-12까지로 조합을 고르고, 그 뒤 기간으로 확인했어.\n\n- 진입 알림: 7번. 알림 뒤 12개월 평균 +13.0% (아무 때나 샀을 때 평균 +10.1%), 오른 비율 86%, 산 값보다 가장 많이 내려간 폭 평균 -1.5%\n- 경고 알림: 24번. 경고 뒤 12개월 평균 +13.1%\n- 경고 땐 현금, 진입 땐 다시 들어가는 규칙(검증 기간): 연 4.7%, 최대 낙폭 -7.9%. 그냥 들고 있었으면 연 12.2%, 최대 낙폭 -20.3%\n  (학습 기간에는 연 1.5%, 최대 낙폭 -14.2%. 들고 있었으면 연 6.0%, 최대 낙폭 -50.8%)\n- 학습 기간에서 가장 나은 조합은 경고 2개·진입 1개 이상, 경고 중에도 진입 알림. 검증 기간에 연 9.1%, 최대 낙폭 -22.6%\n\n지금\n- 2026-11 기준 경고 켜진 것: 없음\n- 진입 켜진 것: S&P 500이 10개월 평균 위인가(월말 기준)(평균 위로 올라옴)\n\n가격만 본 결과(배당 빠짐, 현금 이자 0%)이고, 과거에 네 기준이 어떻게 움직였는지 보여줄 뿐이야. 사고팔지는 네가 정해.",
+  "result": {
+    "decision": "done",
+    "plan_name": "추세 추종형",
+    "freq": "month",
+    "unit": "개월",
+    "horizons": [
+      3,
+      6,
+      12
+    ],
+    "period": {
+      "from": "1991-12",
+      "split": "2012-12",
+      "to": "2026-11"
+    },
+    "items_used": [
+      "S&P 500이 10개월 평균 위인가(월말 기준)",
+      "Baa 회사채 - 10년 국채 금리차",
+      "VIX 공포지수",
+      "삼의 법칙"
+    ],
+    "n_warn_items": 4,
+    "n_entry_items": 3,
+    "mine": {
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "train": {
+        "strategy": {
+          "cagr": 1.5,
+          "mdd": -14.2,
+          "growth": 1.36
+        },
+        "buy_hold": {
+          "cagr": 6.05,
+          "mdd": -50.8,
+          "growth": 3.42
+        },
+        "time_in_market": 16,
+        "switches": 9,
+        "n_entry": 5,
+        "n_warn": 17,
+        "entry_after": {
+          "3": 5.91,
+          "6": 9.03,
+          "12": 13.72
+        },
+        "entry_hit_12": 100,
+        "entry_worst_12": -0.52,
+        "warn_after": {
+          "3": 3.98,
+          "6": 6.13,
+          "12": 10.35
+        },
+        "all_after": {
+          "3": 1.86,
+          "6": 3.94,
+          "12": 8.41
+        }
+      },
+      "valid": {
+        "strategy": {
+          "cagr": 4.73,
+          "mdd": -7.9,
+          "growth": 1.89
+        },
+        "buy_hold": {
+          "cagr": 12.23,
+          "mdd": -20.3,
+          "growth": 4.89
+        },
+        "time_in_market": 35,
+        "switches": 5,
+        "n_entry": 2,
+        "n_warn": 7,
+        "entry_after": {
+          "3": 7.19,
+          "6": 10.7,
+          "12": 11.14
+        },
+        "entry_hit_12": 50,
+        "entry_worst_12": -4.01,
+        "warn_after": {
+          "3": 7.58,
+          "6": 9.96,
+          "12": 19.68
+        },
+        "all_after": {
+          "3": 3.14,
+          "6": 6.32,
+          "12": 12.8
+        }
+      },
+      "all": {
+        "strategy": {
+          "cagr": 2.93,
+          "mdd": -14.2,
+          "growth": 2.74
+        },
+        "buy_hold": {
+          "cagr": 8.61,
+          "mdd": -50.8,
+          "growth": 17.76
+        },
+        "time_in_market": 24,
+        "switches": 14,
+        "n_entry": 7,
+        "n_warn": 24,
+        "entry_after": {
+          "3": 6.27,
+          "6": 9.51,
+          "12": 12.98
+        },
+        "entry_hit_12": 86,
+        "entry_worst_12": -1.52,
+        "warn_after": {
+          "3": 5.03,
+          "6": 7.25,
+          "12": 13.07
+        },
+        "all_after": {
+          "3": 2.36,
+          "6": 4.86,
+          "12": 10.07
+        }
+      }
+    },
+    "best": {
+      "warn_k": 2,
+      "entry_k": 1,
+      "block_entry_on_warn": false,
+      "train": {
+        "strategy": {
+          "cagr": 8.93,
+          "mdd": -12.3,
+          "growth": 5.98
+        },
+        "buy_hold": {
+          "cagr": 6.05,
+          "mdd": -50.8,
+          "growth": 3.42
+        },
+        "time_in_market": 79,
+        "switches": 26,
+        "n_entry": 16,
+        "n_warn": 12,
+        "entry_after": {
+          "3": 6.49,
+          "6": 9.46,
+          "12": 15.1
+        },
+        "entry_hit_12": 88,
+        "entry_worst_12": -2.4,
+        "warn_after": {
+          "3": 0.32,
+          "6": -1.37,
+          "12": -3.65
+        },
+        "all_after": {
+          "3": 1.86,
+          "6": 3.94,
+          "12": 8.41
+        }
+      },
+      "valid": {
+        "strategy": {
+          "cagr": 9.14,
+          "mdd": -22.6,
+          "growth": 3.33
+        },
+        "buy_hold": {
+          "cagr": 12.23,
+          "mdd": -20.3,
+          "growth": 4.89
+        },
+        "time_in_market": 92,
+        "switches": 16,
+        "n_entry": 8,
+        "n_warn": 8,
+        "entry_after": {
+          "3": 0.69,
+          "6": 4.63,
+          "12": 12.25
+        },
+        "entry_hit_12": 75,
+        "entry_worst_12": -4.84,
+        "warn_after": {
+          "3": 6.57,
+          "6": 10.26,
+          "12": 19.57
+        },
+        "all_after": {
+          "3": 3.14,
+          "6": 6.32,
+          "12": 12.8
+        }
+      },
+      "all": {
+        "strategy": {
+          "cagr": 9.16,
+          "mdd": -22.6,
+          "growth": 21.17
+        },
+        "buy_hold": {
+          "cagr": 8.61,
+          "mdd": -50.8,
+          "growth": 17.76
+        },
+        "time_in_market": 84,
+        "switches": 42,
+        "n_entry": 24,
+        "n_warn": 20,
+        "entry_after": {
+          "3": 4.56,
+          "6": 7.85,
+          "12": 14.15
+        },
+        "entry_hit_12": 83,
+        "entry_worst_12": -3.21,
+        "warn_after": {
+          "3": 2.82,
+          "6": 3.28,
+          "12": 5.64
+        },
+        "all_after": {
+          "3": 2.36,
+          "6": 4.86,
+          "12": 10.07
+        }
+      },
+      "found_enough_entries": true
+    },
+    "best_is_mine": false,
+    "alone": [
+      {
+        "id": "spx_10m",
+        "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+        "entry_n": 20,
+        "entry_12": 12.62,
+        "entry_hit": 85,
+        "warn_n": 20,
+        "warn_12": 11.4
+      },
+      {
+        "id": "baa10y",
+        "name": "Baa 회사채 - 10년 국채 금리차",
+        "entry_n": 5,
+        "entry_12": 24.07,
+        "entry_hit": 80,
+        "warn_n": 12,
+        "warn_12": 10.04
+      },
+      {
+        "id": "vix",
+        "name": "VIX 공포지수",
+        "entry_n": 13,
+        "entry_12": 12.27,
+        "entry_hit": 85,
+        "warn_n": 23,
+        "warn_12": 13.94
+      },
+      {
+        "id": "sahm",
+        "name": "삼의 법칙",
+        "warn_n": 4,
+        "warn_12": 0.03
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2025-03",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": 29.6,
+        "worst_12": null
+      },
+      {
+        "date": "2024-08",
+        "kind": "경고",
+        "by": [
+          "삼의 법칙"
+        ],
+        "after_12": 17.1,
+        "worst_12": null
+      },
+      {
+        "date": "2023-02",
+        "kind": "진입",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "VIX 공포지수"
+        ],
+        "after_12": 30.3,
+        "worst_12": 0.0
+      },
+      {
+        "date": "2022-02",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "Baa 회사채 - 10년 국채 금리차",
+          "VIX 공포지수"
+        ],
+        "after_12": -9.6,
+        "worst_12": null
+      },
+      {
+        "date": "2021-05",
+        "kind": "진입",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "VIX 공포지수"
+        ],
+        "after_12": -8.0,
+        "worst_12": -8.0
+      },
+      {
+        "date": "2020-02",
+        "kind": "경고",
+        "by": [
+          "VIX 공포지수"
+        ],
+        "after_12": 47.4,
+        "worst_12": null
+      },
+      {
+        "date": "2018-11",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": 23.7,
+        "worst_12": null
+      },
+      {
+        "date": "2015-12",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": 18.6,
+        "worst_12": null
+      },
+      {
+        "date": "2015-08",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": 11.0,
+        "worst_12": null
+      },
+      {
+        "date": "2012-01",
+        "kind": "진입",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "VIX 공포지수"
+        ],
+        "after_12": 11.8,
+        "worst_12": -2.1
+      },
+      {
+        "date": "2011-08",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "Baa 회사채 - 10년 국채 금리차",
+          "VIX 공포지수"
+        ],
+        "after_12": 23.0,
+        "worst_12": null
+      },
+      {
+        "date": "2010-09",
+        "kind": "진입",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "VIX 공포지수"
+        ],
+        "after_12": 3.0,
+        "worst_12": 0.0
+      },
+      {
+        "date": "2007-11",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": -40.7,
+        "worst_12": null
+      },
+      {
+        "date": "2006-06",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": 20.7,
+        "worst_12": null
+      },
+      {
+        "date": "2005-10",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": 12.2,
+        "worst_12": null
+      },
+      {
+        "date": "2004-10",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": 5.9,
+        "worst_12": null
+      },
+      {
+        "date": "2004-08",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": 9.7,
+        "worst_12": null
+      },
+      {
+        "date": "2003-04",
+        "kind": "진입",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "VIX 공포지수"
+        ],
+        "after_12": 17.8,
+        "worst_12": 0.0
+      },
+      {
+        "date": "2000-10",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": -18.0,
+        "worst_12": null
+      },
+      {
+        "date": "2000-03",
+        "kind": "경고",
+        "by": [
+          "Baa 회사채 - 10년 국채 금리차"
+        ],
+        "after_12": -18.6,
+        "worst_12": null
+      },
+      {
+        "date": "1999-10",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": -0.9,
+        "worst_12": null
+      },
+      {
+        "date": "1999-01",
+        "kind": "경고",
+        "by": [
+          "VIX 공포지수"
+        ],
+        "after_12": 11.4,
+        "worst_12": null
+      },
+      {
+        "date": "1998-12",
+        "kind": "진입",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "VIX 공포지수"
+        ],
+        "after_12": 14.2,
+        "worst_12": -0.2
+      },
+      {
+        "date": "1998-07",
+        "kind": "경고",
+        "by": [
+          "VIX 공포지수"
+        ],
+        "after_12": 23.5,
+        "worst_12": null
+      },
+      {
+        "date": "1998-03",
+        "kind": "경고",
+        "by": [
+          "VIX 공포지수"
+        ],
+        "after_12": 20.0,
+        "worst_12": null
+      },
+      {
+        "date": "1998-01",
+        "kind": "진입",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "VIX 공포지수"
+        ],
+        "after_12": 21.8,
+        "worst_12": -0.3
+      },
+      {
+        "date": "1997-08",
+        "kind": "경고",
+        "by": [
+          "VIX 공포지수"
+        ],
+        "after_12": 8.9,
+        "worst_12": null
+      },
+      {
+        "date": "1997-06",
+        "kind": "경고",
+        "by": [
+          "VIX 공포지수"
+        ],
+        "after_12": 25.0,
+        "worst_12": null
+      },
+      {
+        "date": "1997-03",
+        "kind": "경고",
+        "by": [
+          "VIX 공포지수"
+        ],
+        "after_12": 45.6,
+        "worst_12": null
+      },
+      {
+        "date": "1994-12",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": 32.1,
+        "worst_12": null
+      },
+      {
+        "date": "1994-04",
+        "kind": "경고",
+        "by": [
+          "S&P 500이 10개월 평균 위인가(월말 기준)"
+        ],
+        "after_12": 16.2,
+        "worst_12": null
+      }
+    ],
+    "now": {
+      "date": "2026-11",
+      "warn_on": [],
+      "entry_on": [
+        "S&P 500이 10개월 평균 위인가(월말 기준)(평균 위로 올라옴)"
+      ],
+      "warn": false,
+      "entry": false
+    },
+    "notes": [],
+    "limits": [
+      "월 단위 자료(기술적 묶음은 주 단위)라서 일 단위 규칙을 월·주 단위로 바꿔 계산함",
+      "S&P 500 가격만 봄(배당 빠짐). 현금 이자 0%, 거래 비용·세금 없음",
+      "각 지표는 발표 지연만큼 늦춰서 씀. 다만 일부 지표는 나중에 고쳐진 값이라 실제보다 좋게 나올 수 있음",
+      "자료는 2026-12-13에 FRED·DataHub에서 읽어 옮긴 값. tools/fetch_history.py로 원본을 다시 받아 대조할 수 있음",
+      "과거 성적이 앞으로를 보장하지 않음. 이 결과는 알림 기준을 정하는 참고용"
+    ],
+    "ran": "2026-12-13",
+    "which": "pending"
+  },
+  "state_after": {
+    "plan": {
+      "name": "추세 추종형",
+      "preset": "trend",
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "value": 30
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": true
+        },
+        {
+          "id": "sahm",
+          "name": "삼의 법칙",
+          "family": "labor",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": null,
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13",
+      "saved": "2026-12-13"
+    },
+    "pending": {
+      "name": "추세 추종형",
+      "preset": null,
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "pctile": 90
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": true
+        },
+        {
+          "id": "sahm",
+          "name": "삼의 법칙",
+          "family": "labor",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": null,
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13"
+    },
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "saved",
+        "name": "추세 추종형",
+        "ids": [
+          "spx_10m",
+          "baa10y",
+          "vix",
+          "sahm"
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "event": "declined",
+        "name": "기술적 투자형"
+      }
+    ],
+    "backtests": [
+      {
+        "date": "2026-12-13",
+        "which": "saved",
+        "name": "추세 추종형",
+        "period": {
+          "from": "1990-01",
+          "split": "2012-12",
+          "to": "2026-11"
+        },
+        "mine": {
+          "warn_k": 1,
+          "entry_k": 2,
+          "block_entry_on_warn": true
+        },
+        "best": {
+          "warn_k": 1,
+          "entry_k": 1,
+          "block_entry_on_warn": false
+        },
+        "valid_mine": {
+          "cagr": 4.73,
+          "mdd": -7.9,
+          "growth": 1.89
+        },
+        "valid_best": {
+          "cagr": 6.54,
+          "mdd": -21.2,
+          "growth": 2.39
+        }
+      },
+      {
+        "date": "2026-12-13",
+        "which": "pending",
+        "name": "추세 추종형",
+        "period": {
+          "from": "1991-12",
+          "split": "2012-12",
+          "to": "2026-11"
+        },
+        "mine": {
+          "warn_k": 1,
+          "entry_k": 2,
+          "block_entry_on_warn": true
+        },
+        "best": {
+          "warn_k": 2,
+          "entry_k": 1,
+          "block_entry_on_warn": false
+        },
+        "valid_mine": {
+          "cagr": 4.73,
+          "mdd": -7.9,
+          "growth": 1.89
+        },
+        "valid_best": {
+          "cagr": 9.14,
+          "mdd": -22.6,
+          "growth": 3.33
+        }
+      }
+    ]
+  }
+}

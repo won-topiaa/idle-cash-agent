@@ -155,3 +155,56 @@ def render_signals(r: dict) -> str | None:
     if d == "nothing_pending":
         return "저장할 초안이 없어. 먼저 지표를 골라줘."
     return None
+
+
+def _pct(x, sign=True):
+    return "자료 없음" if x is None else (f"{x:+.1f}%" if sign else f"{x:.1f}%")
+
+
+def _combo(c):
+    s = f"경고 {c['warn_k']}개·진입 {c['entry_k']}개 이상"
+    return s + (", 경고 중엔 진입 미룸" if c["block_entry_on_warn"] else ", 경고 중에도 진입 알림")
+
+
+def render_backtest(r: dict) -> str | None:
+    d = r["decision"]
+    if d == "no_plan":
+        return "돌려볼 기준이 없어. 먼저 경고·진입 지표를 골라줘."
+    if d == "invalid":
+        return "이 기준은 과거 자료로 시험할 수 없어. " + " ".join(r["errors"])
+    if d != "done":
+        return None
+    h = r["horizons"][-1]
+    hl = f"{h}{r['unit']}"
+    per = r["period"]
+    m, b = r["mine"], r["best"]
+    a, v = m["all"], m["valid"]
+    lines = [f"'{r['plan_name']}' 기준을 {per['from']}~{per['to']} 자료로 돌려봤어. "
+             f"{per['split']}까지로 조합을 고르고, 그 뒤 기간으로 확인했어.", ""]
+    lines.append(f"- 진입 알림: {a['n_entry']}번. 알림 뒤 {hl} 평균 {_pct(a['entry_after'][str(h)])}"
+                 f" (아무 때나 샀을 때 평균 {_pct(a['all_after'][str(h)])}), 오른 비율 {a['entry_hit_12'] or 0}%,"
+                 f" 산 값보다 가장 많이 내려간 폭 평균 {_pct(a['entry_worst_12'])}")
+    if r["n_warn_items"]:
+        lines.append(f"- 경고 알림: {a['n_warn']}번. 경고 뒤 {hl} 평균 {_pct(a['warn_after'][str(h)])}")
+    lines.append(f"- 경고 땐 현금, 진입 땐 다시 들어가는 규칙(검증 기간): 연 {_pct(v['strategy']['cagr'], False)},"
+                 f" 최대 낙폭 {_pct(v['strategy']['mdd'], False)}. 그냥 들고 있었으면 연 {_pct(v['buy_hold']['cagr'], False)},"
+                 f" 최대 낙폭 {_pct(v['buy_hold']['mdd'], False)}")
+    t = m["train"]
+    lines.append(f"  (학습 기간에는 연 {_pct(t['strategy']['cagr'], False)}, 최대 낙폭 {_pct(t['strategy']['mdd'], False)}."
+                 f" 들고 있었으면 연 {_pct(t['buy_hold']['cagr'], False)}, 최대 낙폭 {_pct(t['buy_hold']['mdd'], False)})")
+    if r["best_is_mine"]:
+        lines.append(f"- 학습 기간에서 가장 나은 조합도 지금 설정({_combo(m)})과 같았어.")
+    else:
+        bv = b["valid"]
+        lines.append(f"- 학습 기간에서 가장 나은 조합은 {_combo(b)}. 검증 기간에 연 {_pct(bv['strategy']['cagr'], False)},"
+                     f" 최대 낙폭 {_pct(bv['strategy']['mdd'], False)}")
+    lines += ["", "지금"]
+    now = r["now"]
+    lines.append(f"- {now['date']} 기준 경고 켜진 것: {', '.join(now['warn_on']) or '없음'}")
+    lines.append(f"- 진입 켜진 것: {', '.join(now['entry_on']) or '없음'}")
+    if now["warn"] or now["entry"]:
+        lines.append(f"- 네가 정한 개수로 보면 지금 {'경고' if now['warn'] else ''}{'·' if now['warn'] and now['entry'] else ''}{'진입' if now['entry'] else ''} 상태야.")
+    if r["notes"]:
+        lines += ["", "참고할 점"] + [f"- {n}" for n in r["notes"]]
+    lines += ["", "가격만 본 결과(배당 빠짐, 현금 이자 0%)이고, 과거에 네 기준이 어떻게 움직였는지 보여줄 뿐이야. 사고팔지는 네가 정해."]
+    return "\n".join(lines)

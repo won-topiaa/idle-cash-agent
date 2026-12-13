@@ -677,6 +677,96 @@
         "사이로"
       ],
       "story": "Impossible count is refused with the allowed range."
+    },
+    {
+      "id": "G9",
+      "today": "2026-12-13",
+      "event": "signal_backtest",
+      "which": "saved",
+      "user_said": "저장한 기준으로 과거에 어땠는지 돌려줘.",
+      "expect": "done",
+      "expect_values": {
+        "which": "saved",
+        "freq": "month",
+        "period.from": "1990-01"
+      },
+      "story": "Backtests the saved plan (trend preset with Sahm rule added, VIX warning at 30) on monthly data from 1990. Training to 2012-12, validation after."
+    },
+    {
+      "id": "G10",
+      "today": "2026-12-13",
+      "event": "signal_draft",
+      "user_said": "VIX 경고를 과거 상위 10%로 바꾸면?",
+      "request": {
+        "base": "current",
+        "overrides": {
+          "vix": {
+            "warn": {
+              "op": ">",
+              "pctile": 90
+            }
+          }
+        }
+      },
+      "expect": "draft",
+      "story": "A percentile rule. The backtest uses only values up to each month for the line, never later data."
+    },
+    {
+      "id": "G11",
+      "today": "2026-12-13",
+      "event": "signal_backtest",
+      "user_said": "이 초안도 돌려봐.",
+      "expect": "done",
+      "expect_values": {
+        "which": "pending"
+      },
+      "story": "Without 'which', the pending draft is tested first. Nothing is saved by a backtest."
+    },
+    {
+      "id": "G12",
+      "today": "2026-12-13",
+      "event": "signal_answer",
+      "answer": "decline",
+      "user_said": "그냥 원래 기준 쓸게.",
+      "expect": "kept_old",
+      "story": "User keeps the saved plan after seeing both results."
+    },
+    {
+      "id": "G13",
+      "today": "2026-12-13",
+      "event": "signal_draft",
+      "user_said": "기술적 묶음도 보여줘.",
+      "request": {
+        "preset": "technical"
+      },
+      "expect": "draft",
+      "expect_notes": [
+        "2016년"
+      ],
+      "story": "Technical preset: only 10 years of daily S&P data are free."
+    },
+    {
+      "id": "G14",
+      "today": "2026-12-13",
+      "event": "signal_backtest",
+      "user_said": "이것도 돌려봐.",
+      "expect": "done",
+      "expect_values": {
+        "freq": "week"
+      },
+      "expect_notes": [
+        "주 단위"
+      ],
+      "story": "Runs on weekly data (40-week line for the 200-day line) and says it is an approximation over 10 years."
+    },
+    {
+      "id": "G15",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "signal_backtest",
+      "user_said": "백테스트 해줘.",
+      "expect": "no_plan",
+      "story": "No plan yet: asks the user to pick indicators first."
     }
   ]
 }

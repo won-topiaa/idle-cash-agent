@@ -1,0 +1,15 @@
+{
+  "step": "G15",
+  "today": "2026-12-13",
+  "event": "signal_backtest",
+  "story": "No plan yet: asks the user to pick indicators first.",
+  "user_said": "백테스트 해줘.",
+  "expected": "no_plan",
+  "got": "no_plan",
+  "pass": true,
+  "message_to_user": "돌려볼 기준이 없어. 먼저 경고·진입 지표를 골라줘.",
+  "result": {
+    "decision": "no_plan"
+  },
+  "state_after": {}
+}

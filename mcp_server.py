@@ -18,7 +18,8 @@ from idle_cash.coins import coin_check, coin_answer, rank as rank_coin_options
 from idle_cash.messages import render_coin
 from idle_cash.trace import record
 from idle_cash.stocks import invest_check, invest_answer, screen, sector_momentum, macro_flags, stock_evidence
-from idle_cash.messages import render_invest, render_signals
+from idle_cash.messages import render_invest, render_signals, render_backtest
+from idle_cash.backtest import run_for_state
 from idle_cash.signals import load_catalog, list_signals as _list_signals, draft_plan, signal_answer, get_plan
 from idle_cash.recommend import recommend, render_ko, load as load_data
 
@@ -253,6 +254,18 @@ def answer_signal_plan(choice: str, today: str | None = None) -> dict:
 def get_signal_plan() -> dict:
     """The saved signal plan and any pending draft."""
     return get_plan(STATE)
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def backtest_signal_plan(which: str | None = None, today: str | None = None) -> dict:
+    """Backtest the user's warning/entry signal plan on past data (monthly from 1984; weekly from 2016 for the
+    technical set). which: 'pending', 'saved' or omitted (draft first). Returns alert counts, S&P 500 returns
+    after alerts, a cash-on-warning rule vs buy and hold, the best combination chosen on training years with its
+    result on later validation years, each indicator alone, the current state, notes and limits. No trading."""
+    res = run_for_state(STATE, load_catalog(), which, today or date.today().isoformat())
+    STATE.save()
+    record("signal_backtest", {"which": which}, {"decision": res["decision"]})
+    return {**res, "message": render_backtest(res)}
 
 
 if __name__ == "__main__":
