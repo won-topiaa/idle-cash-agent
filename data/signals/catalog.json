@@ -1,0 +1,539 @@
+{
+ "note": "경고·진입 후보 지표 목록. 기준값은 출발점일 뿐이고 사용자가 대화로 바꾼다. 각 출처 페이지는 2026-12-13에 직접 확인.",
+ "checked": "2026-12-13",
+ "backtest_windows": [
+  {
+   "name": "긴 창(1990~)",
+   "needs": "VIX가 1990년부터라 대부분 지표가 함께 있는 가장 긴 구간"
+  },
+  {
+   "name": "유동성 창(2003~)",
+   "needs": "순유동성, 기대인플레이션"
+  },
+  {
+   "name": "전체 창(2008~)",
+   "needs": "VIX 기간구조, 달러지수까지 모두"
+  }
+ ],
+ "items": [
+  {
+   "id": "spx_200dma",
+   "group": "추세",
+   "name": "S&P 500이 200일 평균 위인가",
+   "data": "S&P 500 지수",
+   "warn": "200일 평균 아래로 내려감",
+   "entry": "아래에 있다가 다시 위로 올라옴",
+   "source_note": "FRED SP500은 최근 10년만 제공(라이선스). 그 이전은 Shiller 월간 자료(1871~) 사용",
+   "series": "SP500",
+   "source": "https://fred.stlouisfed.org/series/SP500",
+   "checked": "2026-12-13",
+   "start": "2016-12-12 (FRED 10년 한도)",
+   "freq": "일간",
+   "latest": {
+    "value": 7066.17,
+    "date": "2026-12-11"
+   },
+   "backtest": true
+  },
+  {
+   "id": "spx_cross",
+   "group": "추세",
+   "name": "50일·200일 평균 교차",
+   "data": "S&P 500 지수",
+   "warn": "50일이 200일 아래로(데드크로스)",
+   "entry": "50일이 200일 위로(골든크로스)",
+   "series": "SP500",
+   "source": "https://fred.stlouisfed.org/series/SP500",
+   "checked": "2026-12-13",
+   "start": "2016-12-12 (FRED 10년 한도)",
+   "freq": "일간",
+   "backtest": true
+  },
+  {
+   "id": "spx_drawdown",
+   "group": "추세",
+   "name": "1년 고점 대비 하락폭",
+   "data": "S&P 500 지수",
+   "warn": null,
+   "entry": "고점 대비 15% 이상 하락",
+   "series": "SP500",
+   "source": "https://fred.stlouisfed.org/series/SP500",
+   "checked": "2026-12-13",
+   "start": "2016-12-12 (FRED 10년 한도)",
+   "freq": "일간",
+   "backtest": true
+  },
+  {
+   "id": "spx_rsi",
+   "group": "추세",
+   "name": "RSI(14일)",
+   "data": "S&P 500 지수",
+   "warn": "70 이상(과열)",
+   "entry": "30 이하(과매도)",
+   "series": "SP500",
+   "source": "https://fred.stlouisfed.org/series/SP500",
+   "checked": "2026-12-13",
+   "start": "2016-12-12 (FRED 10년 한도)",
+   "freq": "일간",
+   "backtest": true
+  },
+  {
+   "id": "spx_mom12_1",
+   "group": "추세",
+   "name": "12-1개월 모멘텀",
+   "data": "S&P 500 지수",
+   "warn": "마이너스로 돌아섬",
+   "entry": "플러스로 돌아섬",
+   "series": "SP500",
+   "source": "https://fred.stlouisfed.org/series/SP500",
+   "checked": "2026-12-13",
+   "start": "2016-12-12 (FRED 10년 한도)",
+   "freq": "일간",
+   "backtest": true
+  },
+  {
+   "id": "vix",
+   "group": "변동성·심리",
+   "name": "VIX 공포지수",
+   "warn": "25 넘음",
+   "entry": "30 넘었다가 25 아래로 내려옴",
+   "series": "VIXCLS",
+   "source": "https://fred.stlouisfed.org/series/VIXCLS",
+   "checked": "2026-12-13",
+   "start": "1990-01-02",
+   "freq": "일간",
+   "latest": {
+    "value": 26.23,
+    "date": "2026-12-10"
+   },
+   "backtest": true
+  },
+  {
+   "id": "vix_term",
+   "group": "변동성·심리",
+   "name": "VIX ÷ 3개월 VIX (기간구조)",
+   "warn": "1 넘음(단기 공포가 더 큼)",
+   "entry": "1 넘었다가 다시 1 아래로",
+   "series": "VXVCLS",
+   "source": "https://fred.stlouisfed.org/series/VXVCLS",
+   "checked": "2026-12-13",
+   "start": "2007-12-04",
+   "freq": "일간",
+   "latest": {
+    "value": 1.015,
+    "date": "2026-12-10",
+    "detail": "VIX 26.23 / VIX3M 25.83"
+   },
+   "backtest": true
+  },
+  {
+   "id": "umich",
+   "group": "변동성·심리",
+   "name": "미시간대 소비자심리",
+   "warn": null,
+   "entry": "60 아래(극단적 비관, 역발상)",
+   "source_note": "출처 요청으로 1개월 늦게 공개",
+   "series": "UMCSENT",
+   "source": "https://fred.stlouisfed.org/series/UMCSENT",
+   "checked": "2026-12-13",
+   "start": "1952-11 (1978년 이전은 UMCSENT1)",
+   "freq": "월간",
+   "latest": {
+    "value": 48,
+    "date": "2026-10"
+   },
+   "backtest": true
+  },
+  {
+   "id": "aaii",
+   "group": "변동성·심리",
+   "name": "AAII 개인투자자 강세-약세 차이",
+   "warn": "강세-약세 +20%p 이상",
+   "entry": "강세-약세 -20%p 이하",
+   "source": "https://www.aaii.com/sentimentsurvey",
+   "start": "1987",
+   "freq": "주간",
+   "checked": "2026-12-13",
+   "backtest": false,
+   "source_note": "전체 과거 자료는 AAII 회원 전용. 지금 값만 쓰고 백테스트에서는 빠짐",
+   "latest": {
+    "value": 5.7,
+    "date": "2026-12-09",
+    "detail": "강세 41.5%, 약세 35.8%"
+   }
+  },
+  {
+   "id": "hy_oas",
+   "group": "신용",
+   "name": "하이일드 스프레드",
+   "warn": "5% 넘음",
+   "entry": "정점에서 1%p 이상 내려옴",
+   "backtest": false,
+   "source_note": "FRED는 2026년 4월부터 최근 3년만 제공. 백테스트는 BAA10Y로 대신함",
+   "series": "BAMLH0A0HYM2",
+   "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+   "checked": "2026-12-13",
+   "start": "2023-12-12 (3년 한도)",
+   "freq": "일간",
+   "latest": {
+    "value": 3.76,
+    "date": "2026-12-10"
+   }
+  },
+  {
+   "id": "baa10y",
+   "group": "신용",
+   "name": "Baa 회사채 - 10년 국채 금리차",
+   "warn": "3개월 새 0.5%p 이상 벌어짐",
+   "entry": "벌어졌다가 0.5%p 이상 좁혀짐",
+   "series": "BAA10Y",
+   "source": "https://fred.stlouisfed.org/series/BAA10Y",
+   "checked": "2026-12-13",
+   "start": "1986-01-02",
+   "freq": "일간",
+   "latest": {
+    "value": 1.56,
+    "date": "2026-12-10"
+   },
+   "backtest": true
+  },
+  {
+   "id": "t10y2y",
+   "group": "금리",
+   "name": "10년-2년 금리차",
+   "warn": "0 아래(역전)",
+   "entry": null,
+   "series": "T10Y2Y",
+   "source": "https://fred.stlouisfed.org/series/T10Y2Y",
+   "checked": "2026-12-13",
+   "start": "1976-06-01",
+   "freq": "일간",
+   "latest": {
+    "value": 0.14,
+    "date": "2026-12-11"
+   },
+   "backtest": true
+  },
+  {
+   "id": "t10y3m",
+   "group": "금리",
+   "name": "10년-3개월 금리차",
+   "warn": "0 아래(역전)",
+   "entry": null,
+   "series": "T10Y3M",
+   "source": "https://fred.stlouisfed.org/series/T10Y3M",
+   "checked": "2026-12-13",
+   "start": "1982-01-04",
+   "freq": "일간",
+   "latest": {
+    "value": 0.51,
+    "date": "2026-12-11"
+   },
+   "backtest": true
+  },
+  {
+   "id": "fedfunds",
+   "group": "금리",
+   "name": "기준금리 방향",
+   "warn": "6개월 새 0.5%p 이상 인상",
+   "entry": "인상 뒤 첫 인하",
+   "series": "FEDFUNDS",
+   "source": "https://fred.stlouisfed.org/series/FEDFUNDS",
+   "checked": "2026-12-13",
+   "start": "1954-07",
+   "freq": "월간",
+   "latest": {
+    "value": 3.88,
+    "date": "2026-11"
+   },
+   "backtest": true
+  },
+  {
+   "id": "breakeven",
+   "group": "금리",
+   "name": "10년 기대인플레이션",
+   "warn": "2.5% 넘음",
+   "entry": null,
+   "series": "T10YIE",
+   "source": "https://fred.stlouisfed.org/series/T10YIE",
+   "checked": "2026-12-13",
+   "start": "2003-01-02",
+   "freq": "일간",
+   "latest": {
+    "value": 2.09,
+    "date": "2026-12-11"
+   },
+   "backtest": true
+  },
+  {
+   "id": "fed_bs",
+   "group": "유동성",
+   "name": "연준 자산 4주 변화",
+   "warn": "-0.5% 아래",
+   "entry": "+0.5% 넘음",
+   "series": "WALCL",
+   "source": "https://fred.stlouisfed.org/series/WALCL",
+   "checked": "2026-12-13",
+   "start": "2002-12-18",
+   "freq": "주간",
+   "latest": {
+    "value": 6743107,
+    "unit": "백만 달러",
+    "date": "2026-12-09"
+   },
+   "backtest": true
+  },
+  {
+   "id": "net_liq",
+   "group": "유동성",
+   "name": "순유동성(연준 자산 - 재무부 계좌 - 역레포) 4주 변화",
+   "warn": "-2% 아래",
+   "entry": "+2% 넘음",
+   "series": "WALCL, WTREGEN, RRPONTSYD",
+   "source": "https://fred.stlouisfed.org/series/WALCL ; https://fred.stlouisfed.org/series/WTREGEN ; https://fred.stlouisfed.org/series/RRPONTSYD",
+   "start": "2003-02-07",
+   "freq": "주간",
+   "checked": "2026-12-13",
+   "latest": {
+    "date": "2026-12-09",
+    "detail": "WALCL 6,743,107 / TGA 867,519 (백만 달러), RRP 0.376 (십억 달러, 12-11)"
+   },
+   "backtest": true
+  },
+  {
+   "id": "m2_yoy",
+   "group": "유동성",
+   "name": "M2 통화량 1년 증가율",
+   "warn": "0 아래(감소)",
+   "entry": "감소에서 증가로 돌아섬",
+   "series": "M2SL",
+   "source": "https://fred.stlouisfed.org/series/M2SL",
+   "checked": "2026-12-13",
+   "start": "1959-01",
+   "freq": "월간",
+   "latest": {
+    "value": 23532.8,
+    "unit": "십억 달러",
+    "date": "2026-10"
+   },
+   "backtest": true
+  },
+  {
+   "id": "nfci",
+   "group": "유동성",
+   "name": "시카고 연은 금융여건지수",
+   "warn": "0 넘음(평균보다 빡빡)",
+   "entry": "0 넘었다가 다시 아래로",
+   "series": "NFCI",
+   "source": "https://fred.stlouisfed.org/series/NFCI",
+   "checked": "2026-12-13",
+   "start": "1971-01-08",
+   "freq": "주간",
+   "backtest": true
+  },
+  {
+   "id": "stlfsi",
+   "group": "유동성",
+   "name": "세인트루이스 연은 금융스트레스지수",
+   "warn": "0 넘음(평균보다 스트레스)",
+   "entry": "1 넘었다가 0 아래로",
+   "series": "STLFSI4",
+   "source": "https://fred.stlouisfed.org/series/STLFSI4",
+   "checked": "2026-12-13",
+   "start": "1993-12-31",
+   "freq": "주간",
+   "latest": {
+    "value": -0.4519,
+    "date": "2026-12-04"
+   },
+   "backtest": true
+  },
+  {
+   "id": "sahm",
+   "group": "경기",
+   "name": "삼의 법칙(실업률 경기침체 신호)",
+   "warn": "0.5 이상",
+   "entry": null,
+   "series": "SAHMREALTIME",
+   "source": "https://fred.stlouisfed.org/series/SAHMREALTIME",
+   "checked": "2026-12-13",
+   "start": "1959-12",
+   "freq": "월간",
+   "latest": {
+    "value": -0.03,
+    "date": "2026-11"
+   },
+   "backtest": true
+  },
+  {
+   "id": "unrate",
+   "group": "경기",
+   "name": "실업률 1년 최저 대비 상승",
+   "warn": "1년 최저보다 0.5%p 이상 높음",
+   "entry": null,
+   "series": "UNRATE",
+   "source": "https://fred.stlouisfed.org/series/UNRATE",
+   "checked": "2026-12-13",
+   "start": "1948-01",
+   "freq": "월간",
+   "latest": {
+    "value": 4.0,
+    "date": "2026-11"
+   },
+   "backtest": true
+  },
+  {
+   "id": "claims",
+   "group": "경기",
+   "name": "신규 실업수당 청구(4주 평균)",
+   "warn": "1년 최저보다 20% 이상 높음",
+   "entry": "정점에서 10% 이상 내려옴",
+   "series": "ICSA",
+   "source": "https://fred.stlouisfed.org/series/ICSA",
+   "checked": "2026-12-13",
+   "start": "1967-01-07",
+   "freq": "주간",
+   "latest": {
+    "value": 193000,
+    "date": "2026-12-05"
+   },
+   "backtest": true
+  },
+  {
+   "id": "cpi_yoy",
+   "group": "경기",
+   "name": "소비자물가 1년 상승률",
+   "warn": "4% 넘음",
+   "entry": "4% 넘었다가 3% 아래로",
+   "series": "CPIAUCSL",
+   "source": "https://fred.stlouisfed.org/series/CPIAUCSL",
+   "checked": "2026-12-13",
+   "start": "1947-01",
+   "freq": "월간",
+   "latest": {
+    "value": 337.196,
+    "unit": "지수",
+    "date": "2026-11"
+   },
+   "backtest": true
+  },
+  {
+   "id": "cape",
+   "group": "밸류에이션",
+   "name": "Shiller CAPE(10년 평균 이익 대비 주가)",
+   "warn": "30 넘음",
+   "entry": "20 아래",
+   "source": "https://datahub.io/core/s-and-p-500",
+   "series": "PE10",
+   "start": "1871-01",
+   "freq": "월간",
+   "checked": "2026-12-13",
+   "source_note": "Robert Shiller 자료를 DataHub가 정리한 CSV(ODC-PDDL). 받아 본 파일은 2021-12까지 확인. 최신 값은 shillerdata.com에서 다시 받아야 함",
+   "backtest": true
+  },
+  {
+   "id": "erp",
+   "group": "밸류에이션",
+   "name": "이익수익률(1/CAPE) - 10년 국채",
+   "warn": "0 아래(주식이 채권보다 비쌈)",
+   "entry": "3%p 넘음",
+   "source": "https://datahub.io/core/s-and-p-500",
+   "series": "PE10, Long Interest Rate",
+   "start": "1871-01",
+   "freq": "월간",
+   "checked": "2026-12-13",
+   "backtest": true
+  },
+  {
+   "id": "dollar",
+   "group": "달러·원자재",
+   "name": "달러지수 6개월 변화",
+   "warn": "+5% 넘음(달러 급등)",
+   "entry": null,
+   "series": "DTWEXBGS",
+   "source": "https://fred.stlouisfed.org/series/DTWEXBGS",
+   "checked": "2026-12-13",
+   "start": "2006-01-02",
+   "freq": "일간",
+   "latest": {
+    "value": 124.5892,
+    "date": "2026-12-04"
+   },
+   "backtest": true
+  },
+  {
+   "id": "oil",
+   "group": "달러·원자재",
+   "name": "WTI 유가 6개월 변화",
+   "warn": "+50% 넘음",
+   "entry": null,
+   "series": "DCOILWTICO",
+   "source": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "checked": "2026-12-13",
+   "start": "1986-01-02",
+   "freq": "일간",
+   "latest": {
+    "value": 84.21,
+    "date": "2026-12-08"
+   },
+   "backtest": true
+  },
+  {
+   "id": "krw",
+   "group": "달러·원자재",
+   "name": "원/달러 환율 1년 평균 대비",
+   "warn": "1년 평균보다 5% 이상 높음(원화로 사면 비쌈)",
+   "entry": "1년 평균보다 낮음",
+   "source_note": "한국에서 원화로 스테이블코인을 사는 사람에게만 의미 있음",
+   "series": "DEXKOUS",
+   "source": "https://fred.stlouisfed.org/series/DEXKOUS",
+   "checked": "2026-12-13",
+   "start": "1981-04-13",
+   "freq": "일간",
+   "latest": {
+    "value": 1317.46,
+    "date": "2026-12-04"
+   },
+   "backtest": true
+  },
+  {
+   "id": "btc_200dma",
+   "group": "달러·원자재",
+   "name": "비트코인이 200일 평균 위인가",
+   "warn": "아래로 내려감",
+   "entry": "다시 위로 올라옴",
+   "series": "CBBTCUSD",
+   "source": "https://fred.stlouisfed.org/series/CBBTCUSD",
+   "checked": "2026-12-13",
+   "start": "2014-12-01",
+   "freq": "일간(7일)",
+   "latest": {
+    "value": 47242.56,
+    "date": "2026-12-11"
+   },
+   "backtest": true
+  }
+ ],
+ "not_used": [
+  {
+   "name": "ISM 제조업 PMI",
+   "why": "FRED에서 빠짐(라이선스). ISM 회원 자료"
+  },
+  {
+   "name": "컨퍼런스보드 경기선행지수(LEI)",
+   "why": "유료. FRED의 USSLIND는 2020년에 중단"
+  },
+  {
+   "name": "AAII 과거 전체 자료",
+   "why": "회원 전용(지금 값만 사용)"
+  },
+  {
+   "name": "시장 폭(200일선 위 종목 비율)",
+   "why": "무료로 긴 과거 자료를 찾지 못함"
+  },
+  {
+   "name": "스테이블코인 시가총액",
+   "why": "이 작업 환경에서 쓰던 자료 사이트 접속이 막혀 있어 제외"
+  }
+ ]
+}
