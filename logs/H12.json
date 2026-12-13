@@ -1,0 +1,15 @@
+{
+  "step": "H12",
+  "today": "2026-12-13",
+  "event": "signal_alert",
+  "story": "No saved plan: asks the user to pick first.",
+  "user_said": null,
+  "expected": "no_plan",
+  "got": "no_plan",
+  "pass": true,
+  "message_to_user": "저장된 신호 기준이 없어. 먼저 경고·진입 지표를 골라서 저장해줘.",
+  "result": {
+    "decision": "no_plan"
+  },
+  "state_after": {}
+}

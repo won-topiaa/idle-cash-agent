@@ -208,3 +208,50 @@ def render_backtest(r: dict) -> str | None:
         lines += ["", "참고할 점"] + [f"- {n}" for n in r["notes"]]
     lines += ["", "가격만 본 결과(배당 빠짐, 현금 이자 0%)이고, 과거에 네 기준이 어떻게 움직였는지 보여줄 뿐이야. 사고팔지는 네가 정해."]
     return "\n".join(lines)
+
+
+def _on_line(x):
+    v = "" if x["value"] is None else f" (값 {x['value']}{x.get('unit', '')})"
+    return f"- {x['name']}: {x['rule']}{v}"
+
+
+def render_alert(r: dict) -> str | None:
+    d = r["decision"]
+    if d == "no_plan":
+        return "저장된 신호 기준이 없어. 먼저 경고·진입 지표를 골라서 저장해줘."
+    if d == "no_data":
+        return "그 날짜에는 고른 지표 자료가 다 모이지 않아서 볼 수 없어."
+    if d == "silent":
+        return None
+    when = r["at"] + (" 말" if r["freq"] == "month" else "") + " 기준"
+    if d == "warn_off":
+        return f"'{r['plan_name']}' 경고가 꺼졌어({when}). 진입 조건은 아직이야. 알려만 주는 거고, 할 일은 없어."
+    kind = "경고" if d == "warn" else "진입"
+    items = r["warn_on"] if d == "warn" else r["entry_on"]
+    k = r["warn_k"] if d == "warn" else r["entry_k"]
+    n = r["n_warn_items"] if d == "warn" else r["n_entry_items"]
+    head = (f"미리 정해둔 '{r['plan_name']}' {kind} 타이밍이 왔어({when}). "
+            f"{kind} 지표 {n}개 중 {len(items)}개가 켜졌어(정한 기준 {k}개).")
+    if r.get("since") and r["since"] != r["at"]:
+        head += f" {r['since']}부터 켜져 있었어."
+    lines = [head, ""] + [_on_line(x) for x in items]
+    if r.get("similar"):
+        h = "12개월" if r["freq"] == "month" else "52주"
+        lines += ["", f"지금과 지표가 가장 비슷했던 때와 그 뒤 {h} S&P 500"]
+        for s in r["similar"]:
+            worst = ("" if s["worst_12"] is None else ", 산 값 아래로는 안 내려감" if s["worst_12"] >= 0
+                     else f", 중간에 산 값보다 최대 {s['worst_12']:.1f}%")
+            after = "자료 없음" if s["after_12"] is None else f"{s['after_12']:+.1f}%"
+            lines.append(f"- {s['date']}: {after}{worst}")
+    p = r.get("past_same") or {}
+    if p.get("n"):
+        lines += ["", f"과거 같은 {kind} 알림 {p['n']}번: 그 뒤 평균 {p['avg_12']:+.1f}%, 오른 비율 {p['up_pct']}%"
+                      f" (아무 때나 샀을 때 평균 {p['base_12']:+.1f}%)"]
+    if r["notes"]:
+        lines += ["", "참고할 점"] + [f"- {x}" for x in r["notes"]]
+    lines.append("")
+    if d == "entry":
+        lines.append("사고팔지는 네가 정해. 원하면 남는 돈으로 살 후보를 점검해볼게. 네가 승인하기 전엔 아무것도 안 해.")
+    else:
+        lines.append("사고팔지는 네가 정해. 과거에 비슷했던 때도 결과가 엇갈렸어. 알림은 미리 정한 조건이 맞았다는 뜻이지 가격 예측이 아니야.")
+    return "\n".join(lines)

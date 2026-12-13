@@ -61,6 +61,32 @@ keys, f = flags(bt.preset_plan(cat, "fear"), "month")
 assert f[("vix", "warn")][keys.index((2008, 10))] and f[("vix", "warn")][keys.index((2020, 3))], "VIX above 25 in 2008 and 2020"
 print("known episodes ok")
 
+# 2b. an alert replayed at a past date reads nothing after that date
+import tempfile, json as _j
+from idle_cash.state import State
+from idle_cash.signals import draft_plan, signal_answer
+from idle_cash.alerts import check_alerts
+
+
+def alert_at(as_of):
+    st = State(os.path.join(tempfile.mkdtemp(), "s.json"))
+    draft_plan(st, cat, {"preset": "recession"}, {}, "2026-12-13"); signal_answer(st, "approve", "2026-12-13")
+    return check_alerts(st, cat, "2026-12-13", as_of)
+
+
+a1 = alert_at("2008-01-31")
+orig_m, orig_w, orig_s = bt.monthly, bt.weekly, bt.spx_monthly
+rnd = random.Random(3)
+cut = (2008, 1)
+sc = lambda d: None if d is None else {k: (v * rnd.uniform(0.2, 3.0) if k > cut else v) for k, v in d.items()}
+bt.monthly = lambda n: sc(orig_m(n)); bt.spx_monthly = lambda: sc(orig_s())
+try:
+    a2 = alert_at("2008-01-31")
+finally:
+    bt.monthly, bt.weekly, bt.spx_monthly = orig_m, orig_w, orig_s
+assert a1 == a2 and a1["decision"] == "warn", (a1["decision"], a2["decision"])
+print("alert replay uses no later data: ok")
+
 # 3. same result twice
 a = bt.backtest_plan(bt.preset_plan(cat, "liquidity"), cat, "2026-12-13")
 b = bt.backtest_plan(bt.preset_plan(cat, "liquidity"), cat, "2026-12-13")

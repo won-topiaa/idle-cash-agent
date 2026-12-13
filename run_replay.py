@@ -6,7 +6,8 @@ from idle_cash.engine import daily_check, answer
 from idle_cash.messages import render, render_coin
 from idle_cash.coins import coin_check, coin_answer
 from idle_cash.stocks import invest_check, invest_answer
-from idle_cash.messages import render_invest, render_signals, render_backtest
+from idle_cash.messages import render_invest, render_signals, render_backtest, render_alert
+from idle_cash.alerts import check_alerts
 from idle_cash.backtest import run_for_state
 from idle_cash.signals import load_catalog, draft_plan, signal_answer
 import copy
@@ -42,14 +43,19 @@ def main():
                       open(os.path.join(logs_dir, f"{s['id']}.json"), "w"), indent=2, ensure_ascii=False)
             print(f"[{'PASS' if passed else 'FAIL'}] {s['id']:<10} expect={s['expect']:<15} got={got:<15} {msg}")
             continue
-        if s["event"] == "signal_backtest":
-            res = run_for_state(state, load_catalog(), s.get("which"), s["today"])
-            msg = render_backtest(res)
+        if s["event"] in ("signal_backtest", "signal_alert"):
+            if s["event"] == "signal_backtest":
+                res = run_for_state(state, load_catalog(), s.get("which"), s["today"])
+                msg = render_backtest(res)
+            else:
+                res = check_alerts(state, load_catalog(), s["today"], s.get("as_of"))
+                msg = render_alert(res)
             passed = res["decision"] == s["expect"]
             for path, want in s.get("expect_values", {}).items():
                 got_v = res
                 for k in path.split("."):
-                    got_v = got_v[k] if isinstance(got_v, dict) else None
+                    got_v = (got_v[k] if isinstance(got_v, dict) else got_v[int(k)] if isinstance(got_v, list) and k.isdigit()
+                             and int(k) < len(got_v) else None)
                 passed &= got_v == want
             passed &= all(any(w in n for n in res.get("notes", [])) for w in s.get("expect_notes", []))
             ok &= passed
@@ -59,7 +65,7 @@ def main():
                       open(os.path.join(logs_dir, f"{s['id']}.json"), "w"), indent=2, ensure_ascii=False)
             state.save()
             print(f"[{'PASS' if passed else 'FAIL'}] {s['id']:<10} expect={s['expect']:<15} got={res['decision']:<15} "
-                  f"{(msg or '').splitlines()[0]}")
+                  f"{(msg or '(조용히 넘어감)').splitlines()[0]}")
             continue
         if s["event"] in ("signal_draft", "signal_answer"):
             if s["event"] == "signal_draft":

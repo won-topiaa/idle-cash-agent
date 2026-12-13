@@ -18,7 +18,8 @@ from idle_cash.coins import coin_check, coin_answer, rank as rank_coin_options
 from idle_cash.messages import render_coin
 from idle_cash.trace import record
 from idle_cash.stocks import invest_check, invest_answer, screen, sector_momentum, macro_flags, stock_evidence
-from idle_cash.messages import render_invest, render_signals, render_backtest
+from idle_cash.messages import render_invest, render_signals, render_backtest, render_alert
+from idle_cash.alerts import check_alerts
 from idle_cash.backtest import run_for_state
 from idle_cash.signals import load_catalog, list_signals as _list_signals, draft_plan, signal_answer, get_plan
 from idle_cash.recommend import recommend, render_ko, load as load_data
@@ -266,6 +267,18 @@ def backtest_signal_plan(which: str | None = None, today: str | None = None) -> 
     STATE.save()
     record("signal_backtest", {"which": which}, {"decision": res["decision"]})
     return {**res, "message": render_backtest(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def check_signal_alerts(as_of: str | None = None, today: str | None = None) -> dict:
+    """Check the user's saved warning/entry signal plan on the latest released data. Returns 'warn' or 'entry'
+    only when it turns on in a new episode (otherwise 'silent' or 'warn_off'), with the indicators that are on,
+    the most similar past dates and the S&P 500 over the next 12 months after them, and how the same alert did
+    before. as_of replays a past date with only data released by then. It only alerts; the user decides."""
+    res = check_alerts(STATE, load_catalog(), today or date.today().isoformat(), as_of)
+    STATE.save()
+    record("signal_alert", {"as_of": as_of}, {"decision": res["decision"]})
+    return {**res, "message": render_alert(res)}
 
 
 if __name__ == "__main__":

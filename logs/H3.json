@@ -1,0 +1,188 @@
+{
+  "step": "H3",
+  "today": "2026-12-13",
+  "event": "signal_alert",
+  "story": "Replay with only data out by 2007-11-30: the S&P 500 fell under its 10-month average, a new warning episode. The alert shows the most similar past months (2000) and how the same warning did before.",
+  "user_said": "2007년 11월 말로 돌아가면 알림이 왔을까?",
+  "expected": "warn",
+  "got": "warn",
+  "pass": true,
+  "message_to_user": "미리 정해둔 '추세 추종형' 경고 타이밍이 왔어(2007-11 말 기준). 경고 지표 4개 중 1개가 켜졌어(정한 기준 1개).\n\n- S&P 500이 10개월 평균 위인가(월말 기준): 평균 아래 (값 -1.23%)\n\n지금과 지표가 가장 비슷했던 때와 그 뒤 12개월 S&P 500\n- 2000-10: -18.0%, 중간에 산 값보다 최대 -24.2%\n- 1998-11: +20.1%, 산 값 아래로는 안 내려감\n- 2000-03: -18.6%, 중간에 산 값보다 최대 -18.9%\n\n과거 같은 경고 알림 16번: 그 뒤 평균 +11.1%, 오른 비율 88% (아무 때나 샀을 때 평균 +10.3%)\n\n사고팔지는 네가 정해. 과거에 비슷했던 때도 결과가 엇갈렸어. 알림은 미리 정한 조건이 맞았다는 뜻이지 가격 예측이 아니야.",
+  "result": {
+    "plan_name": "추세 추종형",
+    "freq": "month",
+    "at": "2007-11",
+    "as_of": "2007-11-30",
+    "warn_on": [
+      {
+        "id": "spx_10m",
+        "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+        "rule": "평균 아래",
+        "value": -1.23,
+        "unit": "%"
+      }
+    ],
+    "entry_on": [
+      {
+        "id": "spx_mom12_1",
+        "name": "12-1개월 모멘텀",
+        "rule": "플러스",
+        "value": 10.88,
+        "unit": "%"
+      }
+    ],
+    "warn": true,
+    "entry": false,
+    "warn_k": 1,
+    "entry_k": 2,
+    "n_warn_items": 4,
+    "n_entry_items": 4,
+    "notes": [],
+    "stale": false,
+    "decision": "warn",
+    "since": "2007-11",
+    "similar": [
+      {
+        "date": "2000-10",
+        "distance": 0.32,
+        "after_12": -18.0,
+        "worst_12": -24.2
+      },
+      {
+        "date": "1998-11",
+        "distance": 0.59,
+        "after_12": 20.1,
+        "worst_12": 0.0
+      },
+      {
+        "date": "2000-03",
+        "distance": 0.59,
+        "after_12": -18.6,
+        "worst_12": -18.9
+      }
+    ],
+    "past_same": {
+      "n": 16,
+      "avg_12": 11.1,
+      "up_pct": 88,
+      "base_12": 10.3
+    }
+  },
+  "state_after": {
+    "plan": {
+      "name": "추세 추종형",
+      "preset": "trend",
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "spx_mom12_1",
+          "name": "12-1개월 모멘텀",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "value": 25
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13",
+      "saved": "2026-12-13"
+    },
+    "pending": null,
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "saved",
+        "name": "추세 추종형",
+        "ids": [
+          "spx_10m",
+          "spx_mom12_1",
+          "baa10y",
+          "vix"
+        ]
+      }
+    ],
+    "alerts": {
+      "plan_saved": "2026-12-13",
+      "warn_from": "2007-11",
+      "entry_from": null,
+      "checked": "2007-11-30",
+      "log": [
+        {
+          "as_of": "2007-11-30",
+          "at": "2007-11",
+          "decision": "warn"
+        }
+      ]
+    }
+  }
+}

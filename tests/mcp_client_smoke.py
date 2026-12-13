@@ -14,7 +14,7 @@ async def main():
     env = {**os.environ, "IDLE_CASH_STATE": state, "IDLE_CASH_TRACE": os.path.join(HERE, "memory/smoke_trace.jsonl")}
     params = StdioServerParameters(command=sys.executable, args=[os.path.join(HERE, "mcp_server.py")], cwd=HERE, env=env)
     want = ["propose", "paper_executed", "silent", None, "propose", "paper_executed", "propose", "hold", None,
-            "propose", None, "paper_executed", "technical", "draft", "saved", "done"]
+            "propose", None, "paper_executed", "technical", "draft", "saved", "done", "warn", "silent"]
     async with stdio_client(params) as (r, w):
         async with ClientSession(r, w) as s:
             await s.initialize()
@@ -36,7 +36,9 @@ async def main():
                                ("list_signals", {"style": "technical"}),
                                ("draft_signal_plan", {"request": {"preset": "recession"}, "today": "2026-12-13"}),
                                ("answer_signal_plan", {"choice": "approve", "today": "2026-12-13"}),
-                               ("backtest_signal_plan", {"which": "saved", "today": "2026-12-13"})]:
+                               ("backtest_signal_plan", {"which": "saved", "today": "2026-12-13"}),
+                               ("check_signal_alerts", {"as_of": "2008-01-31", "today": "2026-12-13"}),
+                               ("check_signal_alerts", {"as_of": "2008-02-29", "today": "2026-12-13"})]:
                 res = await s.call_tool(name, args)
                 data = res.structured_content or json.loads(res.content[0].text)
                 if name == "get_status":

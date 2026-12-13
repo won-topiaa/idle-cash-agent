@@ -767,6 +767,126 @@
       "user_said": "백테스트 해줘.",
       "expect": "no_plan",
       "story": "No plan yet: asks the user to pick indicators first."
+    },
+    {
+      "id": "H1",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "signal_draft",
+      "user_said": "추세 추종형으로 저장해줘.",
+      "request": {
+        "preset": "trend"
+      },
+      "expect": "draft",
+      "story": "Alert demo: the user saves the trend preset."
+    },
+    {
+      "id": "H2",
+      "today": "2026-12-13",
+      "event": "signal_answer",
+      "answer": "approve",
+      "user_said": "응, 저장해.",
+      "expect": "saved",
+      "story": "Saved after the user's yes."
+    },
+    {
+      "id": "H3",
+      "today": "2026-12-13",
+      "event": "signal_alert",
+      "as_of": "2007-11-30",
+      "user_said": "2007년 11월 말로 돌아가면 알림이 왔을까?",
+      "expect": "warn",
+      "expect_values": {
+        "warn_on.0.id": "spx_10m",
+        "since": "2007-11"
+      },
+      "story": "Replay with only data out by 2007-11-30: the S&P 500 fell under its 10-month average, a new warning episode. The alert shows the most similar past months (2000) and how the same warning did before."
+    },
+    {
+      "id": "H4",
+      "today": "2026-12-13",
+      "event": "signal_alert",
+      "as_of": "2007-12-31",
+      "expect": "silent",
+      "story": "Still the same warning a month later: no repeat alert."
+    },
+    {
+      "id": "H5",
+      "today": "2026-12-13",
+      "event": "signal_alert",
+      "as_of": "2009-11-30",
+      "expect": "entry",
+      "expect_values": {
+        "since": "2009-11"
+      },
+      "story": "Two years later three entry indicators are on (10-month line, 12-1 momentum, VIX back under 25 after 30). Entry alert; the user decides, and the agent only offers the invest check."
+    },
+    {
+      "id": "H6",
+      "today": "2026-12-13",
+      "event": "signal_alert",
+      "as_of": "2009-12-31",
+      "expect": "silent",
+      "story": "Same entry episode: no repeat."
+    },
+    {
+      "id": "H7",
+      "today": "2026-12-13",
+      "event": "signal_alert",
+      "user_said": "지금은 어때?",
+      "expect": "entry",
+      "expect_values": {
+        "at": "2026-11",
+        "since": "2026-04"
+      },
+      "story": "Today, latest monthly data (2026-11): the entry state that began in 2026-04 is a new episode since the last check, so it is reported once with its start month."
+    },
+    {
+      "id": "H8",
+      "today": "2026-12-13",
+      "event": "signal_alert",
+      "expect": "silent",
+      "story": "Checked again the same day: nothing new, nothing sent."
+    },
+    {
+      "id": "H9",
+      "today": "2026-12-13",
+      "event": "signal_draft",
+      "user_said": "기술적 묶음으로 바꿔줘.",
+      "request": {
+        "preset": "technical"
+      },
+      "expect": "draft",
+      "story": "User switches to the technical preset."
+    },
+    {
+      "id": "H10",
+      "today": "2026-12-13",
+      "event": "signal_answer",
+      "answer": "approve",
+      "user_said": "저장.",
+      "expect": "saved",
+      "story": "A new plan starts a fresh alert memory."
+    },
+    {
+      "id": "H11",
+      "today": "2026-12-13",
+      "event": "signal_alert",
+      "user_said": "이 기준으로 지금은?",
+      "expect": "warn",
+      "expect_values": {
+        "freq": "week",
+        "at": "2026-12-11"
+      },
+      "story": "Weekly data to 2026-12-11: S&P 500 under its 40-week line and VIX above 3-month VIX, two of four warnings, as the plan asks. Warning alert."
+    },
+    {
+      "id": "H12",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "signal_alert",
+      "expect": "no_plan",
+      "story": "No saved plan: asks the user to pick first."
     }
   ]
 }

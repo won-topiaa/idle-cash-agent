@@ -1,0 +1,204 @@
+{
+  "step": "H5",
+  "today": "2026-12-13",
+  "event": "signal_alert",
+  "story": "Two years later three entry indicators are on (10-month line, 12-1 momentum, VIX back under 25 after 30). Entry alert; the user decides, and the agent only offers the invest check.",
+  "user_said": null,
+  "expected": "entry",
+  "got": "entry",
+  "pass": true,
+  "message_to_user": "미리 정해둔 '추세 추종형' 진입 타이밍이 왔어(2009-11 말 기준). 진입 지표 4개 중 3개가 켜졌어(정한 기준 2개).\n\n- S&P 500이 10개월 평균 위인가(월말 기준): 평균 위 (값 15.94%)\n- 12-1개월 모멘텀: 플러스 (값 20.91%)\n- VIX 공포지수: 일단 30 초과, 그 뒤 120일 안에 25 미만 (값 24.51)\n\n지금과 지표가 가장 비슷했던 때와 그 뒤 12개월 S&P 500\n- 1997-06: +25.0%, 산 값 아래로는 안 내려감\n- 1998-07: +23.5%, 중간에 산 값보다 최대 -5.0%\n- 1999-07: +11.9%, 중간에 산 값보다 최대 -2.1%\n\n과거 같은 진입 알림 16번: 그 뒤 평균 +9.7%, 오른 비율 88% (아무 때나 샀을 때 평균 +7.2%)\n\n사고팔지는 네가 정해. 원하면 남는 돈으로 살 후보를 점검해볼게. 네가 승인하기 전엔 아무것도 안 해.",
+  "result": {
+    "plan_name": "추세 추종형",
+    "freq": "month",
+    "at": "2009-11",
+    "as_of": "2009-11-30",
+    "warn_on": [],
+    "entry_on": [
+      {
+        "id": "spx_10m",
+        "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+        "rule": "평균 위",
+        "value": 15.94,
+        "unit": "%"
+      },
+      {
+        "id": "spx_mom12_1",
+        "name": "12-1개월 모멘텀",
+        "rule": "플러스",
+        "value": 20.91,
+        "unit": "%"
+      },
+      {
+        "id": "vix",
+        "name": "VIX 공포지수",
+        "rule": "일단 30 초과, 그 뒤 120일 안에 25 미만",
+        "value": 24.51,
+        "unit": ""
+      }
+    ],
+    "warn": false,
+    "entry": true,
+    "warn_k": 1,
+    "entry_k": 2,
+    "n_warn_items": 4,
+    "n_entry_items": 4,
+    "notes": [],
+    "stale": false,
+    "decision": "entry",
+    "since": "2009-11",
+    "similar": [
+      {
+        "date": "1997-06",
+        "distance": 0.27,
+        "after_12": 25.0,
+        "worst_12": 0.0
+      },
+      {
+        "date": "1998-07",
+        "distance": 0.3,
+        "after_12": 23.5,
+        "worst_12": -5.0
+      },
+      {
+        "date": "1999-07",
+        "distance": 0.4,
+        "after_12": 11.9,
+        "worst_12": -2.1
+      }
+    ],
+    "past_same": {
+      "n": 16,
+      "avg_12": 9.7,
+      "up_pct": 88,
+      "base_12": 7.2
+    }
+  },
+  "state_after": {
+    "plan": {
+      "name": "추세 추종형",
+      "preset": "trend",
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "spx_mom12_1",
+          "name": "12-1개월 모멘텀",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "value": 25
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13",
+      "saved": "2026-12-13"
+    },
+    "pending": null,
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "saved",
+        "name": "추세 추종형",
+        "ids": [
+          "spx_10m",
+          "spx_mom12_1",
+          "baa10y",
+          "vix"
+        ]
+      }
+    ],
+    "alerts": {
+      "plan_saved": "2026-12-13",
+      "warn_from": null,
+      "entry_from": "2009-11",
+      "checked": "2009-11-30",
+      "log": [
+        {
+          "as_of": "2007-11-30",
+          "at": "2007-11",
+          "decision": "warn"
+        },
+        {
+          "as_of": "2007-12-31",
+          "at": "2007-12",
+          "decision": "silent"
+        },
+        {
+          "as_of": "2009-11-30",
+          "at": "2009-11",
+          "decision": "entry"
+        }
+      ]
+    }
+  }
+}

@@ -54,6 +54,9 @@ script = iter([
     # fifth turn: how would the saved plan have done in the past
     call("backtest_signal_plan", {"which": "saved", "today": "2026-12-13"}, 17),
     AIMessage(content="1990년부터 돌려봤어. 검증 기간 결과도 같이 볼게."),
+    # sixth turn: would an alert have come at the end of 2007-11?
+    call("check_signal_alerts", {"as_of": "2007-11-30", "today": "2026-12-13"}, 18),
+    AIMessage(content="그때였다면 경고 알림이 갔을 거야. 사고팔지는 네가 정해."),
 ])
 agent = build_agent(model=Scripted(messages=script))
 cfg = {"configurable": {"thread_id": "offline"}}
@@ -93,9 +96,13 @@ out = agent.invoke({"messages": [{"role": "user", "content": "저장한 기준�
 assert not out.get("__interrupt__"), "a backtest changes nothing and needs no approval"
 bt = [m for m in out["messages"] if m.type == "tool" and m.name == "backtest_signal_plan"][-1]
 assert '"decision": "done"' in bt.content and "검증 기간" in bt.content and '"which": "saved"' in bt.content, bt.content[:300]
+out = agent.invoke({"messages": [{"role": "user", "content": "2007년 11월 말이었으면 알림 왔어?"}]}, cfg)
+assert not out.get("__interrupt__"), "an alert changes nothing and needs no approval"
+al = [m for m in out["messages"] if m.type == "tool" and m.name == "check_signal_alerts"][-1]
+assert '"decision": "warn"' in al.content and "네가 정해" in al.content, al.content[:300]
 rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
 assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer", "coin_check", "coin_answer",
-                                      "invest_check", "invest_answer", "signal_draft", "signal_answer", "signal_backtest"], rows
+                                      "invest_check", "invest_answer", "signal_draft", "signal_answer", "signal_backtest", "signal_alert"], rows
 assert rows[4]["decision"] == "propose" and rows[4]["evidence"][0]["macro_on"] == ["trend", "vix"], rows[4]
 assert rows[2]["decision"] == "propose" and rows[2]["pick"] == "jitosol" and rows[2]["evidence"], rows[2]
 assert rows[0]["decision"] == "propose" and rows[0]["pick"], rows[0]

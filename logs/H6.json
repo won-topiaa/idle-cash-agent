@@ -1,0 +1,182 @@
+{
+  "step": "H6",
+  "today": "2026-12-13",
+  "event": "signal_alert",
+  "story": "Same entry episode: no repeat.",
+  "user_said": null,
+  "expected": "silent",
+  "got": "silent",
+  "pass": true,
+  "message_to_user": null,
+  "result": {
+    "plan_name": "추세 추종형",
+    "freq": "month",
+    "at": "2009-12",
+    "as_of": "2009-12-31",
+    "warn_on": [],
+    "entry_on": [
+      {
+        "id": "spx_10m",
+        "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+        "rule": "평균 위",
+        "value": 14.59,
+        "unit": "%"
+      },
+      {
+        "id": "spx_mom12_1",
+        "name": "12-1개월 모멘텀",
+        "rule": "플러스",
+        "value": 23.99,
+        "unit": "%"
+      },
+      {
+        "id": "vix",
+        "name": "VIX 공포지수",
+        "rule": "일단 30 초과, 그 뒤 120일 안에 25 미만",
+        "value": 21.68,
+        "unit": ""
+      }
+    ],
+    "warn": false,
+    "entry": true,
+    "warn_k": 1,
+    "entry_k": 2,
+    "n_warn_items": 4,
+    "n_entry_items": 4,
+    "notes": [],
+    "stale": false,
+    "decision": "silent"
+  },
+  "state_after": {
+    "plan": {
+      "name": "추세 추종형",
+      "preset": "trend",
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "spx_mom12_1",
+          "name": "12-1개월 모멘텀",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "value": 25
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13",
+      "saved": "2026-12-13"
+    },
+    "pending": null,
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "saved",
+        "name": "추세 추종형",
+        "ids": [
+          "spx_10m",
+          "spx_mom12_1",
+          "baa10y",
+          "vix"
+        ]
+      }
+    ],
+    "alerts": {
+      "plan_saved": "2026-12-13",
+      "warn_from": null,
+      "entry_from": "2009-11",
+      "checked": "2009-12-31",
+      "log": [
+        {
+          "as_of": "2007-11-30",
+          "at": "2007-11",
+          "decision": "warn"
+        },
+        {
+          "as_of": "2007-12-31",
+          "at": "2007-12",
+          "decision": "silent"
+        },
+        {
+          "as_of": "2009-11-30",
+          "at": "2009-11",
+          "decision": "entry"
+        },
+        {
+          "as_of": "2009-12-31",
+          "at": "2009-12",
+          "decision": "silent"
+        }
+      ]
+    }
+  }
+}

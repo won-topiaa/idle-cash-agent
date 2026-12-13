@@ -86,6 +86,11 @@ xStocks는 미국인·미국·영국에서 살 수 없고 지역 제한이 있�
    - 학습 기간(대개 ~2012년)에서 가장 나은 개수 조합을 고르고, 그 뒤 검증 기간 성적을 따로 보여줌
    - 지표 하나씩의 성적, 지금 켜진 지표
 4. 결과: `docs/backtest.md`, `data/signals/backtest_results.json` (`python tools/run_backtests.py`로 다시 만듦).
+5. 저장한 기준이 새로 켜지면 알린다(`check_signal_alerts`, `idle_cash/alerts.py`). 같은 경고·진입이 이어지는 동안은 다시 알리지 않는다.
+   - 켜진 지표와 값, 지금과 지표가 가장 비슷했던 과거 3번과 그 뒤 12개월 S&P 500, 과거 같은 알림의 성적
+   - `as_of`로 과거 날짜를 재생할 수 있다(그날까지 발표된 자료만 씀). 예: 2007-11 말 추세형 경고, 2009-11 말 진입
+   - 알림만 준다. 진입 알림 뒤 사용자가 원하면 주식 후보 점검을 하고, 그 계획도 사람이 승인해야 기록된다
+   - 내 컴퓨터에서 매일: `python tools/check_alerts.py --fetch` (cron 예시는 파일 안에 있음)
 
 자료는 `data/history/`에 있다(FRED·DataHub에서 2026-12-13에 읽은 월간 값, 기술적 묶음용 주간 값). `python tools/fetch_history.py`로 내 컴퓨터에서 원본을 다시 받아 대조할 수 있다. 가격만 본 결과(배당 빠짐, 현금 이자 0%)이고, 에이전트는 사고팔지 않고 알림만 준다.
 
@@ -104,7 +109,7 @@ xStocks는 미국인·미국·영국에서 살 수 없고 지역 제한이 있�
 ## 실행
 ```
 pip install -r requirements.txt
-python run_replay.py            # LLM·네트워크 없이 시나리오 68단계 재생, logs/에 실행 로그
+python run_replay.py            # LLM·네트워크 없이 시나리오 80단계 재생, logs/에 실행 로그
 python tests/mcp_client_smoke.py # MCP 클라이언트로 서버 호출 테스트
 python tests/agent_offline_test.py # API 키 없이 딥에이전트 그래프 점검
 python tests/backtest_check.py   # 백테스트가 미래 자료를 안 쓰는지, 2008·2020 경고가 잡히는지 점검

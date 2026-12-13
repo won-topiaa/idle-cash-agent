@@ -21,7 +21,8 @@ from .scoring import rank_pools
 from .wallet_reader import load_wallet
 from .recommend import recommend, render_ko
 from .signals import load_catalog, list_signals, draft_plan, signal_answer
-from .messages import render_signals, render_backtest
+from .messages import render_signals, render_backtest, render_alert
+from .alerts import check_alerts
 from .backtest import run_for_state
 from .evidence import venue_evidence, pool_evidence, why_not, fetch_source, coin_evidence, coin_why_not
 from .coins import coin_check, coin_answer, rank as rank_coin_options
@@ -317,12 +318,28 @@ def backtest_signal_plan(which: str | None = None, today: str | None = None) -> 
     return {**res, "draft_message": render_backtest(res)}
 
 
+@tool
+def check_signal_alerts(as_of: str | None = None, today: str | None = None) -> dict:
+    """Check the saved signal plan against the latest released data and alert only when a warning or an entry
+    turns on in a new episode (silent otherwise). An alert lists the indicators that are on, the past times most
+    like now with what the S&P 500 did over the next 12 months, and how the same alert did before.
+    as_of='YYYY-MM-DD' replays a past date with only the data out by then. Never trades."""
+    res = check_alerts(STATE, load_catalog(), _today(today), as_of)
+    STATE.save()
+    record("signal_alert", {"as_of": as_of}, {"decision": res["decision"]})
+    return {**res, "draft_message": render_alert(res)}
+
+
 SYSTEM_PROMPT = """You look after the user's idle coins in their crypto wallet. The engine decides; you verify, explain and ask.
 
 Daily run:
 1. write_todos with the steps below.
 2. Call run_daily_check (stablecoins), run_coin_check (SOL, ETH) and run_invest_check (stablecoins that can
    stay invested for a long time: keep earning yield, or move part into tokenized stocks).
+   Also call check_signal_alerts. If it alerts, send its draft_message first, whole (it is the timing the user
+   set ahead of time). It only says the user's own conditions are met: never add "buy now" or a price view.
+   After an entry alert, offer the invest check in one line; run run_invest_check only if the user says yes,
+   and the stock plan still waits for their approval.
 3. If all are silent, answer "오늘은 할 일 없어" and stop. Handle one proposal at a time; mention the other in one line.
 4. For a proposal, before telling the user, ask the evidence-checker subagent to check the pick.
    Put its warnings in your message in one sentence. If it reports that the stored rate and the source disagree,
@@ -398,7 +415,8 @@ TOOLS = [get_wallet_balances, get_user_profile, run_daily_check, run_coin_check,
          compare_coin_options, get_evidence, propose_move, cancel_last_move, record_decline,
          propose_coin_move, cancel_coin_move, record_coin_decline,
          run_invest_check, screen_stocks, propose_stock_plan, cancel_stock_plan, record_invest_decline,
-         list_signal_menu, draft_signal_plan, save_signal_plan, record_signal_decline, backtest_signal_plan]
+         list_signal_menu, draft_signal_plan, save_signal_plan, record_signal_decline, backtest_signal_plan,
+         check_signal_alerts]
 GATED = {"propose_move": True, "cancel_last_move": True, "propose_coin_move": True, "cancel_coin_move": True,
          "propose_stock_plan": True, "cancel_stock_plan": True, "save_signal_plan": True}
 

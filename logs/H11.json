@@ -1,0 +1,230 @@
+{
+  "step": "H11",
+  "today": "2026-12-13",
+  "event": "signal_alert",
+  "story": "Weekly data to 2026-12-11: S&P 500 under its 40-week line and VIX above 3-month VIX, two of four warnings, as the plan asks. Warning alert.",
+  "user_said": "이 기준으로 지금은?",
+  "expected": "warn",
+  "got": "warn",
+  "pass": true,
+  "message_to_user": "미리 정해둔 '기술적 투자형' 경고 타이밍이 왔어(2026-12-11 기준). 경고 지표 4개 중 2개가 켜졌어(정한 기준 2개).\n\n- S&P 500이 200일 평균 위인가: 평균 아래 (값 -4.18%)\n- VIX ÷ 3개월 VIX: 1.0배 초과 (값 1.02배)\n\n지금과 지표가 가장 비슷했던 때와 그 뒤 52주 S&P 500\n- 2018-12-07: +21.9%, 중간에 산 값보다 최대 -7.1%\n- 2025-04-18: +29.7%, 산 값 아래로는 안 내려감\n- 2022-03-11: -12.2%, 중간에 산 값보다 최대 -19.7%\n\n과거 같은 경고 알림 10번: 그 뒤 평균 +13.3%, 오른 비율 70% (아무 때나 샀을 때 평균 +13.6%)\n\n참고할 점\n- 기술적 지표라 주 단위로 계산했어(200일선은 40주선, 50/200일 교차는 10/40주 교차로 근사). 자료가 2016년 12월부터라 10년뿐이야.\n\n사고팔지는 네가 정해. 과거에 비슷했던 때도 결과가 엇갈렸어. 알림은 미리 정한 조건이 맞았다는 뜻이지 가격 예측이 아니야.",
+  "result": {
+    "plan_name": "기술적 투자형",
+    "freq": "week",
+    "at": "2026-12-11",
+    "as_of": "2026-12-13",
+    "warn_on": [
+      {
+        "id": "spx_200dma",
+        "name": "S&P 500이 200일 평균 위인가",
+        "rule": "평균 아래",
+        "value": -4.18,
+        "unit": "%"
+      },
+      {
+        "id": "vix_term",
+        "name": "VIX ÷ 3개월 VIX",
+        "rule": "1.0배 초과",
+        "value": 1.02,
+        "unit": "배"
+      }
+    ],
+    "entry_on": [
+      {
+        "id": "spx_cross",
+        "name": "50일·200일 평균 교차",
+        "rule": "단기 평균이 장기 평균 위",
+        "value": 0.59,
+        "unit": "%"
+      }
+    ],
+    "warn": true,
+    "entry": false,
+    "warn_k": 2,
+    "entry_k": 2,
+    "n_warn_items": 4,
+    "n_entry_items": 4,
+    "notes": [
+      "기술적 지표라 주 단위로 계산했어(200일선은 40주선, 50/200일 교차는 10/40주 교차로 근사). 자료가 2016년 12월부터라 10년뿐이야."
+    ],
+    "stale": false,
+    "decision": "warn",
+    "since": "2026-12-11",
+    "similar": [
+      {
+        "date": "2018-12-07",
+        "distance": 0.21,
+        "after_12": 21.9,
+        "worst_12": -7.1
+      },
+      {
+        "date": "2025-04-18",
+        "distance": 0.45,
+        "after_12": 29.7,
+        "worst_12": 0.0
+      },
+      {
+        "date": "2022-03-11",
+        "distance": 0.5,
+        "after_12": -12.2,
+        "worst_12": -19.7
+      }
+    ],
+    "past_same": {
+      "n": 10,
+      "avg_12": 13.3,
+      "up_pct": 70,
+      "base_12": 13.6
+    }
+  },
+  "state_after": {
+    "plan": {
+      "name": "기술적 투자형",
+      "preset": "technical",
+      "items": [
+        {
+          "id": "spx_200dma",
+          "name": "S&P 500이 200일 평균 위인가",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "spx_cross",
+          "name": "50일·200일 평균 교차",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "spx_rsi",
+          "name": "RSI(14일)",
+          "family": "spx_price",
+          "warn": {
+            "op": ">=",
+            "value": 70
+          },
+          "entry": {
+            "op": "<=",
+            "value": 30
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix_term",
+          "name": "VIX ÷ 3개월 VIX",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "value": 1.0
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 1.0
+            },
+            "fire": {
+              "op": "<",
+              "value": 0.95
+            },
+            "within_days": 60
+          },
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 2,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 2016,
+      "drafted": "2026-12-13",
+      "saved": "2026-12-13"
+    },
+    "pending": null,
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "saved",
+        "name": "추세 추종형",
+        "ids": [
+          "spx_10m",
+          "spx_mom12_1",
+          "baa10y",
+          "vix"
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "event": "saved",
+        "name": "기술적 투자형",
+        "ids": [
+          "spx_200dma",
+          "spx_cross",
+          "spx_rsi",
+          "vix_term"
+        ]
+      }
+    ],
+    "alerts": {
+      "plan_saved": "2026-12-13",
+      "warn_from": "2026-12-11",
+      "entry_from": null,
+      "checked": "2026-12-13",
+      "log": [
+        {
+          "as_of": "2007-11-30",
+          "at": "2007-11",
+          "decision": "warn"
+        },
+        {
+          "as_of": "2007-12-31",
+          "at": "2007-12",
+          "decision": "silent"
+        },
+        {
+          "as_of": "2009-11-30",
+          "at": "2009-11",
+          "decision": "entry"
+        },
+        {
+          "as_of": "2009-12-31",
+          "at": "2009-12",
+          "decision": "silent"
+        },
+        {
+          "as_of": "2026-12-13",
+          "at": "2026-11",
+          "decision": "entry"
+        },
+        {
+          "as_of": "2026-12-13",
+          "at": "2026-11",
+          "decision": "silent"
+        },
+        {
+          "as_of": "2026-12-13",
+          "at": "2026-12-11",
+          "decision": "warn"
+        }
+      ]
+    }
+  }
+}

@@ -396,7 +396,8 @@ def _label(k, freq):
     return f"{k[0]}-{k[1]:02d}" if freq == "month" else k.isoformat()
 
 
-def backtest_plan(plan: dict, cat: dict, today: str | None = None) -> dict:
+def prepare(plan: dict, cat: dict) -> dict:
+    """Every indicator of the plan on the decision calendar, with its warning/entry on-off states."""
     by_id = cat["by_id"]
     items = plan["items"]
     want_week = any(i["id"] == "vix_term" for i in items) or plan.get("preset") == "technical"
@@ -424,7 +425,7 @@ def backtest_plan(plan: dict, cat: dict, today: str | None = None) -> dict:
     if skipped:
         notes.append(f"{', '.join(skipped)}: 여기엔 긴 과거 자료가 없어서 백테스트에서 뺐어. 지금 값 알림에는 그대로 써.")
     if not entry_on:
-        return {"decision": "invalid", "errors": ["과거 자료로 시험할 수 있는 진입 지표가 없어."], "notes": notes}
+        return {"invalid": True, "notes": notes}
     # start when every used indicator has a value, end at the last price
     allv = list(warn_on.values()) + list(entry_on.values())
     lo = next(i for i in range(len(keys)) if all(a[i] is not None for a in allv) and px[i])
@@ -433,6 +434,17 @@ def backtest_plan(plan: dict, cat: dict, today: str | None = None) -> dict:
         for j in range(len(a)):
             if a[j] is None:
                 a[j] = False
+    W, E = _combine(warn_on, entry_on, plan.get("warn_k", 1), plan.get("entry_k", 1), plan.get("block_entry_on_warn", True))
+    return {"freq": freq, "keys": keys, "px": px, "used": used, "vals": vals_by, "warn_on": warn_on,
+            "entry_on": entry_on, "W": W, "E": E, "lo": lo, "hi": hi, "notes": notes, "by_id": by_id}
+
+
+def backtest_plan(plan: dict, cat: dict, today: str | None = None) -> dict:
+    c = prepare(plan, cat)
+    if c.get("invalid"):
+        return {"decision": "invalid", "errors": ["과거 자료로 시험할 수 있는 진입 지표가 없어."], "notes": c["notes"]}
+    freq, keys, px, used, warn_on, entry_on = c["freq"], c["keys"], c["px"], c["used"], c["warn_on"], c["entry_on"]
+    lo, hi, notes, by_id = c["lo"], c["hi"], c["notes"], c["by_id"]
     start = keys[lo]
     if freq == "week":
         split = next(i for i, k in enumerate(keys) if k > dt.date(2021, 12, 31))
@@ -440,7 +452,7 @@ def backtest_plan(plan: dict, cat: dict, today: str | None = None) -> dict:
         split_key = (2012, 12) if start <= (1995, 12) else _madd(start, (_mdiff(start, keys[hi - 1]) * 6) // 10)
         split = keys.index(split_key) + 1
     n_w, n_e = len(warn_on), len(entry_on)
-    W, E = _combine(warn_on, entry_on, plan.get("warn_k", 1), plan.get("entry_k", 1), plan.get("block_entry_on_warn", True))
+    W, E = c["W"], c["E"]
     mine = {"train": _run(px, W, E, lo, split, freq), "valid": _run(px, W, E, split, hi, freq),
             "all": _run(px, W, E, lo, hi, freq)}
     # search on the training span only
