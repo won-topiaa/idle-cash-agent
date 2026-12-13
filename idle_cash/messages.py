@@ -109,3 +109,49 @@ def render_invest(r: dict) -> str | None:
     if d == "paper_cancelled":
         return f"모의 매수 ${r['amount_usd']:,.0f} 취소했어. 실제 거래는 없어."
     return None
+
+
+def _now(s: dict | None, unit: str = "") -> str:
+    if not s:
+        return ""
+    v = s["value"]
+    if s.get("on") is True:
+        return f" (지금 {v}, 켜짐)"
+    if s.get("on") is False:
+        return f" (지금 {v}, 꺼짐)"
+    if s.get("side"):
+        return f" (지금 평균보다 {abs(v)}% {s['side']})"
+    return ""
+
+
+def render_signals(r: dict) -> str | None:
+    d = r["decision"]
+    if d == "invalid":
+        return "이대로는 저장할 수 없어. " + " ".join(r["errors"])
+    if d == "draft":
+        p = r["plan"]
+        warn = [s for s in r["status"] if s["warn"]]
+        entry = [s for s in r["status"] if s["entry"]]
+        lines = [f"'{p['name']}' 기준을 이렇게 정해봤어. 저장하기 전에 확인해줘.", ""]
+        if warn:
+            lines.append(f"경고 ({len(warn)}개 중 {p['warn_k']}개 이상 켜지면 알림)")
+            lines += [f"- {s['name']}: {s['warn']}{_now(s['warn_now'])}" for s in warn]
+        lines.append(f"진입 ({len(entry)}개 중 {p['entry_k']}개 이상 켜지면 알림"
+                     + (", 경고가 켜져 있으면 진입 알림은 미룸)" if p["block_entry_on_warn"] and warn else ")"))
+        lines += [f"- {s['name']}: {s['entry']}{_now(s['entry_now'])}" for s in entry]
+        if r["notes"]:
+            lines += ["", "참고할 점"] + [f"- {n}" for n in r["notes"]]
+        if p.get("backtest_from"):
+            lines += ["", f"과거 성적은 {p['backtest_from']}년부터 시험할 수 있어."]
+        lines.append("이건 알림 기준일 뿐이고, 사고팔지는 알림을 받은 뒤 네가 정해. 이 기준으로 저장할까?")
+        return "\n".join(lines)
+    if d == "saved":
+        p = r["plan"]
+        rep = f" 전에 쓰던 '{r['replaced']}' 기준은 바꿨어." if r.get("replaced") else ""
+        return (f"'{p['name']}' 기준을 저장했어(지표 {len(p['items'])}개).{rep} "
+                f"이 기준으로 과거 성적을 돌려보고, 비슷한 때가 오면 알려줄게. 사고파는 건 그때 네가 정해.")
+    if d == "kept_old":
+        return "저장 안 했어." + (f" 지금까지 쓰던 '{r['plan']['name']}' 기준을 그대로 써." if r.get("plan") else " 아직 저장된 기준은 없어.")
+    if d == "nothing_pending":
+        return "저장할 초안이 없어. 먼저 지표를 골라줘."
+    return None

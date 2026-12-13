@@ -548,6 +548,135 @@
       },
       "expect": "park",
       "story": "Target stock share 3%: half of the small gap is under the $50 minimum ticket, so the cash keeps earning."
+    },
+    {
+      "id": "G1",
+      "reset": true,
+      "today": "2026-12-13",
+      "event": "signal_draft",
+      "user_said": "나는 모멘텀 스타일이야. 추천 묶음으로 시작해줘.",
+      "request": {
+        "preset": "trend"
+      },
+      "expect": "draft",
+      "expect_notes": [
+        "같은 자료"
+      ],
+      "story": "Momentum user starts from the trend preset. The agent shows today's values and warns that two trend indicators come from the same S&P 500 data."
+    },
+    {
+      "id": "G2",
+      "today": "2026-12-13",
+      "event": "signal_draft",
+      "user_said": "모멘텀은 빼고 삼의 법칙 넣어줘. VIX 경고는 30으로 올려줘.",
+      "request": {
+        "preset": "trend",
+        "remove": [
+          "spx_mom12_1"
+        ],
+        "add": [
+          "sahm"
+        ],
+        "overrides": {
+          "vix": {
+            "warn": {
+              "op": ">",
+              "value": 30
+            }
+          }
+        }
+      },
+      "expect": "draft",
+      "story": "User edits in words: drop momentum, add the Sahm rule, raise the VIX warning to 30. Now 2 entry indicators, so entry_k 2 still fits."
+    },
+    {
+      "id": "G3",
+      "today": "2026-12-13",
+      "event": "signal_answer",
+      "answer": "approve",
+      "user_said": "좋아, 저장해.",
+      "expect": "saved",
+      "story": "Saved only after the user's own yes."
+    },
+    {
+      "id": "G4",
+      "today": "2026-12-13",
+      "event": "signal_draft",
+      "user_said": "경기 지표만 볼래: 장단기 금리차랑 삼의 법칙.",
+      "request": {
+        "add": [
+          "t10y2y",
+          "sahm"
+        ]
+      },
+      "expect": "invalid",
+      "expect_notes": [
+        "진입 조건"
+      ],
+      "story": "Both picks only give warnings, so there is nothing to say 'the timing has come'. The agent refuses to save and asks for an entry indicator."
+    },
+    {
+      "id": "G5",
+      "today": "2026-12-13",
+      "event": "signal_draft",
+      "user_said": "하이일드 스프레드랑 AAII도 넣어서 기술적 묶음으로 해줘.",
+      "request": {
+        "preset": "technical",
+        "add": [
+          "hy_oas",
+          "aaii"
+        ]
+      },
+      "expect": "draft",
+      "expect_notes": [
+        "대신",
+        "지금 값 알림",
+        "2016년"
+      ],
+      "story": "Technical preset plus two indicators without long history: the agent says HY is tested with the Baa spread instead, AAII only alerts on today's value, and the common window starts in 2016 (10 years)."
+    },
+    {
+      "id": "G6",
+      "today": "2026-12-13",
+      "event": "signal_answer",
+      "answer": "decline",
+      "user_said": "아니, 저장하지 마.",
+      "expect": "kept_old",
+      "story": "User says no: the saved plan from S3 stays."
+    },
+    {
+      "id": "G7",
+      "today": "2026-12-13",
+      "event": "signal_draft",
+      "user_said": "VIX 경고를 숫자 말고 과거 상위 10%로 바꿔줘.",
+      "request": {
+        "base": "current",
+        "overrides": {
+          "vix": {
+            "warn": {
+              "op": ">",
+              "pctile": 90
+            }
+          }
+        }
+      },
+      "expect": "draft",
+      "story": "Starts from the saved plan and switches the VIX warning to a percentile of past values (computed only from data known at the time)."
+    },
+    {
+      "id": "G8",
+      "today": "2026-12-13",
+      "event": "signal_draft",
+      "user_said": "진입 3개 중 5개 켜지면 알려줘.",
+      "request": {
+        "base": "current",
+        "entry_k": 5
+      },
+      "expect": "invalid",
+      "expect_notes": [
+        "사이로"
+      ],
+      "story": "Impossible count is refused with the allowed range."
     }
   ]
 }

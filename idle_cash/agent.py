@@ -20,6 +20,8 @@ from .messages import render
 from .scoring import rank_pools
 from .wallet_reader import load_wallet
 from .recommend import recommend, render_ko
+from .signals import load_catalog, list_signals, draft_plan, signal_answer
+from .messages import render_signals
 from .evidence import venue_evidence, pool_evidence, why_not, fetch_source, coin_evidence, coin_why_not
 from .coins import coin_check, coin_answer, rank as rank_coin_options
 from .messages import render_coin
@@ -263,6 +265,44 @@ def record_invest_decline(today: str | None = None) -> dict:
     return res
 
 
+
+@tool
+def list_signal_menu(group: str | None = None, preset: str | None = None) -> dict:
+    """Show the warning/entry indicator menu: 33 indicators with why, source start year, evidence grade and
+    default rules, plus 5 preset bundles and the one suggested for the user's investing style."""
+    return list_signals(load_catalog(), group, preset, PROFILE["invest_preferences"].get("style"))
+
+
+@tool
+def draft_signal_plan(request: dict, today: str | None = None) -> dict:
+    """Build and check a draft signal plan from the user's words. request: preset, base ('current'), add, remove,
+    use {id: warn|entry|both}, overrides {id: {warn: rule, entry: rule}}, warn_k, entry_k, block_entry_on_warn, name.
+    rule: {op: '>'|'<'|'>='|'<='|'cross_above'|'cross_below', value} or {op, pctile} or
+    {op: 'reversal', arm: rule, fire: rule, within_days}. Returns draft/invalid, notes and draft_message."""
+    res = draft_plan(STATE, load_catalog(), request, PROFILE, _today(today))
+    STATE.save()
+    record("signal_draft", {"request": request}, res)
+    return {**res, "draft_message": render_signals(res)}
+
+
+@tool
+def save_signal_plan(today: str | None = None) -> dict:
+    """Save the pending draft signal plan. Only after the human approved it (interrupt)."""
+    res = signal_answer(STATE, "approve", _today(today))
+    STATE.save()
+    record("signal_answer", {"choice": "approve"}, res)
+    return {**res, "draft_message": render_signals(res)}
+
+
+@tool
+def record_signal_decline(today: str | None = None) -> dict:
+    """The user said not to save the draft signal plan. The saved plan stays."""
+    res = signal_answer(STATE, "decline", _today(today))
+    STATE.save()
+    record("signal_answer", {"choice": "decline"}, res)
+    return {**res, "draft_message": render_signals(res)}
+
+
 SYSTEM_PROMPT = """You look after the user's idle coins in their crypto wallet. The engine decides; you verify, explain and ask.
 
 Daily run:
@@ -282,6 +322,16 @@ Daily run:
    or record_invest_decline. "park" means keep earning yield: say the reason once.
 8. For a pool that turns half the coin into USDC, always include the loss sentence from the result (il.explain)
    and say that it changes what they hold. Never suggest such a pool yourself if the engine didn't.
+
+Setting signals ahead of time (the user picks, you help):
+- "언제 들어갈지 미리 정하자 / 경고 신호 정하기" -> list_signal_menu. Suggest the preset for their style in one line
+  and show at most 6 indicators at a time with why and grade; the full list only if asked.
+- Turn their words into a request for draft_signal_plan and send its draft_message. Read every note out:
+  duplicate data, no long history, short test window, revised data, weak evidence. Never drop a note.
+- Change a rule only to what the user said. If unclear ("VIX 높으면"), ask for the number or offer a past
+  percentile. If draft_signal_plan returns invalid, say the errors and ask.
+- Save only with save_signal_plan after their own yes (human approves); on no, record_signal_decline.
+- A signal plan only decides when to send an alert. Never say a signal means prices will rise.
 
 Questions:
 - "왜 X는 아니야?" -> why-not-explainer subagent.
@@ -330,9 +380,10 @@ SUBAGENTS = [
 TOOLS = [get_wallet_balances, get_user_profile, run_daily_check, run_coin_check, recommend_venues,
          compare_coin_options, get_evidence, propose_move, cancel_last_move, record_decline,
          propose_coin_move, cancel_coin_move, record_coin_decline,
-         run_invest_check, screen_stocks, propose_stock_plan, cancel_stock_plan, record_invest_decline]
+         run_invest_check, screen_stocks, propose_stock_plan, cancel_stock_plan, record_invest_decline,
+         list_signal_menu, draft_signal_plan, save_signal_plan, record_signal_decline]
 GATED = {"propose_move": True, "cancel_last_move": True, "propose_coin_move": True, "cancel_coin_move": True,
-         "propose_stock_plan": True, "cancel_stock_plan": True}
+         "propose_stock_plan": True, "cancel_stock_plan": True, "save_signal_plan": True}
 
 
 def build_agent(model=None):

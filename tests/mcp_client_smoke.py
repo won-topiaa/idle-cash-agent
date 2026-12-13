@@ -14,7 +14,7 @@ async def main():
     env = {**os.environ, "IDLE_CASH_STATE": state, "IDLE_CASH_TRACE": os.path.join(HERE, "memory/smoke_trace.jsonl")}
     params = StdioServerParameters(command=sys.executable, args=[os.path.join(HERE, "mcp_server.py")], cwd=HERE, env=env)
     want = ["propose", "paper_executed", "silent", None, "propose", "paper_executed", "propose", "hold", None,
-            "propose", None, "paper_executed"]
+            "propose", None, "paper_executed", "technical", "draft", "saved"]
     async with stdio_client(params) as (r, w):
         async with ClientSession(r, w) as s:
             await s.initialize()
@@ -32,7 +32,10 @@ async def main():
                                                          "option_id": "orca_sol_usdc_lp"}),
                                ("check_invest", {"today": "2026-12-13", "snapshot": "day1"}),
                                ("screen_stocks", {"style": "technical", "today": "2026-12-13", "ticker": "NVDAx"}),
-                               ("answer_invest_proposal", {"choice": "approve", "today": "2026-12-13"})]:
+                               ("answer_invest_proposal", {"choice": "approve", "today": "2026-12-13"}),
+                               ("list_signals", {"style": "technical"}),
+                               ("draft_signal_plan", {"request": {"preset": "recession"}, "today": "2026-12-13"}),
+                               ("answer_signal_plan", {"choice": "approve", "today": "2026-12-13"})]:
                 res = await s.call_tool(name, args)
                 data = res.structured_content or json.loads(res.content[0].text)
                 if name == "get_status":
@@ -40,6 +43,9 @@ async def main():
                 elif name == "screen_stocks":
                     print(f"{name}: picks={[p['token'] for p in data['screen']['picks']]} "
                           f"NVDAx={data['evidence']['numbers']['rsi14']} ({data['evidence']['as_of']})")
+                elif name == "list_signals":
+                    print(f"{name}: {len(data['items'])} indicators, suggested={data['suggested_preset']}")
+                    data = {"decision": data["suggested_preset"]}
                 elif name == "compare_coin_options":
                     print(f"{name}: why_not={data['why_not']['answer']}")
                 else:

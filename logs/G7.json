@@ -1,0 +1,350 @@
+{
+  "step": "G7",
+  "today": "2026-12-13",
+  "event": "signal_draft",
+  "story": "Starts from the saved plan and switches the VIX warning to a percentile of past values (computed only from data known at the time).",
+  "user_said": "VIX 경고를 숫자 말고 과거 상위 10%로 바꿔줘.",
+  "request": {
+    "base": "current",
+    "overrides": {
+      "vix": {
+        "warn": {
+          "op": ">",
+          "pctile": 90
+        }
+      }
+    }
+  },
+  "expected": "draft",
+  "got": "draft",
+  "pass": true,
+  "message_to_user": "'추세 추종형' 기준을 이렇게 정해봤어. 저장하기 전에 확인해줘.\n\n경고 (4개 중 1개 이상 켜지면 알림)\n- S&P 500이 10개월 평균 위인가(월말 기준): 평균 아래로 내려감\n- Baa 회사채 - 10년 국채 금리차: 0.5%p 이상\n- VIX 공포지수: 과거 상위 10% 선 초과\n- 삼의 법칙: 0.5%p 이상 (지금 -0.03, 꺼짐)\n진입 (3개 중 2개 이상 켜지면 알림, 경고가 켜져 있으면 진입 알림은 미룸)\n- S&P 500이 10개월 평균 위인가(월말 기준): 평균 위로 올라옴\n- Baa 회사채 - 10년 국채 금리차: 일단 0.5%p 이상, 그 뒤 180일 안에 -0.5%p 이하\n- VIX 공포지수: 일단 30 초과, 그 뒤 120일 안에 25 미만\n\n과거 성적은 1990년부터 시험할 수 있어.\n이건 알림 기준일 뿐이고, 사고팔지는 알림을 받은 뒤 네가 정해. 이 기준으로 저장할까?",
+  "result": {
+    "decision": "draft",
+    "notes": [],
+    "plan": {
+      "name": "추세 추종형",
+      "preset": null,
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "pctile": 90
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": true
+        },
+        {
+          "id": "sahm",
+          "name": "삼의 법칙",
+          "family": "labor",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": null,
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13"
+    },
+    "status": [
+      {
+        "id": "spx_10m",
+        "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+        "unit": "평균 대비 %",
+        "warn": "평균 아래로 내려감",
+        "entry": "평균 위로 올라옴",
+        "warn_now": null,
+        "entry_now": null
+      },
+      {
+        "id": "baa10y",
+        "name": "Baa 회사채 - 10년 국채 금리차",
+        "unit": "%p(3개월 변화)",
+        "warn": "0.5%p 이상",
+        "entry": "일단 0.5%p 이상, 그 뒤 180일 안에 -0.5%p 이하",
+        "warn_now": null,
+        "entry_now": null
+      },
+      {
+        "id": "vix",
+        "name": "VIX 공포지수",
+        "unit": "지수",
+        "warn": "과거 상위 10% 선 초과",
+        "entry": "일단 30 초과, 그 뒤 120일 안에 25 미만",
+        "warn_now": null,
+        "entry_now": {
+          "value": 26.23,
+          "date": "2026-12-10",
+          "armed_now": false,
+          "on": null
+        }
+      },
+      {
+        "id": "sahm",
+        "name": "삼의 법칙",
+        "unit": "%p",
+        "warn": "0.5%p 이상",
+        "entry": null,
+        "warn_now": {
+          "value": -0.03,
+          "date": "2026-11",
+          "on": false
+        },
+        "entry_now": null
+      }
+    ],
+    "n_warn": 4,
+    "n_entry": 3,
+    "caution": "Goyal & Welch (2008) RFS 21(4); 2024 갱신 RFS 37(11): 매크로 변수의 주식 수익 예측은 표본 밖에서 대부분 실패",
+    "role": "알림 전용. 사고팔지 않고, 이용자가 미리 정한 조건이 왔다고 알려줄 뿐"
+  },
+  "state_after": {
+    "plan": {
+      "name": "추세 추종형",
+      "preset": "trend",
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "value": 30
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": true
+        },
+        {
+          "id": "sahm",
+          "name": "삼의 법칙",
+          "family": "labor",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": null,
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13",
+      "saved": "2026-12-13"
+    },
+    "pending": {
+      "name": "추세 추종형",
+      "preset": null,
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "pctile": 90
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": true
+        },
+        {
+          "id": "sahm",
+          "name": "삼의 법칙",
+          "family": "labor",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": null,
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13"
+    },
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "saved",
+        "name": "추세 추종형",
+        "ids": [
+          "spx_10m",
+          "baa10y",
+          "vix",
+          "sahm"
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "event": "declined",
+        "name": "기술적 투자형"
+      }
+    ]
+  }
+}

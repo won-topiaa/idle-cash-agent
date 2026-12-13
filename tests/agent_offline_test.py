@@ -44,6 +44,13 @@ script = iter([
     AIMessage(content="경고 2개(200일선 아래, VIX 26.23)라 속도만 절반. 강한 섹터 에너지·헬스케어. SPY가 200일선 위로 오면 전부."),
     call("propose_stock_plan", {"summary": "SPYx 230 + MRKx LLYx KOx", "today": "2026-12-13"}, 13),
     AIMessage(content="모의 매수로 기록했어."),
+    # fourth turn: set warning/entry signals ahead of time
+    call("list_signal_menu", {}, 14),
+    call("draft_signal_plan", {"request": {"preset": "trend", "remove": ["spx_mom12_1"], "add": ["sahm"],
+                                           "overrides": {"vix": {"warn": {"op": ">", "value": 30}}}},
+                               "today": "2026-12-13"}, 15),
+    call("save_signal_plan", {"today": "2026-12-13"}, 16),
+    AIMessage(content="'추세 추종형' 기준을 저장했어."),
 ])
 agent = build_agent(model=Scripted(messages=script))
 cfg = {"configurable": {"thread_id": "offline"}}
@@ -72,9 +79,16 @@ assert "run_invest_check" in tools_run and tools_run[-1] == "task", tools_run
 out = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), cfg)
 last_tool = [m for m in out["messages"] if m.type == "tool"][-1]
 assert "paper_executed" in last_tool.content and "MRKx" in last_tool.content, last_tool.content
+out = agent.invoke({"messages": [{"role": "user", "content": "들어갈 타이밍 신호를 미리 정하자. VIX 경고는 30으로"}]}, cfg)
+assert out.get("__interrupt__"), "save_signal_plan must stop for approval"
+draft = [m for m in out["messages"] if m.type == "tool" and m.name == "draft_signal_plan"][-1]
+assert '"decision": "draft"' in draft.content and "삼의 법칙" in draft.content, draft.content[:300]
+out = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), cfg)
+last_tool = [m for m in out["messages"] if m.type == "tool"][-1]
+assert '"decision": "saved"' in last_tool.content, last_tool.content[:300]
 rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
 assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer", "coin_check", "coin_answer",
-                                      "invest_check", "invest_answer"], rows
+                                      "invest_check", "invest_answer", "signal_draft", "signal_answer"], rows
 assert rows[4]["decision"] == "propose" and rows[4]["evidence"][0]["macro_on"] == ["trend", "vix"], rows[4]
 assert rows[2]["decision"] == "propose" and rows[2]["pick"] == "jitosol" and rows[2]["evidence"], rows[2]
 assert rows[0]["decision"] == "propose" and rows[0]["pick"], rows[0]

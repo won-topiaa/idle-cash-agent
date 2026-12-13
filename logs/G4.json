@@ -1,0 +1,161 @@
+{
+  "step": "G4",
+  "today": "2026-12-13",
+  "event": "signal_draft",
+  "story": "Both picks only give warnings, so there is nothing to say 'the timing has come'. The agent refuses to save and asks for an entry indicator.",
+  "user_said": "경기 지표만 볼래: 장단기 금리차랑 삼의 법칙.",
+  "request": {
+    "add": [
+      "t10y2y",
+      "sahm"
+    ]
+  },
+  "expected": "invalid",
+  "got": "invalid",
+  "pass": true,
+  "message_to_user": "이대로는 저장할 수 없어. 진입 조건이 하나도 없어. 진입 신호를 줄 지표를 하나 이상 골라줘.",
+  "result": {
+    "decision": "invalid",
+    "errors": [
+      "진입 조건이 하나도 없어. 진입 신호를 줄 지표를 하나 이상 골라줘."
+    ],
+    "notes": [],
+    "plan": {
+      "name": "내 신호",
+      "preset": null,
+      "items": [
+        {
+          "id": "t10y2y",
+          "name": "10년-2년 금리차",
+          "family": "curve",
+          "warn": {
+            "op": "<",
+            "value": 0
+          },
+          "entry": null,
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "sahm",
+          "name": "삼의 법칙",
+          "family": "labor",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": null,
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 1,
+      "block_entry_on_warn": true,
+      "backtest_from": 1976,
+      "drafted": "2026-12-13"
+    },
+    "status": []
+  },
+  "state_after": {
+    "plan": {
+      "name": "추세 추종형",
+      "preset": "trend",
+      "items": [
+        {
+          "id": "spx_10m",
+          "name": "S&P 500이 10개월 평균 위인가(월말 기준)",
+          "family": "spx_price",
+          "warn": {
+            "op": "cross_below",
+            "value": 0
+          },
+          "entry": {
+            "op": "cross_above",
+            "value": 0
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "baa10y",
+          "name": "Baa 회사채 - 10년 국채 금리차",
+          "family": "credit",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">=",
+              "value": 0.5
+            },
+            "fire": {
+              "op": "<=",
+              "value": -0.5
+            },
+            "within_days": 180
+          },
+          "use": "both",
+          "changed": false
+        },
+        {
+          "id": "vix",
+          "name": "VIX 공포지수",
+          "family": "vix",
+          "warn": {
+            "op": ">",
+            "value": 30
+          },
+          "entry": {
+            "op": "reversal",
+            "arm": {
+              "op": ">",
+              "value": 30
+            },
+            "fire": {
+              "op": "<",
+              "value": 25
+            },
+            "within_days": 120
+          },
+          "use": "both",
+          "changed": true
+        },
+        {
+          "id": "sahm",
+          "name": "삼의 법칙",
+          "family": "labor",
+          "warn": {
+            "op": ">=",
+            "value": 0.5
+          },
+          "entry": null,
+          "use": "both",
+          "changed": false
+        }
+      ],
+      "warn_k": 1,
+      "entry_k": 2,
+      "block_entry_on_warn": true,
+      "backtest_from": 1990,
+      "drafted": "2026-12-13",
+      "saved": "2026-12-13"
+    },
+    "pending": null,
+    "history": [
+      {
+        "date": "2026-12-13",
+        "event": "saved",
+        "name": "추세 추종형",
+        "ids": [
+          "spx_10m",
+          "baa10y",
+          "vix",
+          "sahm"
+        ]
+      }
+    ]
+  }
+}

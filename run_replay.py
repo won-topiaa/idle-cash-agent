@@ -6,7 +6,8 @@ from idle_cash.engine import daily_check, answer
 from idle_cash.messages import render, render_coin
 from idle_cash.coins import coin_check, coin_answer
 from idle_cash.stocks import invest_check, invest_answer
-from idle_cash.messages import render_invest
+from idle_cash.messages import render_invest, render_signals
+from idle_cash.signals import load_catalog, draft_plan, signal_answer
 import copy
 from idle_cash.recommend import recommend, render_ko
 
@@ -39,6 +40,24 @@ def main():
                        "message_to_user": msg, "result": r},
                       open(os.path.join(logs_dir, f"{s['id']}.json"), "w"), indent=2, ensure_ascii=False)
             print(f"[{'PASS' if passed else 'FAIL'}] {s['id']:<10} expect={s['expect']:<15} got={got:<15} {msg}")
+            continue
+        if s["event"] in ("signal_draft", "signal_answer"):
+            if s["event"] == "signal_draft":
+                res = draft_plan(state, load_catalog(), s["request"], profile, s["today"])
+            else:
+                res = signal_answer(state, s["answer"], s["today"])
+            msg = render_signals(res)
+            passed = res["decision"] == s["expect"] and all(any(w in n for n in res.get("notes", []) + res.get("errors", []))
+                                                             for w in s.get("expect_notes", []))
+            ok &= passed
+            json.dump({"step": s["id"], "today": s["today"], "event": s["event"], "story": s.get("story"),
+                       "user_said": s.get("user_said"), "request": s.get("request"), "expected": s["expect"],
+                       "got": res["decision"], "pass": passed, "message_to_user": msg, "result": res,
+                       "state_after": state.data.get("signals")},
+                      open(os.path.join(logs_dir, f"{s['id']}.json"), "w"), indent=2, ensure_ascii=False)
+            state.save()
+            print(f"[{'PASS' if passed else 'FAIL'}] {s['id']:<10} expect={s['expect']:<15} got={res['decision']:<15} "
+                  f"{(msg or '').splitlines()[0]}")
             continue
         if s["event"] in ("invest_check", "invest_answer"):
             if s["event"] == "invest_check":

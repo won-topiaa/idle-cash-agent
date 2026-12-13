@@ -18,7 +18,8 @@ from idle_cash.coins import coin_check, coin_answer, rank as rank_coin_options
 from idle_cash.messages import render_coin
 from idle_cash.trace import record
 from idle_cash.stocks import invest_check, invest_answer, screen, sector_momentum, macro_flags, stock_evidence
-from idle_cash.messages import render_invest
+from idle_cash.messages import render_invest, render_signals
+from idle_cash.signals import load_catalog, list_signals as _list_signals, draft_plan, signal_answer, get_plan
 from idle_cash.recommend import recommend, render_ko, load as load_data
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -213,6 +214,45 @@ def screen_stocks(style: str = "momentum", snapshot: str | None = None, today: s
     if ticker:
         out["evidence"] = stock_evidence(ticker, snap, t, ip.get("max_data_age_days", 10))
     return out
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def list_signals(group: str | None = None, preset: str | None = None, style: str | None = None) -> dict:
+    """List warning/entry indicator candidates (33, with source, start year, evidence grade A/B/C and default rules),
+    the 5 preset bundles and the preset suggested for a style (momentum, value, technical). Use it to show the user
+    the menu before they pick. Indicators only trigger alerts; nothing is bought or sold."""
+    return _list_signals(load_catalog(), group, preset, style or PROFILE["invest_preferences"].get("style"))
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def draft_signal_plan(request: dict, today: str | None = None) -> dict:
+    """Turn the user's picks into a draft signal plan and check it. request keys: preset, base ('current' to edit
+    the saved plan), add, remove, use {id: warn|entry|both}, overrides {id: {warn: rule, entry: rule}},
+    warn_k, entry_k, block_entry_on_warn, name. A rule is {op: >,<,>=,<=,cross_above,cross_below, value} or
+    {op: >, pctile: 90} or {op: reversal, arm: rule, fire: rule, within_days}. Returns draft or invalid, with
+    notes on duplicate data, missing history, short test windows and weak evidence, plus today's status."""
+    res = draft_plan(STATE, load_catalog(), request, PROFILE, today or date.today().isoformat())
+    STATE.save()
+    record("signal_draft", {"request": request}, res)
+    return {**res, "message": render_signals(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def answer_signal_plan(choice: str, today: str | None = None) -> dict:
+    """Save ('approve') or drop ('decline') the pending draft signal plan. Call only after the user said so
+    in their own words."""
+    if choice not in ("approve", "decline"):
+        return {"error": "choice must be approve or decline"}
+    res = signal_answer(STATE, choice, today or date.today().isoformat())
+    STATE.save()
+    record("signal_answer", {"choice": choice}, res)
+    return {**res, "message": render_signals(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
+def get_signal_plan() -> dict:
+    """The saved signal plan and any pending draft."""
+    return get_plan(STATE)
 
 
 if __name__ == "__main__":
