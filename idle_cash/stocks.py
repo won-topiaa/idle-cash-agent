@@ -71,10 +71,13 @@ def macro_flags(snap: dict, th: dict) -> dict:
 
 
 # ---------- 2. screening by style ----------
-def _universe(snap, today, max_age):
+def _universe(snap, today, max_age, allowed=None):
+    """Stocks the agent may pick from. allowed is the user's own buy list (tokens like NVDAx); None means all."""
     ok, out = [], []
     for s in snap["stocks"]:
         age = _days(s["as_of"], today)
+        if allowed is not None and s["token"] not in allowed:
+            continue  # not on the user's buy list: never considered
         if not s.get("xstock_listed"):
             out.append({"ticker": s["ticker"], "reason": "토큰화 주식(xStocks) 목록에 없어서 살 수 없음"})
         elif age > max_age:
@@ -162,16 +165,30 @@ def _technical(uni, snap, n, band=(40, 60), hot=70):
 STYLES = {"momentum": _momentum, "value": _value, "technical": _technical}
 
 
-def screen(snap: dict, style: str, today: str, max_age: int = 10, n: int = 3, risk_level: int = 3) -> dict:
-    uni, out = _universe(snap, today, max_age)
+def buy_list(snap: dict, allowed) -> dict:
+    """The user's buy list against the data: which tokens can be screened, which have no data, whether SPYx is in."""
+    if allowed is None:
+        return {"set": False, "spy_ok": True}
+    known = {s["token"] for s in snap["stocks"]}
+    allowed = list(dict.fromkeys(allowed))
+    return {"set": True, "tokens": allowed, "spy_ok": "SPYx" in allowed,
+            "no_data": [t for t in allowed if t != "SPYx" and t not in known]}
+
+
+def screen(snap: dict, style: str, today: str, max_age: int = 10, n: int = 3, risk_level: int = 3,
+           allowed=None) -> dict:
+    uni, out = _universe(snap, today, max_age, allowed)
+    bl = buy_list(snap, allowed)
+    core = "SPYx" if bl["spy_ok"] else None
     spy = snap["macro"]["spy"]
     spy_age = _days(spy["as_of"], today)
     if risk_level <= 2:
-        return {"style": "index", "picks": [], "core": "SPYx", "excluded": out, "skipped": [],
+        return {"style": "index", "picks": [], "core": core, "excluded": out, "skipped": [], "buy_list": bl,
                 "note": "위험 단계 1~2: 개별 종목 없이 S&P 500 ETF(SPYx)만", "spy_age_days": spy_age}
     picks, skip, meta = STYLES[style](uni, snap, n)
-    return {"style": style, "style_ko": STYLE_KO[style], "picks": picks, "core": "SPYx" if risk_level == 3 else None,
-            "excluded": out, "skipped": skip, "meta": meta, "universe_size": len(uni), "spy_age_days": spy_age}
+    return {"style": style, "style_ko": STYLE_KO[style], "picks": picks, "core": core if risk_level == 3 else None,
+            "excluded": out, "skipped": skip, "meta": meta, "universe_size": len(uni), "buy_list": bl,
+            "spy_age_days": spy_age}
 
 
 # ---------- 3. the decision ----------
@@ -223,12 +240,18 @@ def invest_check(state, wallet: dict, snap: dict, profile: dict, today: str) -> 
     if amount < ip["min_ticket_usd"]:
         return park(f"시장 신호 {mac['count']}개라 이번에 살 금액이 최소 주문(${ip['min_ticket_usd']})보다 작음", macro=mac)
     risk = prefs.get("risk_level", 3)
-    sc = screen(snap, ip["style"], today, max_age, ip.get("max_picks", 3), risk)
+    sc = screen(snap, ip["style"], today, max_age, ip.get("max_picks", 3), risk, ip.get("allowed_tokens"))
+    spy_ok = sc["buy_list"]["spy_ok"]
     plan = []
     if risk <= 2 or not sc["picks"]:
-        plan = [{"token": "SPYx", "amount_usd": amount, "why": "S&P 500 전체에 나눠 담기"}]
+        if not spy_ok:
+            why = ("위험 1~2단계는 S&P 500 ETF(SPYx)만 사는데 SPYx가 매수 가능 목록에 없음" if risk <= 2
+                   else "매수 가능 목록 안에서 기준에 맞는 종목이 없고 SPYx도 목록에 없음")
+            return park(why, screen=sc, macro=mac)
+        plan = [{"token": "SPYx", "amount_usd": amount, "why": "S&P 500 전체에 나눠 담기"
+                 + (" (목록 안에 기준에 맞는 종목이 없음)" if risk > 2 else "")}]
     else:
-        core = round(amount * 0.5, 2) if risk == 3 else 0.0
+        core = round(amount * 0.5, 2) if (risk == 3 and spy_ok) else 0.0
         if core:
             plan.append({"token": "SPYx", "amount_usd": core, "why": "위험 3단계: 절반은 S&P 500 ETF"})
         each = round((amount - core) / len(sc["picks"]), 2)

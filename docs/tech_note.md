@@ -57,7 +57,7 @@ write_todos → run_daily_check / run_coin_check / run_invest_check / check_sign
 | engine.py, scoring.py | 스테이블코인 점검: 비용 뺀 순수익, 위험 한도, 이동 판단, 중복·거절 기억, 위험 경고 |
 | coins.py, il.py | SOL·ETH: 스테이킹·예치 비교, 출금 기간을 비용으로 환산, 풀에 넣을 때 비영구적 손실 계산 |
 | recommend.py | 위험 단계(1~5)와 목표 수익률에 맞는 넣을 곳 추천, 모자라면 얼마나 모자란지 |
-| stocks.py | 이자 vs 토큰화 주식: 돈의 기간, 목표 비중, 시장 경고 수에 따라 나눠 사기, 투자 스타일별 후보 |
+| stocks.py | 이자 vs 토큰화 주식: 돈의 기간, 목표 비중, 시장 경고 수에 따라 나눠 사기, 사용자가 정한 매수 가능 목록 안에서 투자 스타일별 후보 (`tests/buy_list_check.py`) |
 | signals.py | 지표 33개 목록, 묶음 5개, 사용자 말을 기준으로 바꾸고 주의점(같은 자료, 짧은 역사 등) 표시 |
 | backtest.py | 발표 지연을 반영한 월·주 단위 백테스트, 학습·검증 기간 분리 |
 | alerts.py | 새로 켜진 구간에만 알림, 지금과 가장 비슷했던 과거 시점과 그 뒤 성적, 자료가 오래되면 표시 |

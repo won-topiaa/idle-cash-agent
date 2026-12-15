@@ -181,7 +181,7 @@ def screen_stocks(style: str = "momentum", ticker: str | None = None, today: str
     t = _today(today)
     ip = PROFILE["invest_preferences"]
     out = {"screen": screen(_stocks(), style, t, ip.get("max_data_age_days", 10), ip.get("max_picks", 3),
-                            PROFILE["preferences"].get("risk_level", 3)),
+                            PROFILE["preferences"].get("risk_level", 3), ip.get("allowed_tokens")),
            "sectors_12_1": sector_momentum(_stocks())}
     if ticker:
         out["evidence"] = stock_evidence(ticker, _stocks(), t, ip.get("max_data_age_days", 10))

@@ -61,6 +61,36 @@
   "invest_preferences": {
     "enabled": true,
     "style": "momentum",
+    "allowed_tokens": [
+      "SPYx",
+      "AAPLx",
+      "MSFTx",
+      "NVDAx",
+      "AVGOx",
+      "GOOGLx",
+      "METAx",
+      "NFLXx",
+      "AMZNx",
+      "TSLAx",
+      "HDx",
+      "WMTx",
+      "COSTx",
+      "KOx",
+      "PGx",
+      "LLYx",
+      "JNJx",
+      "ABBVx",
+      "MRKx",
+      "UNHx",
+      "JPMx",
+      "Vx",
+      "MAx",
+      "BACx",
+      "XOMx",
+      "CVXx",
+      "GEx",
+      "RTXx"
+    ],
     "target_stock_pct": 40,
     "money_horizon_days": 730,
     "min_hold_days": 365,
@@ -79,6 +109,7 @@
     },
     "why": "Thresholds are the user's editable settings, not forecasts. Macro only sets how fast the gap to the target stock share is closed (Goyal & Welch 2008/2024: macro predictors mostly fail out of sample).",
     "target_stock_pct": "The user's own target share of stocks in (stablecoins + tokenized stocks). Not advice.",
-    "money_horizon_days": "How long the user says this money can stay invested. Under min_hold_days the money stays in yield."
+    "money_horizon_days": "How long the user says this money can stay invested. Under min_hold_days the money stays in yield.",
+    "allowed_tokens": "The user's own buy list. The agent screens only these tokens and never adds one. Leave SPYx out to keep index money in stablecoins instead. Edit this list yourself; it is not advice."
   }
 }

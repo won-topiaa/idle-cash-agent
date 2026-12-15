@@ -9,7 +9,7 @@
   "expected": "propose",
   "got": "propose",
   "pass": true,
-  "message_to_user": "이 돈은 730일 동안 안 쓴다고 했고, 목표 주식 비중 40%까지 $460가 비어 있어. 시장 경고 신호가 2개(SPY 705.29 vs 200일선 733.24, VIX 26.23 (기준 25))라서 이번엔 차이의 절반인 $230만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 $1,610는 계속 이자 받는 데 둘게. 가치(상대 저평가) 기준 후보: SPYx $115, ABBVx $38, METAx $38, NVDAx $38. 주의: NVDAx: 가격이 200일선 아래라 싼 데는 이유가 있을 수 있음(가치 함정 주의). 네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함. 모의 매수로 기록할까?",
+  "message_to_user": "이 돈은 730일 동안 안 쓴다고 했고, 목표 주식 비중 40%까지 $460가 비어 있어. 시장 경고 신호가 2개(SPY 705.29 vs 200일선 733.24, VIX 26.23 (기준 25))라서 이번엔 차이의 절반인 $230만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 $1,610는 계속 이자 받는 데 둘게. 네가 정한 매수 가능 목록 27종목 안에서만 골랐어. 가치(상대 저평가) 기준 후보: SPYx $115, ABBVx $38, METAx $38, NVDAx $38. 주의: NVDAx: 가격이 200일선 아래라 싼 데는 이유가 있을 수 있음(가치 함정 주의). 네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함. 모의 매수로 기록할까?",
   "result": {
     "decision": "propose",
     "mode": "paper",
@@ -182,6 +182,41 @@
         "universe_median_forward_pe": 22.66
       },
       "universe_size": 14,
+      "buy_list": {
+        "set": true,
+        "tokens": [
+          "SPYx",
+          "AAPLx",
+          "MSFTx",
+          "NVDAx",
+          "AVGOx",
+          "GOOGLx",
+          "METAx",
+          "NFLXx",
+          "AMZNx",
+          "TSLAx",
+          "HDx",
+          "WMTx",
+          "COSTx",
+          "KOx",
+          "PGx",
+          "LLYx",
+          "JNJx",
+          "ABBVx",
+          "MRKx",
+          "UNHx",
+          "JPMx",
+          "Vx",
+          "MAx",
+          "BACx",
+          "XOMx",
+          "CVXx",
+          "GEx",
+          "RTXx"
+        ],
+        "spy_ok": true,
+        "no_data": []
+      },
       "spy_age_days": 9
     },
     "plan": [

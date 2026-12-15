@@ -237,7 +237,7 @@ def screen_stocks(style: str = "momentum", snapshot: str | None = None, today: s
     snap = _stocks(snapshot)
     ip = PROFILE["invest_preferences"]
     out = {"screen": screen(snap, style, t, ip.get("max_data_age_days", 10), ip.get("max_picks", 3),
-                            PROFILE["preferences"].get("risk_level", 3)),
+                            PROFILE["preferences"].get("risk_level", 3), ip.get("allowed_tokens")),
            "sectors_12_1": sector_momentum(snap),
            "macro": macro_flags(snap, PROFILE["assumptions_invest"]["macro_thresholds"])}
     if ticker:
