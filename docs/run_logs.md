@@ -21,11 +21,12 @@
 | 6 | why-not | 설명 | 2026-12-12 | 없음 | `task` |
 | 7 | act-recheck | 다시 확인 | 2026-12-12 | `propose_move` 승인 | `write_todos` → `run_daily_check` → `run_coin_check` → `run_invest_check` → `check_signal_alerts` → `task` → `propose_move` → `write_todos` |
 | 8 | coin-reject-recheck | 다시 확인 | 2026-12-12 | `propose_coin_move` 거절 | `run_coin_check` → `task` → `propose_coin_move` → `record_coin_decline` |
+| 9 | coin-reject-recheck2 | 다시 확인 | 2026-12-12 | `propose_coin_move` 거절 | `run_coin_check` → `task` → `propose_coin_move` → `record_coin_decline` |
 
-1~6번에서 찾아서 고친 점과 7, 8번에서 다시 확인한 결과(기록은 그때 그대로 둠):
+1~6번에서 찾아서 고친 점과 7~9번에서 다시 확인한 결과(기록은 그때 그대로 둠):
 - 1, 2번의 `write_todos`는 "없는 도구" 오류로 끝났다. deepagents 0.7.49가 할 일 도구를 기본으로 넣지 않아서다. `TodoListMiddleware`를 직접 넣었다. 7번에서 할 일 도구를 처음과 끝에 불렀고 오류가 없었다(8번은 모델이 부르지 않음, 오류 0번).
 - 근거 링크 읽기가 사용자 PC에서 모두 `URLError`로 실패했다. macOS용 Python에 인증서 묶음이 없어서로 보고 certifi를 쓰게 고쳤다. 7, 8번에는 `URLError`가 없었다. 7번은 저장된 Kamino 페이지를 실제로 읽어 3.17%를 봤고, 저장값 3.23%와 다르다고 승인 화면에 적었다.
-- 8번은 JitoSOL 근거로 스테이크 풀 페이지가 아니라 Jito 소개 페이지를 열어 5.05%를 찾지 못했다. `jitosol`과 `lido_steth`가 코인 선택지와 `venues.json`에 같은 이름으로 있는데, 링크 열기가 `venues.json`을 먼저 봤기 때문이다. `get_evidence`와 같은 순서(풀·코인 선택지 먼저)로 고쳤고 `tests/run_agent_check.py`가 확인한다. 고친 뒤 실제 모델로는 아직 다시 돌리지 않았다.
+- 8번은 JitoSOL 근거로 스테이크 풀 페이지가 아니라 Jito 소개 페이지를 열어 5.05%를 찾지 못했다. `jitosol`과 `lido_steth`가 코인 선택지와 `venues.json`에 같은 이름으로 있는데, 링크 열기가 `venues.json`을 먼저 봤기 때문이다. `get_evidence`와 같은 순서(풀·코인 선택지 먼저)로 고쳤고 `tests/run_agent_check.py`가 확인한다. 9번에서 근거 확인이 스테이크 풀 페이지 문구 "Current APY 5.07% 10-epoch realised"(에폭 1115)를 읽고 저장값 5.05%와 0.02%p 다르다고 보고했다. 연 주소는 근거 확인 서브에이전트 안에서 불려 기록 파일에는 남지 않지만, 고친 코드가 여는 저장 링크는 스테이크 풀 페이지 하나뿐이다.
 
 ### 1. act: 제안을 근거 확인 뒤 승인 화면으로 묻고, 승인하자 모의 실행
 
@@ -197,6 +198,20 @@
 > ETH도 놀고 있어. 지금 기준 Lido stETH가 한 달 약 $3.09야. ETH도 볼까?
 
 기록 파일: `logs/real_run/20261216-161207-coin-reject-recheck.json`
+
+### 9. coin-reject-recheck2: JitoSOL 근거 링크를 고친 뒤 3번을 한 번 더 돌림
+
+사용자: "(오늘 날짜: 2026-12-12) SOL이랑 ETH 놀고 있는 거 점검해줘"
+
+승인 화면 (`propose_coin_move`): 사람이 거절
+> SOL 39.5개가 7일째 지갑에서 놀고 있어 (바로 쓸 0.5개는 남겨둘게). JitoSOL (유동성 스테이킹)에 넣으면 연 5.05% (2026-12-12 기준), 비용 빼고 한 달 약 $9.47야. 뺄 때는 언스테이킹 1일. 다음은 Kamino Lend SOL 예치인데 한 달 $5.49로 덜 벌어. 코인은 그대로 갖고 있는 방식이야. 근거: 등급 강함. 다만 출처 페이지엔 5.07%로 조금 다르게 나와(0.02%p 차이, 저장값은 안 바꿨어). ETH도 놀고 있는데, 이거 정하고 나서 볼게. 모의 실행할까?
+
+에이전트의 마지막 답:
+> SOL 제안은 거절돼서 기록했어. 아무것도 옮기지 않았어.
+>
+> ETH도 놀고 있어. Lido stETH에 넣으면 한 달 약 $3.09야. 보고 싶으면 말해줘.
+
+기록 파일: `logs/real_run/20261216-163423-coin-reject-recheck2.json`
 
 첫 시도(2026-12-16, `logs/real_run/2026-12-16-first-try/`)에서는 승인 질문이 한 번도 뜨지 않았다. 에이전트가 승인 도구 대신 채팅으로 "진행할까?"를 묻고 끝냈고, 실행기가 한 턴뿐이었고, 모든 실행이 첫 실행의 대기 제안을 이어받았다. 시스템 프롬프트와 `run_agent.py`를 고친 뒤 다시 돌린 것이 위 기록이다.
 

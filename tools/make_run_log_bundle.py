@@ -47,7 +47,8 @@ REAL_KIND = {"act": ("실행", "제안을 근거 확인 뒤 승인 화면으로 
              "signal-reject": ("거절", "경고 신호 기준을 같이 정하고, 저장을 거절하자 저장하지 않음"),
              "why-not": ("설명", "왜 그 풀을 안 골랐는지 엔진 결과로 설명"),
              "act-recheck": ("다시 확인", "할 일 도구와 근거 링크 읽기를 고친 뒤 1번을 다시 돌림"),
-             "coin-reject-recheck": ("다시 확인", "근거 링크 읽기를 고친 뒤 3번을 다시 돌림")}
+             "coin-reject-recheck": ("다시 확인", "근거 링크 읽기를 고친 뒤 3번을 다시 돌림"),
+             "coin-reject-recheck2": ("다시 확인", "JitoSOL 근거 링크를 고친 뒤 3번을 한 번 더 돌림")}
 
 
 def real_runs():
@@ -66,14 +67,16 @@ def real_runs():
         appr = ", ".join(f"`{a.get('tool', '?')}` {'승인' if a['human'] == 'approve' else '거절'}" for a in d["approvals"]) or "없음"
         calls = " → ".join(f"`{c}`" for c in d["tool_calls"])
         out.append(f"| {len(runs)} | {label} | {kind} | {d.get('today')} | {appr} | {calls} |")
-    out += ["", "1~6번에서 찾아서 고친 점과 7, 8번에서 다시 확인한 결과(기록은 그때 그대로 둠):",
+    out += ["", "1~6번에서 찾아서 고친 점과 7~9번에서 다시 확인한 결과(기록은 그때 그대로 둠):",
             "- 1, 2번의 `write_todos`는 \"없는 도구\" 오류로 끝났다. deepagents 0.7.49가 할 일 도구를 기본으로 넣지 않아서다. "
             "`TodoListMiddleware`를 직접 넣었다. 7번에서 할 일 도구를 처음과 끝에 불렀고 오류가 없었다(8번은 모델이 부르지 않음, 오류 0번).",
             "- 근거 링크 읽기가 사용자 PC에서 모두 `URLError`로 실패했다. macOS용 Python에 인증서 묶음이 없어서로 보고 certifi를 쓰게 고쳤다. "
             "7, 8번에는 `URLError`가 없었다. 7번은 저장된 Kamino 페이지를 실제로 읽어 3.17%를 봤고, 저장값 3.23%와 다르다고 승인 화면에 적었다.",
             "- 8번은 JitoSOL 근거로 스테이크 풀 페이지가 아니라 Jito 소개 페이지를 열어 5.05%를 찾지 못했다. `jitosol`과 `lido_steth`가 "
             "코인 선택지와 `venues.json`에 같은 이름으로 있는데, 링크 열기가 `venues.json`을 먼저 봤기 때문이다. `get_evidence`와 같은 순서"
-            "(풀·코인 선택지 먼저)로 고쳤고 `tests/run_agent_check.py`가 확인한다. 고친 뒤 실제 모델로는 아직 다시 돌리지 않았다.", ""]
+            "(풀·코인 선택지 먼저)로 고쳤고 `tests/run_agent_check.py`가 확인한다. 9번에서 근거 확인이 스테이크 풀 페이지 문구 "
+            "\"Current APY 5.07% 10-epoch realised\"(에폭 1115)를 읽고 저장값 5.05%와 0.02%p 다르다고 보고했다. 연 주소는 근거 확인 "
+            "서브에이전트 안에서 불려 기록 파일에는 남지 않지만, 고친 코드가 여는 저장 링크는 스테이크 풀 페이지 하나뿐이다.", ""]
     for n, (f, label, d) in enumerate(runs, 1):
         out += [f"### {n}. {label}: {REAL_KIND.get(label, ('', ''))[1]}", ""]
         for t in d.get("turns") or [{"user": d["user_message"], "approvals": d["approvals"], "final_answer": d["final_answer"]}]:
