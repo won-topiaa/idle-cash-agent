@@ -1,6 +1,6 @@
 """Replay the sample events through the deterministic engine and write run logs.
 No LLM and no network needed. Usage: python run_replay.py"""
-import json, os, shutil
+import json, os
 from idle_cash.state import State
 from idle_cash.engine import daily_check, answer
 from idle_cash.messages import render, render_coin
@@ -24,8 +24,10 @@ def main():
     if os.path.exists(state_path):
         os.remove(state_path)
     logs_dir = os.path.join(HERE, "logs")
-    shutil.rmtree(logs_dir, ignore_errors=True)
-    os.makedirs(logs_dir)
+    os.makedirs(logs_dir, exist_ok=True)
+    for f in os.listdir(logs_dir):  # only the replay's own files; logs/real_run/ (real model runs) is kept
+        if f.endswith(".json") and os.path.isfile(os.path.join(logs_dir, f)):
+            os.remove(os.path.join(logs_dir, f))
     state = State(state_path)
     ok = True
     for s in steps:

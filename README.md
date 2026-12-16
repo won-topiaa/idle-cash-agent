@@ -167,7 +167,7 @@ python tools/run_backtests.py    # 추천 묶음 5개 백테스트 → docs/back
 python mcp_server.py             # stdio (Claude Desktop)
 python mcp_server.py --http      # streamable HTTP, 이 컴퓨터(127.0.0.1:8000)에서만
 python mcp_server.py --http --public  # 다른 컴퓨터에서 접속, .env의 MCP_HTTP_TOKEN(32자 이상) 필요
-python run_agent.py 2026-12-10   # Deep Agent + 승인 프롬프트 (.env 필요), 기록은 logs/real_run/ (순서: docs/real_run.md)
+python run_agent.py 2026-12-12 --fresh   # Deep Agent + 승인 프롬프트 (.env 필요), 기록은 logs/real_run/ (순서: docs/real_run.md)
 ```
 
 ## 실제 지갑으로 데모 (팬텀)
