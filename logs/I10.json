@@ -20,6 +20,8 @@
     "gap_usd": 920.0,
     "amount_usd": 306.64,
     "left_parked_usd": 1993.36,
+    "max_buy_usd": null,
+    "uncapped_usd": null,
     "macro": {
       "flags": {
         "trend": {

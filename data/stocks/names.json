@@ -1,0 +1,33 @@
+{
+  "note": "Common English and Korean names for the tickers in the stock snapshots, so a plan said in plain words maps to a ticker. Only exact matches (case ignored) are used; anything else must be given as a ticker.",
+  "names": {
+    "SPY": ["S&P 500", "S&P500", "에스앤피500", "에스앤피 500", "미국 지수"],
+    "AAPL": ["Apple", "애플"],
+    "MSFT": ["Microsoft", "마이크로소프트", "마소"],
+    "NVDA": ["Nvidia", "NVIDIA", "엔비디아"],
+    "AVGO": ["Broadcom", "브로드컴"],
+    "GOOGL": ["Alphabet", "Google", "알파벳", "구글"],
+    "META": ["Meta", "메타"],
+    "NFLX": ["Netflix", "넷플릭스"],
+    "AMZN": ["Amazon", "아마존"],
+    "TSLA": ["Tesla", "테슬라"],
+    "HD": ["Home Depot", "홈디포"],
+    "WMT": ["Walmart", "월마트"],
+    "COST": ["Costco", "코스트코"],
+    "KO": ["Coca-Cola", "Coca Cola", "코카콜라"],
+    "PG": ["Procter & Gamble", "P&G", "프록터앤드갬블", "피앤지"],
+    "LLY": ["Eli Lilly", "Lilly", "일라이 릴리", "일라이릴리"],
+    "JNJ": ["Johnson & Johnson", "존슨앤드존슨", "존슨앤존슨"],
+    "ABBV": ["AbbVie", "애브비"],
+    "MRK": ["Merck", "머크"],
+    "UNH": ["UnitedHealth", "유나이티드헬스"],
+    "JPM": ["JPMorgan", "JP Morgan", "제이피모건", "JP모건"],
+    "V": ["Visa", "비자"],
+    "MA": ["Mastercard", "마스터카드"],
+    "BAC": ["Bank of America", "뱅크오브아메리카", "뱅크 오브 아메리카"],
+    "XOM": ["ExxonMobil", "Exxon Mobil", "엑손모빌"],
+    "CVX": ["Chevron", "셰브론"],
+    "GE": ["GE Aerospace", "General Electric", "GE에어로스페이스"],
+    "RTX": ["RTX", "Raytheon", "레이시온"]
+  }
+}

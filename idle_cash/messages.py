@@ -99,7 +99,8 @@ def render_invest(r: dict) -> str | None:
                 scope += f" 목록 중 {', '.join(bl['no_data'])}는 자료가 없어서 못 봤어."
         return (f"이 돈은 {r['money_horizon_days']}일 동안 안 쓴다고 했고, 목표 주식 비중 {r['target_stock_pct']}%까지 "
                 f"${r['gap_usd']:,.0f}가 비어 있어. 시장 경고 신호가 {m['count']}개({flags})라서 이번엔 {m['speed_text']}인 "
-                f"${r['amount_usd']:,.0f}만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 ${r['left_parked_usd']:,.0f}는 "
+                + (f"${r['uncapped_usd']:,.0f}인데, 네가 정한 한 번 최대 금액에 맞춰 " if r.get("max_buy_usd") else "")
+                + f"${r['amount_usd']:,.0f}만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 ${r['left_parked_usd']:,.0f}는 "
                 f"계속 이자 받는 데 둘게.{scope} {style} 기준 후보: {plan}."
                 + (f" 주의: {'; '.join(caution)}." if caution else "")
                 + f" {r['disclaimer']} 모의 매수로 기록할까?")

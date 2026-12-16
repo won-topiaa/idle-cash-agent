@@ -237,6 +237,11 @@ def invest_check(state, wallet: dict, snap: dict, profile: dict, today: str) -> 
         return park(f"목표 주식 비중 {ip['target_stock_pct']}%에 이미 가까움 (남은 차이 ${max(gap, 0):,.0f})")
     mac = macro_flags(snap, profile["assumptions_invest"]["macro_thresholds"])
     amount = round(gap * mac["speed"], 2)
+    cap = ip.get("max_buy_usd")
+    capped = bool(cap) and amount > cap
+    uncapped = amount
+    if capped:
+        amount = round(float(cap), 2)  # the user's own limit for one buy
     if amount < ip["min_ticket_usd"]:
         return park(f"시장 신호 {mac['count']}개라 이번에 살 금액이 최소 주문(${ip['min_ticket_usd']})보다 작음", macro=mac)
     risk = prefs.get("risk_level", 3)
@@ -263,7 +268,7 @@ def invest_check(state, wallet: dict, snap: dict, profile: dict, today: str) -> 
         return {"decision": "silent", "why": "거절한 제안과 같고 금액도 크게 안 늘어남", **base}
     s["pending"] = {"key": key, "plan": plan, "amount_usd": amount, "date": today}
     return {"decision": "propose", "mode": "paper", **base, "gap_usd": gap, "amount_usd": amount,
-            "left_parked_usd": round(cash - amount, 2), "macro": mac, "screen": sc, "plan": plan, "key": key,
+            "left_parked_usd": round(cash - amount, 2), "max_buy_usd": cap if capped else None, "uncapped_usd": uncapped if capped else None, "macro": mac, "screen": sc, "plan": plan, "key": key,
             "disclaimer": "네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함."}
 
 

@@ -62,6 +62,12 @@ script = iter([
                                "today": "2026-12-13"}, 19),
     call("save_signal_plan", {"today": "2026-12-13"}, 20),
     AIMessage(content="알겠어, 저장 안 했어. 전에 저장한 기준 그대로 쓸게."),
+    # eighth turn: the user's own plan in plain words
+    call("draft_user_plan", {"request": {"money_horizon_days": 730, "risk_level": 3,
+                                         "allowed_tokens": ["SPY", "AAPL", "NVDA", "KO"], "max_buy_usd": 100},
+                             "today": "2026-12-13"}, 21),
+    call("save_user_plan", {"today": "2026-12-13"}, 22),
+    AIMessage(content="네 계획 저장했어. 다음 점검부터 이 기준으로 볼게."),
 ])
 agent = build_agent(model=Scripted(messages=script))
 cfg = {"configurable": {"thread_id": "offline"}}
@@ -139,13 +145,25 @@ assert out.get("__interrupt__"), "save_signal_plan must stop for approval"
 out = agent.invoke(Command(resume={"decisions": [{"type": "reject", "message": "아니, 저장하지 마"}]}), cfg)
 assert not [m for m in out["messages"] if m.type == "tool" and m.name == "save_signal_plan"
             and '"decision": "saved"' in m.content and "35" in m.content], "a rejected save must not run"
+out = agent.invoke({"messages": [{"role": "user", "content": "2년은 안 쓸 돈이고 위험은 중간, S&P500이랑 애플·엔비디아·코카콜라만, 한 번에 100달러 넘게는 사지 마"}]}, cfg)
+assert out.get("__interrupt__"), "save_user_plan must stop for approval"
+up = [m for m in out["messages"] if m.type == "tool" and m.name == "draft_user_plan"][-1]
+assert '"decision": "draft"' in up.content and "한 번에 살 최대 금액" in up.content, up.content[:300]
+from idle_cash.agent import _profile
+assert _profile()["invest_preferences"].get("max_buy_usd") is None, "nothing changes before approval"
+out = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), cfg)
+last_tool = [m for m in out["messages"] if m.type == "tool"][-1]
+assert '"decision": "saved"' in last_tool.content, last_tool.content[:300]
+ip = _profile()["invest_preferences"]
+assert ip["max_buy_usd"] == 100 and ip["allowed_tokens"] == ["SPYx", "AAPLx", "NVDAx", "KOx"], ip
 from idle_cash.state import State
 saved = State(os.environ["IDLE_CASH_AGENT_STATE"]).data["signals"]["plan"]
 vix = [i for i in saved["items"] if i["id"] == "vix"][0]
 assert vix["warn"]["value"] == 30, vix  # still the plan the user approved earlier
 rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
 assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer", "coin_check", "coin_answer",
-                                      "invest_check", "invest_answer", "signal_draft", "signal_answer", "signal_backtest", "signal_alert", "signal_draft"], rows
+                                      "invest_check", "invest_answer", "signal_draft", "signal_answer", "signal_backtest", "signal_alert", "signal_draft",
+                                      "user_plan_draft", "user_plan_answer"], rows
 assert rows[4]["decision"] == "propose" and rows[4]["evidence"][0]["macro_on"] == ["trend", "vix"], rows[4]
 assert rows[2]["decision"] == "propose" and rows[2]["pick"] == "jitosol" and rows[2]["evidence"], rows[2]
 assert rows[0]["decision"] == "propose" and rows[0]["pick"], rows[0]

@@ -70,6 +70,13 @@ python tests/run_all.py   # 재생 80단계 + 테스트 4종을 한 번에, 끝�
 
 솔라나 언스테이킹은 이제 하루 정도라(에포크 약 26시간), "언스테이킹이 느려서 유동성 스테이킹이 낫다"는 점은 이더리움 쪽에서 더 커.
 
+## 내 계획을 말로 입력하기 (idle_cash/user_plan.py)
+"2년은 안 쓸 돈이고 위험은 중간, S&P500이랑 애플·엔비디아·코카콜라만, 한 번에 100달러 넘게는 사지 마"처럼 말하면:
+1. 에이전트가 말을 설정 항목으로 바꿔 `draft_user_plan`을 부른다. 항목: 안 쓸 기간, 위험 단계, 목표 수익률, 투자 스타일, 주식 목표 비중, 예비 현금, 한 번 최대·최소 금액, 다시 볼 간격, 주식 판단 켜기, 매수 가능 목록(바꾸기·더하기·빼기).
+2. 엔진이 값마다 범위를 확인하고 지금 값과 바뀔 값을 나란히 보여 준다. 범위 밖 값, 없는 항목, 못 바꾼 말, 티커로 못 바꾼 종목 이름은 저장하지 않고 다시 묻는다. 회사 이름은 `data/stocks/names.json`에 있는 것만 티커로 바꾼다.
+3. 사람이 승인해야 `save_user_plan`(MCP는 `answer_user_plan` + 확인창)이 저장한다. `profile.json`은 그대로 두고 계획은 에이전트 상태에 따로 저장한다. "원래대로"라고 하면 `reset` 초안을 만든다.
+4. 다음 점검부터 저장된 계획으로 판단한다. 계획은 기준만 바꿀 뿐 아무것도 사지 않는다. 점검: `tests/user_plan_check.py`.
+
 ## 이자 받기 vs 토큰화 주식 (idle_cash/stocks.py, data/stocks/day1.json)
 판단 순서. 매크로는 마지막이고, 방향이 아니라 속도만 정한다.
 1. **기간**: 사용자가 이 돈을 `money_horizon_days` 동안 안 쓴다고 했는데 그게 `min_hold_days`(기본 365일)보다 짧으면 계속 이자 받기(park).
@@ -122,8 +129,8 @@ xStocks는 미국인·미국·영국에서 살 수 없고 지역 제한이 있�
 - `idle_cash/signals.py` 신호 기준 고르기: 지표 목록, 초안(draft), 저장(승인 후)·거절, 잘못된 기준은 이유와 함께 거부(invalid).
 - `idle_cash/backtest.py` 신호 백테스트: 발표 지연 반영, 학습·검증 분리, 개수 조합 비교, 지표 하나씩 성적.
 - `idle_cash/alerts.py` 신호 알림: warn / entry / warn_off / silent / no_plan / no_data. 비슷했던 과거 3번과 과거 같은 알림 성적.
-- `idle_cash/agent.py` LangChain Deep Agents: 메인 에이전트 + 서브에이전트 3개(evidence-checker, why-not-explainer, market-analyst). 도구 24개 중 7개(`propose_move`, `cancel_last_move`, `propose_coin_move`, `cancel_coin_move`, `propose_stock_plan`, `cancel_stock_plan`, `save_signal_plan`)는 `interrupt_on`으로 사람 승인 필수.
-- `mcp_server.py` MCP 도구 20개: `check_idle_cash`, `list_pools`, `get_status`, `answer_proposal`, `list_venues`, `recommend_venues`, `get_evidence`, `explain_why_not`, `check_idle_coins`, `answer_coin_proposal`, `compare_coin_options`, `check_invest`, `answer_invest_proposal`, `screen_stocks`, `list_signals`, `draft_signal_plan`, `answer_signal_plan`, `get_signal_plan`, `backtest_signal_plan`, `check_signal_alerts`.
+- `idle_cash/agent.py` LangChain Deep Agents: 메인 에이전트 + 서브에이전트 3개(evidence-checker, why-not-explainer, market-analyst). 도구 26개 중 8개(`propose_move`, `cancel_last_move`, `propose_coin_move`, `cancel_coin_move`, `propose_stock_plan`, `cancel_stock_plan`, `save_signal_plan`, `save_user_plan`)는 `interrupt_on`으로 사람 승인 필수.
+- `mcp_server.py` MCP 도구 22개: `check_idle_cash`, `list_pools`, `get_status`, `answer_proposal`, `list_venues`, `recommend_venues`, `get_evidence`, `explain_why_not`, `check_idle_coins`, `answer_coin_proposal`, `compare_coin_options`, `check_invest`, `answer_invest_proposal`, `screen_stocks`, `list_signals`, `draft_signal_plan`, `answer_signal_plan`, `get_signal_plan`, `backtest_signal_plan`, `check_signal_alerts`, `draft_user_plan`, `answer_user_plan`.
 - `idle_cash/wallet_reader.py` 공개 주소로 잔액만 읽는다(솔라나 RPC, 이더리움 RPC). 개인키·복구 문구는 받지도 쓰지도 않고, 서명·전송 기능이 없다.
 - `idle_cash/live.py` DefiLlama 무료 yields API에서 실시간 풀 데이터 읽기(본인 컴퓨터에서 실행).
 - `data/pools/` 풀 스냅샷. day1~day3은 출처와 날짜가 붙은 실제 수치, day4만 일부러 숫자 하나를 바꾼 가정(what-if). 수수료·브리지 비용·페그는 가정값이고 파일에 그렇게 적어둠.

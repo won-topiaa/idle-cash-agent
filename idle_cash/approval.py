@@ -48,6 +48,14 @@ def pending_summary(state, kind: str) -> str | None:
         items = p.get("items") or []
         names = ", ".join(str(i.get("name", i.get("id"))) for i in items[:6])
         return f"경고·진입 신호 계획 저장 ({len(items)}개 지표: {names})"
+    if kind == "user_plan":
+        p = (d.get("user_plan") or {}).get("pending")
+        if not p:
+            return None
+        from .user_plan import _fmt
+        parts = "; ".join(f"{c['label']} {_fmt(c['field'], c['before'])} → {_fmt(c['field'], c['after'])}"
+                          for c in p.get("changes", [])[:8])
+        return f"내 투자 계획 저장 ({parts}). 저장하면 다음 점검부터 이 기준으로 판단"
     raise ValueError(kind)
 
 

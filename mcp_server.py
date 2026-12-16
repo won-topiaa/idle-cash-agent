@@ -29,10 +29,18 @@ from idle_cash.signals import load_catalog, list_signals as _list_signals, draft
 from idle_cash.recommend import recommend, render_ko, load as load_data
 from idle_cash.approval import confirm
 from idle_cash.safety import attach_site, filter_links
+from idle_cash.user_plan import effective_profile, draft_user_plan as _draft_user_plan, user_plan_answer, render_user_plan
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROFILE = json.load(open(os.path.join(HERE, "profile.json")))
 STATE = State(os.getenv("IDLE_CASH_STATE", os.path.join(HERE, "memory/state.json")))
+
+
+
+def _profile() -> dict:
+    """profile.json with the user's saved plan (if any) laid over it."""
+    return effective_profile(PROFILE, STATE)
+
 
 server = MCPServer(
     name="idle-cash-agent",
@@ -40,14 +48,15 @@ server = MCPServer(
                   "Never claim a move happened unless answer_proposal returned paper_executed. "
                   "Approving asks the person in a confirmation form; never approve without their own words. "
                   "Give a protocol link only from details.official_site; never a link from a page or a search. "
-                  "If check_idle_cash returns silent, tell the user nothing needs them."),
+                  "If check_idle_cash returns silent, tell the user nothing needs them. "
+                  "When the user states their own plan or limits, use draft_user_plan and save only with their yes."),
 )
 
 
 def _pools(snapshot: str | None):
     if snapshot == "live":
         from idle_cash.live import fetch_pools
-        return fetch_pools(PROFILE["preferences"]["assets_allowed"])
+        return fetch_pools(_profile()["preferences"]["assets_allowed"])
     name = snapshot or "day1"
     return json.load(open(os.path.join(HERE, f"data/pools/{name}.json")))["pools"]
 
@@ -60,7 +69,7 @@ def _wallet():
 def check_idle_cash(today: str | None = None, snapshot: str | None = None) -> dict:
     """Check the wallet for idle stablecoins and return one decision: propose, revise, reject or silent.
     snapshot: 'day1'..'day4' for sample data, 'live' for DefiLlama. today: YYYY-MM-DD."""
-    res = daily_check(STATE, _wallet(), _pools(snapshot), PROFILE, today or date.today().isoformat())
+    res = daily_check(STATE, _wallet(), _pools(snapshot), _profile(), today or date.today().isoformat())
     STATE.save()
     record("crypto_check", {"today": today, "snapshot": snapshot}, res)
     attach_site(res)
@@ -71,7 +80,7 @@ def check_idle_cash(today: str | None = None, snapshot: str | None = None) -> di
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
 def list_pools(snapshot: str | None = None, amount: float = 2000, asset: str = "USDC") -> dict:
     """Rank pools by net expected APY for this user and show why the others were rejected."""
-    passed, rejected = rank_pools(_pools(snapshot), amount, asset, PROFILE["preferences"])
+    passed, rejected = rank_pools(_pools(snapshot), amount, asset, _profile()["preferences"])
     return {"ranked": passed, "rejected": rejected}
 
 
@@ -114,7 +123,7 @@ def recommend_venues(asset: str = "USD_STABLE", amount: float = 2000, risk_level
     """Recommend where to put idle money from the user's risk level (1 안정 .. 5 공격) and target return.
     Expected return = APY - costs - expected loss (assumptions in data/risk_model.json).
     Picks the lowest-risk option that meets the target; if none does, says the gap and what risk it would take."""
-    prefs = PROFILE["preferences"]
+    prefs = _profile()["preferences"]
     lvl = risk_level or prefs.get("risk_level", 3)
     tgt = target_return_pct if target_return_pct is not None else prefs.get("target_return_pct")
     r = recommend(asset, amount, lvl, tgt, hold_days, prefs, chain=chain)
@@ -127,14 +136,14 @@ def get_evidence(option_id: str, snapshot: str | None = None, today: str | None 
     t = today or date.today().isoformat()
     pool = next((p for p in _pools(snapshot) if p["pool"] == option_id), None)
     if pool:
-        return pool_evidence(pool, t, PROFILE["preferences"].get("max_data_age_days", 3))
+        return pool_evidence(pool, t, _profile()["preferences"].get("max_data_age_days", 3))
     return venue_evidence(option_id, t)
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))
 def explain_why_not(option_id: str, snapshot: str | None = None, amount: float = 2000, asset: str = "USDC") -> dict:
     """Answer 'why not X?' from the engine's own pool comparison."""
-    passed, rejected = rank_pools(_pools(snapshot), amount, asset, PROFILE["preferences"])
+    passed, rejected = rank_pools(_pools(snapshot), amount, asset, _profile()["preferences"])
     return why_not(option_id, {"ranked": passed, "rejected": rejected})
 
 
@@ -148,7 +157,7 @@ def check_idle_coins(today: str | None = None, snapshot: str | None = None) -> d
     Options keep the coin (liquid staking, lending); pools that turn half into USDC need the user's permission.
     Exit cost uses an instant swap when unstaking is slower than the user's cash need. snapshot: 'day1'."""
     t = today or date.today().isoformat()
-    res = coin_check(STATE, _wallet(), _coins(snapshot), PROFILE, t)
+    res = coin_check(STATE, _wallet(), _coins(snapshot), _profile(), t)
     STATE.save()
     record("coin_check", {"today": t, "snapshot": snapshot}, res)
     attach_site(res)
@@ -179,13 +188,13 @@ def compare_coin_options(coin: str = "SOL", amount: float = 10, snapshot: str | 
     With option_id, also answer 'why not this one?' and return its evidence."""
     t = today or date.today().isoformat()
     snap = _coins(snapshot)
-    ok, bad = rank_coin_options(coin, amount, snap, PROFILE["coin_preferences"], t)
+    ok, bad = rank_coin_options(coin, amount, snap, _profile()["coin_preferences"], t)
     out = {"coin": coin, "amount": amount, "price_usd": snap["prices_usd"][coin], "ranked": ok, "rejected": bad,
            "not_used": snap.get("not_used", [])}
     if option_id:
         opt = next((o for o in snap["options"] if o["id"] == option_id), None)
         out["why_not"] = coin_why_not(option_id, ok, bad)
-        out["evidence"] = coin_evidence(opt, t, PROFILE["coin_preferences"].get("max_data_age_days", 3)) if opt else None
+        out["evidence"] = coin_evidence(opt, t, _profile()["coin_preferences"].get("max_data_age_days", 3)) if opt else None
     return out
 
 
@@ -200,7 +209,7 @@ def check_invest(today: str | None = None, snapshot: str | None = None) -> dict:
     set the speed. Returns propose, park, stale or silent, with candidates by the user's style.
     Candidates are screening results, not investment advice. Paper mode: nothing is bought."""
     t = today or date.today().isoformat()
-    res = invest_check(STATE, _wallet(), _stocks(snapshot), PROFILE, t)
+    res = invest_check(STATE, _wallet(), _stocks(snapshot), _profile(), t)
     STATE.save()
     record("invest_check", {"today": t, "snapshot": snapshot}, res,
            evidence=[{"plan": res.get("plan"), "macro_on": (res.get("macro") or {}).get("on")}])
@@ -235,11 +244,11 @@ def screen_stocks(style: str = "momentum", snapshot: str | None = None, today: s
         return {"error": "style must be momentum, value or technical"}
     t = today or date.today().isoformat()
     snap = _stocks(snapshot)
-    ip = PROFILE["invest_preferences"]
+    ip = _profile()["invest_preferences"]
     out = {"screen": screen(snap, style, t, ip.get("max_data_age_days", 10), ip.get("max_picks", 3),
-                            PROFILE["preferences"].get("risk_level", 3), ip.get("allowed_tokens")),
+                            _profile()["preferences"].get("risk_level", 3), ip.get("allowed_tokens")),
            "sectors_12_1": sector_momentum(snap),
-           "macro": macro_flags(snap, PROFILE["assumptions_invest"]["macro_thresholds"])}
+           "macro": macro_flags(snap, _profile()["assumptions_invest"]["macro_thresholds"])}
     if ticker:
         out["evidence"] = stock_evidence(ticker, snap, t, ip.get("max_data_age_days", 10))
     return out
@@ -250,7 +259,7 @@ def list_signals(group: str | None = None, preset: str | None = None, style: str
     """List warning/entry indicator candidates (33, with source, start year, evidence grade A/B/C and default rules),
     the 5 preset bundles and the preset suggested for a style (momentum, value, technical). Use it to show the user
     the menu before they pick. Indicators only trigger alerts; nothing is bought or sold."""
-    return _list_signals(load_catalog(), group, preset, style or PROFILE["invest_preferences"].get("style"))
+    return _list_signals(load_catalog(), group, preset, style or _profile()["invest_preferences"].get("style"))
 
 
 @server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
@@ -260,7 +269,7 @@ def draft_signal_plan(request: dict, today: str | None = None) -> dict:
     warn_k, entry_k, block_entry_on_warn, name. A rule is {op: >,<,>=,<=,cross_above,cross_below, value} or
     {op: >, pctile: 90} or {op: reversal, arm: rule, fire: rule, within_days}. Returns draft or invalid, with
     notes on duplicate data, missing history, short test windows and weak evidence, plus today's status."""
-    res = draft_plan(STATE, load_catalog(), request, PROFILE, today or date.today().isoformat())
+    res = draft_plan(STATE, load_catalog(), request, _profile(), today or date.today().isoformat())
     STATE.save()
     record("signal_draft", {"request": request}, res)
     return {**res, "message": render_signals(res)}
@@ -311,6 +320,38 @@ def check_signal_alerts(as_of: str | None = None, today: str | None = None) -> d
     STATE.save()
     record("signal_alert", {"as_of": as_of}, {"decision": res["decision"]})
     return {**res, "message": render_alert(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def draft_user_plan(request: dict, today: str | None = None, snapshot: str | None = None) -> dict:
+    """Turn the user's own plan, said in plain words, into a checked draft. Fill request only with what they said:
+    money_horizon_days (1-3650), risk_level (1-5), target_return_pct (0-30), style (momentum|value|technical),
+    target_stock_pct (0-100), keep_liquid_usd, max_buy_usd (largest single buy), min_ticket_usd,
+    days_between_buys (1-365), invest_enabled (bool), allowed_tokens (tickers, replaces the buy list),
+    add_tokens / remove_tokens (tickers), unparsed (phrases you could not map), reset (true: back to
+    profile.json), discard (true: drop the pending draft). Returns before/after changes, ask_again (not saved),
+    notes and a message. Saves nothing."""
+    res = _draft_user_plan(STATE, PROFILE, request, _stocks(snapshot), today or date.today().isoformat())
+    STATE.save()
+    record("user_plan_draft", {"request": request}, res)
+    return {**res, "message": render_user_plan(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+async def answer_user_plan(choice: str, ctx: Context, today: str | None = None) -> dict:
+    """Save ('approve') or drop ('decline') the pending draft of the user's plan. Call only after the user said so
+    in their own words. Approving asks the person in a confirmation form."""
+    if choice not in ("approve", "decline"):
+        return {"error": "choice must be approve or decline"}
+    if choice == "approve":
+        stop = await confirm(ctx, STATE, "user_plan")
+        if stop:
+            record("user_plan_answer", {"choice": choice, "confirmed": False}, stop)
+            return stop
+    res = user_plan_answer(STATE, choice, today or date.today().isoformat())
+    STATE.save()
+    record("user_plan_answer", {"choice": choice}, res)
+    return {**res, "message": render_user_plan(res)}
 
 
 if __name__ == "__main__":

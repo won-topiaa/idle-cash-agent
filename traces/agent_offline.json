@@ -334,11 +334,65 @@
           "agent_says": "알겠어, 저장 안 했어. 전에 저장한 기준 그대로 쓸게."
         }
       ]
+    },
+    {
+      "input": "2년은 안 쓸 돈이고 위험은 중간, S&P500이랑 애플·엔비디아·코카콜라만, 한 번에 100달러 넘게는 사지 마",
+      "steps": [
+        {
+          "call": "draft_user_plan",
+          "args": {
+            "request": {
+              "money_horizon_days": 730,
+              "risk_level": 3,
+              "allowed_tokens": [
+                "SPY",
+                "AAPL",
+                "NVDA",
+                "KO"
+              ],
+              "max_buy_usd": 100
+            },
+            "today": "2026-12-13"
+          }
+        },
+        {
+          "result_of": "draft_user_plan",
+          "decision": "draft",
+          "content": "{\"decision\": \"draft\", \"changes\": [{\"field\": \"max_buy_usd\", \"label\": \"한 번에 살 최대 금액($)\", \"before\": null, \"after\": 100.0}, {\"field\": \"allowed_tokens\", \"label\": \"매수 가능 목록\", \"before\": [\"SPYx\", \"AAPLx\", \"MSFTx\", \"NVDAx\", \"AVGOx\", \"GOOGLx\", \"METAx"
+        },
+        {
+          "call": "save_user_plan",
+          "args": {
+            "today": "2026-12-13"
+          }
+        }
+      ],
+      "stopped_for_approval": [
+        {
+          "tool": "save_user_plan",
+          "args": {
+            "today": "2026-12-13"
+          }
+        }
+      ]
+    },
+    {
+      "input": "resume: {\"decisions\": [{\"type\": \"approve\"}]}",
+      "steps": [
+        {
+          "result_of": "save_user_plan",
+          "decision": "saved",
+          "content": "{\"decision\": \"saved\", \"changes\": [{\"field\": \"max_buy_usd\", \"label\": \"한 번에 살 최대 금액($)\", \"before\": null, \"after\": 100.0}, {\"field\": \"allowed_tokens\", \"label\": \"매수 가능 목록\", \"before\": [\"SPYx\", \"AAPLx\", \"MSFTx\", \"NVDAx\", \"AVGOx\", \"GOOGLx\", \"METAx"
+        },
+        {
+          "agent_says": "네 계획 저장했어. 다음 점검부터 이 기준으로 볼게."
+        }
+      ]
     }
   ],
   "decision_log": [
     {
-      "at": "2026-12-15T09:23:00+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "crypto_check",
       "inputs": {
         "today": "2026-12-10",
@@ -350,7 +404,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-15T09:23:00+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "crypto_answer",
       "inputs": {
         "choice": "approve",
@@ -362,7 +416,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-15T09:23:00+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "coin_check",
       "inputs": {
         "today": "2026-12-12"
@@ -381,7 +435,7 @@
       ]
     },
     {
-      "at": "2026-12-15T09:23:00+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "coin_answer",
       "inputs": {
         "choice": "approve",
@@ -393,7 +447,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-15T09:23:00+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "invest_check",
       "inputs": {
         "today": "2026-12-13"
@@ -436,7 +490,7 @@
       ]
     },
     {
-      "at": "2026-12-15T09:23:01+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "invest_answer",
       "inputs": {
         "choice": "approve",
@@ -448,7 +502,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-15T09:23:01+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "signal_draft",
       "inputs": {
         "request": {
@@ -475,7 +529,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-15T09:23:01+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "signal_answer",
       "inputs": {
         "choice": "approve"
@@ -486,7 +540,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-15T09:23:01+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "signal_backtest",
       "inputs": {
         "which": "saved"
@@ -497,7 +551,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-15T09:23:01+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "signal_alert",
       "inputs": {
         "as_of": "2007-11-30"
@@ -508,7 +562,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-15T09:23:01+00:00",
+      "at": "2026-12-16T05:17:35+00:00",
       "event": "signal_draft",
       "inputs": {
         "request": {
@@ -524,6 +578,38 @@
         }
       },
       "decision": "draft",
+      "pick": null,
+      "reason": null,
+      "evidence": []
+    },
+    {
+      "at": "2026-12-16T05:17:35+00:00",
+      "event": "user_plan_draft",
+      "inputs": {
+        "request": {
+          "money_horizon_days": 730,
+          "risk_level": 3,
+          "allowed_tokens": [
+            "SPY",
+            "AAPL",
+            "NVDA",
+            "KO"
+          ],
+          "max_buy_usd": 100
+        }
+      },
+      "decision": "draft",
+      "pick": null,
+      "reason": null,
+      "evidence": []
+    },
+    {
+      "at": "2026-12-16T05:17:35+00:00",
+      "event": "user_plan_answer",
+      "inputs": {
+        "choice": "approve"
+      },
+      "decision": "saved",
       "pick": null,
       "reason": null,
       "evidence": []
