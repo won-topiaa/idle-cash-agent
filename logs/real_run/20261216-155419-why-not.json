@@ -1,0 +1,51 @@
+{
+ "kind": "real_llm_run",
+ "ran_at": "2026-12-16T15:54:19",
+ "today": "2026-12-12",
+ "snapshot": "day1",
+ "fresh_state": true,
+ "model": "default",
+ "langsmith_project": "idle-cash-agent",
+ "langgraph_thread": "6415447a-3035-4826-b5ae-119d1191901d",
+ "user_message": "(오늘 날짜: 2026-12-12) 왜 Ethena는 아니야?",
+ "turns": [
+  {
+   "user": "(오늘 날짜: 2026-12-12) 왜 Ethena는 아니야?",
+   "approvals": [],
+   "final_answer": "Ethena(sUSDe)는 엔진 비교에서 제외됐습니다. 이유는 두 가지입니다.\n\n- **허용 자산이 아닙니다.** 설정에서 허용한 자산은 USDC와 USDT뿐인데, sUSDe는 거기에 없습니다.\n- **풀 규모를 확인하지 못했습니다.** 기준은 TVL $50M 이상인데, Ethena는 TVL이 확인되지 않았습니다.\n\n표면 금리는 5.27%로 가장 높았습니다. 다만 비용을 빼기 전 수치이고, 출처 날짜가 없어서 날짜는 붙이지 못했습니다. 공식 링크도 확인된 게 없어서 드리지 못합니다.\n\n비교에 남은 풀의 순 APY는 2026-12-11 기준입니다.\n- Jupiter Lend: 3.22%\n- Aave v3: 2.73%"
+  }
+ ],
+ "approvals": [],
+ "tool_calls": [
+  "task"
+ ],
+ "final_answer": "Ethena(sUSDe)는 엔진 비교에서 제외됐습니다. 이유는 두 가지입니다.\n\n- **허용 자산이 아닙니다.** 설정에서 허용한 자산은 USDC와 USDT뿐인데, sUSDe는 거기에 없습니다.\n- **풀 규모를 확인하지 못했습니다.** 기준은 TVL $50M 이상인데, Ethena는 TVL이 확인되지 않았습니다.\n\n표면 금리는 5.27%로 가장 높았습니다. 다만 비용을 빼기 전 수치이고, 출처 날짜가 없어서 날짜는 붙이지 못했습니다. 공식 링크도 확인된 게 없어서 드리지 못합니다.\n\n비교에 남은 풀의 순 APY는 2026-12-11 기준입니다.\n- Jupiter Lend: 3.22%\n- Aave v3: 2.73%",
+ "messages": [
+  {
+   "type": "human",
+   "content": "(오늘 날짜: 2026-12-12) 왜 Ethena는 아니야?"
+  },
+  {
+   "type": "ai",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "task",
+     "args": {
+      "subagent_type": "why-not-explainer",
+      "description": "사용자가 \"왜 Ethena는 아니야?\"라고 물었습니다 (오늘 날짜: 2026-12-12). 스테이블코인 풀/옵션 중 Ethena(예: sUSDe 등)가 엔진의 비교에서 왜 선택되지 않았는지, 엔진의 자체 비교 결과에 근거해 설명해 주세요. 숫자는 도구 결과에서만 인용하고, 금리에는 출처 날짜를 붙이고, 추정/오래된 숫자는 그렇게 표시하세요. 공식 링크는 결과의 official_site에 있을 때만 포함하세요. 반환 형식: 짧은 한국어 설명(핵심 이유 2~4개, 관련 숫자와 날짜, 경고 사항)."
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "content": "Ethena(sUSDe)는 엔진 비교에서 제외됐습니다. 이유는 두 가지입니다.\n- **허용 자산이 아님:** 사용자 설정에서 허용한 자산은 USDC와 USDT뿐인데, sUSDe는 여기에 없습니다.\n- **풀 규모 확인 안 됨:** 기준은 TVL $50M 이상인데, Ethena는 TVL이 확인되지 않았습니다.\n\n표면 금리는 5.27%로 가장 높았지만, 이 값은 순수익(net) 계산 전 headline 수치입니다. 이 결과에는 금리 출처 날짜와 official_site 링크가 없어서 날짜는 붙이지 못했고 링크도 넣지 않았습니다.\n\n비교에 남은 풀의 순 APY는 2026-12-11 기준입니다.\n- Jupiter Lend: 3.22%\n- Aave v3: 2.73%",
+   "tool": "task"
+  },
+  {
+   "type": "ai",
+   "content": "Ethena(sUSDe)는 엔진 비교에서 제외됐습니다. 이유는 두 가지입니다.\n\n- **허용 자산이 아닙니다.** 설정에서 허용한 자산은 USDC와 USDT뿐인데, sUSDe는 거기에 없습니다.\n- **풀 규모를 확인하지 못했습니다.** 기준은 TVL $50M 이상인데, Ethena는 TVL이 확인되지 않았습니다.\n\n표면 금리는 5.27%로 가장 높았습니다. 다만 비용을 빼기 전 수치이고, 출처 날짜가 없어서 날짜는 붙이지 못했습니다. 공식 링크도 확인된 게 없어서 드리지 못합니다.\n\n비교에 남은 풀의 순 APY는 2026-12-11 기준입니다.\n- Jupiter Lend: 3.22%\n- Aave v3: 2.73%"
+  }
+ ]
+}

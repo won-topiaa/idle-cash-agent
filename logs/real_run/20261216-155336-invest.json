@@ -1,0 +1,112 @@
+{
+ "kind": "real_llm_run",
+ "ran_at": "2026-12-16T15:53:36",
+ "today": "2026-12-13",
+ "snapshot": "day1",
+ "fresh_state": true,
+ "model": "default",
+ "langsmith_project": "idle-cash-agent",
+ "langgraph_thread": "0adecf71-717e-4b9d-a5f5-ecc185e72df6",
+ "user_message": "(오늘 날짜: 2026-12-13) 남는 스테이블코인으로 토큰화 주식 살지 점검해줘",
+ "turns": [
+  {
+   "user": "(오늘 날짜: 2026-12-13) 남는 스테이블코인으로 토큰화 주식 살지 점검해줘",
+   "approvals": [
+    {
+     "tool": "propose_stock_plan",
+     "asked": "{\"summary\": \"이 돈은 730일 동안 안 쓴다고 했고, 목표 주식 비중 40%까지 $920가 비어 있어. 시장 경고 신호가 2개(SPY 705.29 vs 200일선 733.24, 2026-12-11 / VIX 26.23 기준 25, 2026-12-10)라서 이번엔 차이의 절반인 $460만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 $1,840는 계속 이자 받는 데 둘게. 모멘텀·상대강도 기준 후보: SPYx $230, MRKx $77, LLYx $77, KOx $77.\\n\\n시장 전망(도구 수치 기준):\\n- 12-1 모멘텀 강한 섹터는 Energy, Healthcare, Consumer Defensive 순이야. 다만 후보 중 MRKx·LLYx 둘이 Healthcare라 한 섹터에 몰려 있고, 상위 3개 섹터 모두 최근 한 달 수익률은 마이너스야.\\n- SPY가 200일선 위로 돌아오고 VIX가 25 아래로 내려가면 경고가 꺼져 차이 전체를 메우게 돼. 후보가 200일선 아래로 내려가거나 섹터 순위가 바뀌면 종목이 바뀔 수 있어.\\n- 가격 자료가 오래된 NFLX, HD, WMT, UNH, XOM, GE, RTX는 제외됐고, COST는 xStocks 목록에 없어.\\n\\n네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함. (모의 매수)\", \"today\": \"2026-12-13\"}",
+     "human": "approve"
+    }
+   ],
+   "final_answer": "모의 매수로 기록했어. 실제 거래는 없어.\n\n- 매수 내역: SPYx $230, MRKx $76.67, LLYx $76.67, KOx $76.67 (총 $460)\n- 나머지 $1,840는 계속 이자를 받는 쪽에 둬.\n- 저장된 신호 기준이 없어서 경고·진입 알림은 확인하지 못했어. 원하면 지표를 골라서 정할 수 있어."
+  }
+ ],
+ "approvals": [
+  {
+   "tool": "propose_stock_plan",
+   "asked": "{\"summary\": \"이 돈은 730일 동안 안 쓴다고 했고, 목표 주식 비중 40%까지 $920가 비어 있어. 시장 경고 신호가 2개(SPY 705.29 vs 200일선 733.24, 2026-12-11 / VIX 26.23 기준 25, 2026-12-10)라서 이번엔 차이의 절반인 $460만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 $1,840는 계속 이자 받는 데 둘게. 모멘텀·상대강도 기준 후보: SPYx $230, MRKx $77, LLYx $77, KOx $77.\\n\\n시장 전망(도구 수치 기준):\\n- 12-1 모멘텀 강한 섹터는 Energy, Healthcare, Consumer Defensive 순이야. 다만 후보 중 MRKx·LLYx 둘이 Healthcare라 한 섹터에 몰려 있고, 상위 3개 섹터 모두 최근 한 달 수익률은 마이너스야.\\n- SPY가 200일선 위로 돌아오고 VIX가 25 아래로 내려가면 경고가 꺼져 차이 전체를 메우게 돼. 후보가 200일선 아래로 내려가거나 섹터 순위가 바뀌면 종목이 바뀔 수 있어.\\n- 가격 자료가 오래된 NFLX, HD, WMT, UNH, XOM, GE, RTX는 제외됐고, COST는 xStocks 목록에 없어.\\n\\n네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함. (모의 매수)\", \"today\": \"2026-12-13\"}",
+   "human": "approve"
+  }
+ ],
+ "tool_calls": [
+  "run_invest_check",
+  "check_signal_alerts",
+  "task",
+  "propose_stock_plan"
+ ],
+ "final_answer": "모의 매수로 기록했어. 실제 거래는 없어.\n\n- 매수 내역: SPYx $230, MRKx $76.67, LLYx $76.67, KOx $76.67 (총 $460)\n- 나머지 $1,840는 계속 이자를 받는 쪽에 둬.\n- 저장된 신호 기준이 없어서 경고·진입 알림은 확인하지 못했어. 원하면 지표를 골라서 정할 수 있어.",
+ "messages": [
+  {
+   "type": "human",
+   "content": "(오늘 날짜: 2026-12-13) 남는 스테이블코인으로 토큰화 주식 살지 점검해줘"
+  },
+  {
+   "type": "ai",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "run_invest_check",
+     "args": {
+      "today": "2026-12-13"
+     }
+    },
+    {
+     "name": "check_signal_alerts",
+     "args": {
+      "today": "2026-12-13"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "content": "{\"decision\": \"propose\", \"mode\": \"paper\", \"cash_usd\": 2300.0, \"reserve_usd\": 300, \"stocks_usd\": 0, \"target_stock_pct\": 40, \"money_horizon_days\": 730, \"min_hold_days\": 365, \"gap_usd\": 920.0, \"amount_usd\": 460.0, \"left_parked_usd\": 1840.0, \"max_buy_usd\": null, \"uncapped_usd\": null, \"macro\": {\"flags\": {\"trend\": {\"on\": true, \"value\": \"SPY 705.29 vs 200일선 733.24\", \"as_of\": \"2026-12-11\"}, \"vix\": {\"on\": true, \"value\": \"VIX 26.23 (기준 25)\", \"as_of\": \"2026-12-10\"}, \"credit\": {\"on\": false, \"value\": \"HY 가산금리 3.76% (기준 5.0%)\", \"as_of\": \"2026-12-10\"}, \"curve\": {\"on\": false, \"value\": \"10년-2년 0.14%p (기준 0.0%p 미만이면 경고)\", \"as_of\": \"2026-12-11\"}, \"liquidity\": {\"on\": false, \"value\": \"연준 자산 4주 변화 -0.23% (기준 -0.5%)\", \"as_of\": \"2026-12-09\"}}, \"on\": [\"trend\", \"vix\"], \"count\": 2, \"speed\": 0.5, \"speed_text\": \"차이의 절반\", \"cash_yield_context\": \"3개월 미국 국채 4.25% (2026-12-10)\"}, \"screen\": {\"style\": \"momentum\", \"style_ko\": \"모멘텀·상대강도\", \"picks\": [{\"ticker\": \"MRK\", \"token\": \"MRKx\", \"sector\": \"Healthcare\", \"score\": 37.67, \"why\": \"1년 41.35%로 SPY(3.68%)보다 37.67%p 강함, 200일선 위, 강한 섹터\"}, {\"ticker\": \"LLY\", \"token\": \"LLYx\", \"sector\": \"Healthcare\", \"score\": 34.1, \"why\": \"1년 37.78%로 SPY(3.68%)보다 34.1%p 강함, 200일선 위, 강한 섹터\"}, {\"ticker\": \"KO\", \"token\": \"KOx\", \"sector\": \"Consumer Defensive\", \"score\": 31.5, \"why\": \"1년 35.18%로 SPY(3.68%)보다 31.5%p 강함, 200일선 위, 강한 섹터\"}], \"core\": \"SPYx\", \"excluded\": [{\"ticker\": \"NFLX\", \"reason\": \"가격 자료가 23일 지남 (2026-11-20), 기준 10일\"}, {\"ticker\": \"HD\", \"reason\": \"가격 자료가 16일 지남 (2026-11-27), 기준 10일\"}, {\"ticker\": \"WMT\", \"reason\": \"가격 자료가 16일 지남 (2026-11-27), 기준 10일\"}, {\"ticker\": \"COST\", \"reason\": \"토큰화 주식(xStocks) 목록에 없어서 살 수 없음\"}, {\"ticker\": \"UNH\", \"reason\": \"가격 자료가 16일 지남 (2026-11-27), 기준 10일\"}, {\"ticker\": \"XOM\", \"reason\": \"가격 자료가 16일 지남 (2026-11-27), 기준 10일\"}, {\"ticker\": \"GE\", \"reason\": \"가격 자료가 23일 지남 (2026-11-20), 기준 10일\"}, {\"ticker\": \"RTX\", \"reason\": \"가격 자료가 23일 지남 (2026-11-20), 기준 10일\"}], \"skipped\": [{\"ticker\": \"MSFT\", \"reason\": \"가격이 200일 평균선 아래라 추세가 꺾임\"}, {\"ticker\": \"NVDA\", \"reason\": \"가격이 200일 평균선 아래라 추세가 꺾임\"}, {\"ticker\": \"AVGO\", \"reason\": \"가격이 200일 평균선 아래라 추세가 꺾임\"}, {\"ticker\": \"GOOGL\", \"reason\": \"가격이 200일 평균선 아래라 추세가 꺾임\"}, {\"ticker\": \"TSLA\", \"reason\": \"가격이 200일 평균선 아래라 추세가 꺾임\"}, {\"ticker\": \"JPM\", \"reason\": \"가격이 200일 평균선 아래라 추세가 꺾임\"}, {\"ticker\": \"BAC\", \"reason\": \"가격이 200일 평균선 아래라 추세가 꺾임\"}, {\"ticker\": \"CVX\", \"reason\": \"가격이 200일 평균선 아래라 추세가 꺾임\"}], \"meta\": {\"top_sectors\": [\"Energy\", \"Healthcare\", \"Consumer Defensive\"]}, \"universe_size\": 19, \"buy_list\": {\"set\": true, \"tokens\": [\"SPYx\", \"AAPLx\", \"MSFTx\", \"NVDAx\", \"AVGOx\", \"GOOGLx\", \"METAx\", \"NFLXx\", \"AMZNx\", \"TSLAx\", \"HDx\", \"WMTx\", \"COSTx\", \"KOx\", \"PGx\", \"LLYx\", \"JNJx\", \"ABBVx\", \"MRKx\", \"UNHx\", \"JPMx\", \"Vx\", \"MAx\", \"BACx\", \"XOMx\", \"CVXx\", \"GEx\", \"RTXx\"], \"spy_ok\": true, \"no_data\": []}, \"spy_age_days\": 2}, \"plan\": [{\"token\": \"SPYx\", \"amount_usd\": 230.0, \"why\": \"위험 3단계: 절반은 S&P 500 ETF\"}, {\"token\": \"MRKx\", \"amount_usd\": 76.67, \"why\": \"1년 41.35%로 SPY(3.68%)보다 37.67%p 강함, 200일선 위, 강한 섹터\", \"caution\": null}, {\"token\": \"LLYx\", \"amount_usd\": 76.67, \"why\": \"1년 37.78%로 SPY(3.68%)보다 34.1%p 강함, 200일선 위, 강한 섹터\", \"caution\": null}, {\"token\": \"KOx\", \"amount_usd\": 76.67, \"why\": \"1년 35.18%로 SPY(3.68%)보다 31.5%p 강함, 200일선 위, 강한 섹터\", \"caution\": null}], \"key\": \"invest:momentum:SPYx+MRKx+LLYx+KOx\", \"disclaimer\": \"네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함.\", \"official_site\": {\"name\": \"xStocks\", \"url\": \"https://xstocks.fi\", \"checked\": \"2026-12-13\", \"source\": \"backed.fi (xStocks 발행사) 안내\"}, \"draft_message\": \"이 돈은 730일 동안 안 쓴다고 했고, 목표 주식 비중 40%까지 $920가 비어 있어. 시장 경고 신호가 2개(SPY 705.29 vs 200일선 733.24, VIX 26.23 (기준 25))라서 이번엔 차이의 절반인 $460만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 $1,840는 계속 이자 받는 데 둘게. 네가 정한 매수 가능 목록 27종목 안에서만 골랐어. 모멘텀·상대강도 기준 후보: SPYx $230, MRKx $77, LLYx $77, KOx $77. 네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함. 모의 매수로 기록할까?\"}",
+   "tool": "run_invest_check"
+  },
+  {
+   "type": "tool",
+   "content": "{\"decision\": \"no_plan\", \"draft_message\": \"저장된 신호 기준이 없어. 먼저 경고·진입 지표를 골라서 저장해줘.\"}",
+   "tool": "check_signal_alerts"
+  },
+  {
+   "type": "ai",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "task",
+     "args": {
+      "subagent_type": "market-analyst",
+      "description": "2026-12-13 기준 토큰화 주식 계획의 짧은 전망을 데이터만으로 써줘 (한국어, 2-3줄). 계획: SPYx $230, MRKx $76.67, LLYx $76.67, KOx $76.67 (모멘텀 스타일, 총 $460, 나머지 $1,840는 이자 유지). 시장 상태: SPY 705.29 vs 200일선 733.24 (경고 on, 2026-12-11), VIX 26.23 기준 25 (경고 on, 2026-12-10), HY 가산금리 3.76% (off), 장단기 금리차 0.14%p (off), 연준 자산 4주 -0.23% (off). 강한 섹터: Energy, Healthcare, Consumer Defensive. 200일선 아래로 제외된 종목: MSFT, NVDA, AVGO, GOOGL, TSLA, JPM, BAC, CVX. 3개월 미국 국채 4.25%. 후보별 위험과 계획이 바뀔 조건을 포함. 가격 예측은 하지 말 것. 도구로 필요시 screen_stocks 사용."
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "content": "**시장 상태:** 2026-12-13 기준 경고 2개가 켜져 있습니다. 추세 경고는 SPY 705.29가 200일선 733.24 아래라서 켜졌고(2026-12-11), 변동성 경고는 VIX 26.23이 기준 25를 넘어서 켜졌습니다(2026-12-10). HY 가산금리 3.76%, 장단기 금리차 0.14%p, 연준 자산 4주 -0.23%는 꺼져 있습니다. 켜진 경고는 매수를 멈추지 않고 목표와의 차이를 절반씩만 메우게 합니다. 그래서 주식 $460만 사고, 나머지 $1,840는 3개월 국채 4.25%(2026-12-10)를 참고한 이자 상품에 둡니다.\n\n**섹터와 후보 위험:** 12-1 모멘텀은 Energy(32.96%), Healthcare(16.85%), Consumer Defensive(16.21%) 순으로 강하고, Communication Services(-8.83%)와 Consumer Cyclical(-1.97%)이 가장 약합니다. 후보 MRKx, LLYx, KOx는 스크리닝 결과일 뿐입니다. 이 중 둘이 Healthcare라 한 섹터에 몰려 있고, 세 종목 모두 최근 1년 상대강도에 기댑니다. 상위 3개 섹터 모두 최근 한 달 수익률이 마이너스입니다. 이번 스크린에는 고베타나 가치 함정 경고가 따로 없었습니다. MSFT, NVDA, AVGO, GOOGL, TSLA, JPM, BAC, CVX는 200일선 아래라 빠졌습니다. NFLX, HD, WMT, UNH, XOM, GE, RTX는 가격 자료가 기준 10일보다 오래돼 빠졌고, COST는 토큰 목록에 없습니다. 가장 강한 Energy는 XOM의 자료가 오래됐고 CVX가 200일선 아래라 후보에 들지 못했습니다.\n\n**계획이 바뀔 조건:** SPY가 200일선 위로 돌아오고 VIX가 25 아래로 내려가면 두 경고가 꺼져 에이전트가 차이 전체를 메웁니다. 후보가 200일선 아래로 내려가거나 섹터 순위가 바뀌면 종목이 교체됩니다. 오래된 가격 자료가 갱신되면 제외됐던 종목이 다시 후보가 될 수 있습니다. 신용, 금리차, 연준 자산 경고 중 하나라도 켜지면 매수 속도가 더 느려질 수 있습니다.",
+   "tool": "task"
+  },
+  {
+   "type": "ai",
+   "content": "",
+   "tool_calls": [
+    {
+     "name": "propose_stock_plan",
+     "args": {
+      "summary": "이 돈은 730일 동안 안 쓴다고 했고, 목표 주식 비중 40%까지 $920가 비어 있어. 시장 경고 신호가 2개(SPY 705.29 vs 200일선 733.24, 2026-12-11 / VIX 26.23 기준 25, 2026-12-10)라서 이번엔 차이의 절반인 $460만 토큰화 주식으로 옮기는 걸 생각해볼 만해. 나머지 $1,840는 계속 이자 받는 데 둘게. 모멘텀·상대강도 기준 후보: SPYx $230, MRKx $77, LLYx $77, KOx $77.\n\n시장 전망(도구 수치 기준):\n- 12-1 모멘텀 강한 섹터는 Energy, Healthcare, Consumer Defensive 순이야. 다만 후보 중 MRKx·LLYx 둘이 Healthcare라 한 섹터에 몰려 있고, 상위 3개 섹터 모두 최근 한 달 수익률은 마이너스야.\n- SPY가 200일선 위로 돌아오고 VIX가 25 아래로 내려가면 경고가 꺼져 차이 전체를 메우게 돼. 후보가 200일선 아래로 내려가거나 섹터 순위가 바뀌면 종목이 바뀔 수 있어.\n- 가격 자료가 오래된 NFLX, HD, WMT, UNH, XOM, GE, RTX는 제외됐고, COST는 xStocks 목록에 없어.\n\n네 기준으로 거른 후보일 뿐 투자 권유가 아님. xStocks는 미국인·미국·영국에서 못 사고, 사는 곳 규정은 직접 확인해야 함. (모의 매수)",
+      "today": "2026-12-13"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "content": "{\"decision\": \"paper_executed\", \"mode\": \"paper\", \"plan\": [{\"token\": \"SPYx\", \"amount_usd\": 230.0, \"why\": \"위험 3단계: 절반은 S&P 500 ETF\"}, {\"token\": \"MRKx\", \"amount_usd\": 76.67, \"why\": \"1년 41.35%로 SPY(3.68%)보다 37.67%p 강함, 200일선 위, 강한 섹터\", \"caution\": null}, {\"token\": \"LLYx\", \"amount_usd\": 76.67, \"why\": \"1년 37.78%로 SPY(3.68%)보다 34.1%p 강함, 200일선 위, 강한 섹터\", \"caution\": null}, {\"token\": \"KOx\", \"amount_usd\": 76.67, \"why\": \"1년 35.18%로 SPY(3.68%)보다 31.5%p 강함, 200일선 위, 강한 섹터\", \"caution\": null}], \"amount_usd\": 460.0, \"note\": \"paper mode: no real transaction\"}",
+   "tool": "propose_stock_plan"
+  },
+  {
+   "type": "ai",
+   "content": "모의 매수로 기록했어. 실제 거래는 없어.\n\n- 매수 내역: SPYx $230, MRKx $76.67, LLYx $76.67, KOx $76.67 (총 $460)\n- 나머지 $1,840는 계속 이자를 받는 쪽에 둬.\n- 저장된 신호 기준이 없어서 경고·진입 알림은 확인하지 못했어. 원하면 지표를 골라서 정할 수 있어."
+  }
+ ]
+}
