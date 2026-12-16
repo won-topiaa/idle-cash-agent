@@ -92,7 +92,12 @@ def render_invest(r: dict) -> str | None:
         style = r["screen"].get("style_ko", "지수 ETF")
         bl = r["screen"].get("buy_list") or {}
         scope = ""
-        if bl.get("set"):
+        if r["screen"].get("style") == "portfolio":
+            scope = " 저장한 내 포트폴리오 비중대로 나눴어."
+            if r["screen"].get("dropped"):
+                scope += (" " + ", ".join(f"{x['token']}({x['reason']})" for x in r["screen"]["dropped"])
+                          + "는 빼고 남은 비중을 다시 100%로 맞췄어.")
+        elif bl.get("set"):
             n = len([t for t in bl["tokens"] if t != "SPYx"])
             scope = f" 네가 정한 매수 가능 목록 {n}종목 안에서만 골랐어."
             if bl.get("no_data"):

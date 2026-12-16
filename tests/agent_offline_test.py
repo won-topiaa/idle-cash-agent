@@ -68,6 +68,9 @@ script = iter([
                              "today": "2026-12-13"}, 21),
     call("save_user_plan", {"today": "2026-12-13"}, 22),
     AIMessage(content="네 계획 저장했어. 다음 점검부터 이 기준으로 볼게."),
+    # ninth turn: "my own ETF" with too little said: the agent asks before building
+    call("build_portfolio", {"request": {"sectors": ["Technology"]}, "today": "2026-12-13"}, 23),
+    AIMessage(content="짜기 전에 두 가지만 알려 줘. 과거에 가장 크게 떨어졌을 때 몇 %까지 버틸 수 있어? 제일 중요한 게 뭐야?"),
 ])
 agent = build_agent(model=Scripted(messages=script))
 cfg = {"configurable": {"thread_id": "offline"}}
@@ -156,6 +159,10 @@ last_tool = [m for m in out["messages"] if m.type == "tool"][-1]
 assert '"decision": "saved"' in last_tool.content, last_tool.content[:300]
 ip = _profile()["invest_preferences"]
 assert ip["max_buy_usd"] == 100 and ip["allowed_tokens"] == ["SPYx", "AAPLx", "NVDAx", "KOx"], ip
+out = agent.invoke({"messages": [{"role": "user", "content": "기술주 위주로 나만의 ETF 만들어 줘"}]}, cfg)
+assert not out.get("__interrupt__"), "building a portfolio saves nothing and needs no approval"
+pb = [m for m in out["messages"] if m.type == "tool" and m.name == "build_portfolio"][-1]
+assert '"decision": "need_info"' in pb.content and "버틸 수 있어" in pb.content, pb.content[:300]
 from idle_cash.state import State
 saved = State(os.environ["IDLE_CASH_AGENT_STATE"]).data["signals"]["plan"]
 vix = [i for i in saved["items"] if i["id"] == "vix"][0]
@@ -163,7 +170,7 @@ assert vix["warn"]["value"] == 30, vix  # still the plan the user approved earli
 rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
 assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer", "coin_check", "coin_answer",
                                       "invest_check", "invest_answer", "signal_draft", "signal_answer", "signal_backtest", "signal_alert", "signal_draft",
-                                      "user_plan_draft", "user_plan_answer"], rows
+                                      "user_plan_draft", "user_plan_answer", "portfolio_build"], rows
 assert rows[4]["decision"] == "propose" and rows[4]["evidence"][0]["macro_on"] == ["trend", "vix"], rows[4]
 assert rows[2]["decision"] == "propose" and rows[2]["pick"] == "jitosol" and rows[2]["evidence"], rows[2]
 assert rows[0]["decision"] == "propose" and rows[0]["pick"], rows[0]

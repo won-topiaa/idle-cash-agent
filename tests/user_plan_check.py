@@ -104,7 +104,7 @@ import mcp_server
 names = {t.name for t in asyncio.run(mcp_server.server.list_tools())}
 check("agent: save_user_plan waits for a human", agent.GATED.get("save_user_plan") is True
       and "draft_user_plan" not in agent.GATED)
-check("tool counts: agent 26, MCP 22", len(agent.TOOLS) == 26 and len(names) == 22
+check("tool counts: agent 27, MCP 23", len(agent.TOOLS) == 27 and len(names) == 23
       and {"draft_user_plan", "answer_user_plan"} <= names)
 check("profile.json file is never edited", hashlib.sha256(open(PROFILE_PATH, "rb").read()).hexdigest() == before_hash)
 

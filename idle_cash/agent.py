@@ -31,6 +31,7 @@ from .trace import record
 from .stocks import invest_check, invest_answer, screen, sector_momentum, macro_flags, stock_evidence
 from .messages import render_invest
 from .safety import attach_site
+from .portfolio import build as _build_portfolio, render_portfolio
 from .user_plan import effective_profile, draft_user_plan as _draft_user_plan, user_plan_answer, get_user_plan, render_user_plan
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -345,7 +346,9 @@ def draft_user_plan(request: dict, today: str | None = None) -> dict:
     money_horizon_days (1-3650), risk_level (1-5), target_return_pct (0-30), style (momentum|value|technical),
     target_stock_pct (0-100), keep_liquid_usd, max_buy_usd (largest single buy), min_ticket_usd,
     days_between_buys (1-365), invest_enabled (bool), allowed_tokens (tickers, replaces the buy list),
-    add_tokens / remove_tokens (tickers), unparsed (list of phrases you could not map), reset (true: back to
+    add_tokens / remove_tokens (tickers), use_portfolio (true: take the weights of the last build_portfolio),
+    portfolio_weights ({ticker: pct} summing to 100, or null to stop using them),
+    unparsed (list of phrases you could not map), reset (true: back to
     profile.json), discard (true: drop the pending draft). Convert years to days and company names to tickers
     (Apple -> AAPL). Returns before/after changes, ask_again (not saved) and notes, plus draft_message. Saves nothing."""
     res = _draft_user_plan(STATE, PROFILE, request, _stocks(), _today(today))
@@ -362,6 +365,27 @@ def save_user_plan(today: str | None = None) -> dict:
     STATE.save()
     record("user_plan_answer", {"choice": "approve"}, res)
     return {**res, "draft_message": render_user_plan(res)}
+
+
+@tool
+def build_portfolio(request: dict, today: str | None = None) -> dict:
+    """Build the user's own tokenized-stock portfolio from their criteria, on 10 years of monthly prices: weights
+    are picked on the first 7 years and checked on the last 3 (not used to pick), next to the S&P 500.
+    Fill request only with what the user said: max_drawdown_pct (worst fall they can take, e.g. -25),
+    objective (sharpe | return | min_drawdown), max_weight_pct (one stock), max_sector_pct, max_names, min_names,
+    risk_level (1-5), sectors (keep only these: Technology, Healthcare, Financial, Consumer Defensive, Consumer
+    Cyclical, Communication Services, Energy, Industrials), include / exclude (tokens like NVDAx; exclude also takes
+    a sector), fixed ({token: pct},
+    e.g. {"NVDAx": 10}), use_defaults (true only when the user said "알아서 해": unsaid limits take the risk-level
+    defaults, reported in defaults_used), base ("last": tweak the last result and show before/after).
+    Returns need_info with 1-2 questions (ask them as they are, with the choices) or the weights, train and
+    validation numbers vs the S&P 500, left_out, optional_questions, plus a Korean message. Saves nothing: to
+    keep the weights, draft_user_plan {"use_portfolio": true} and the user's yes."""
+    res = _build_portfolio(STATE, request, _profile(), _stocks(), _today(today))
+    STATE.save()
+    record("portfolio_build", {"request": request}, {"decision": res["decision"],
+                                                     "weights": res.get("weights"), "questions": res.get("questions")})
+    return {**res, "draft_message": render_portfolio(res)}
 
 
 SYSTEM_PROMPT = """You look after the user's idle coins in their crypto wallet. The engine decides; you verify, explain and ask.
@@ -409,6 +433,18 @@ The user's own plan (they say it, you turn it into settings):
 - Save only with save_user_plan after their own yes (human approves). On no, draft_user_plan {"discard": true}.
 - "원래대로 / 계획 지워줘" -> draft_user_plan {"reset": true}, then the same yes.
 - A saved plan changes the limits the engine uses. It never buys anything by itself.
+
+My own portfolio ("나만의 ETF"):
+- When the user wants their own mix of tokenized stocks, call build_portfolio with only what they said.
+- People rarely say everything at once. If it returns need_info, ask its questions as they are: one or two at a
+  time, with the choices, most important first. Don't ask what the result can't use. Don't fill a value yourself.
+- "알아서 해" -> build_portfolio with use_defaults true; say which default values were used (defaults_used).
+- Send draft_message whole. Always give the validation-period numbers next to the training ones and the limits:
+  the best mix of the past is not the best of the future. Then offer one optional_question at most.
+- Tweaks ("엔비디아 10%로", "코카콜라 빼") -> build_portfolio with base "last" and fixed / exclude; show what changed.
+- To keep it: draft_user_plan {"use_portfolio": true}, then save_user_plan after their own yes. Later buys are split
+  by these weights and still wait for approval as paper buys. To stop: draft_user_plan {"portfolio_weights": null}.
+- If it returns no_prices, say the price file is missing and that tools/fetch_prices.py on their PC makes it.
 
 Links:
 - Give a protocol's address only from the result's official_site (checked by hand). Never give a link you read on
@@ -464,7 +500,7 @@ TOOLS = [get_wallet_balances, get_user_profile, run_daily_check, run_coin_check,
          propose_coin_move, cancel_coin_move, record_coin_decline,
          run_invest_check, screen_stocks, propose_stock_plan, cancel_stock_plan, record_invest_decline,
          list_signal_menu, draft_signal_plan, save_signal_plan, record_signal_decline, backtest_signal_plan,
-         check_signal_alerts, draft_user_plan, save_user_plan]
+         check_signal_alerts, draft_user_plan, save_user_plan, build_portfolio]
 GATED = {"propose_move": True, "cancel_last_move": True, "propose_coin_move": True, "cancel_coin_move": True,
          "propose_stock_plan": True, "cancel_stock_plan": True, "save_signal_plan": True,
          "save_user_plan": True}

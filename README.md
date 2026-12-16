@@ -77,6 +77,15 @@ python tests/run_all.py   # 재생 80단계 + 테스트 4종을 한 번에, 끝�
 3. 사람이 승인해야 `save_user_plan`(MCP는 `answer_user_plan` + 확인창)이 저장한다. `profile.json`은 그대로 두고 계획은 에이전트 상태에 따로 저장한다. "원래대로"라고 하면 `reset` 초안을 만든다.
 4. 다음 점검부터 저장된 계획으로 판단한다. 계획은 기준만 바꿀 뿐 아무것도 사지 않는다. 점검: `tests/user_plan_check.py`.
 
+## 나만의 토큰화 주식 ETF (idle_cash/portfolio.py)
+"기술주 위주로, 한 종목 30% 넘지 않게, 크게 떨어져도 -25% 안쪽"처럼 말하면 그 기준에 맞는 구성을 과거 가격으로 찾는다.
+1. 처음부터 다 말하기는 어렵다. 빠진 기준이 있으면 `build_portfolio`가 짜기 전에 가장 중요한 것부터 한두 개씩, 보기를 붙여 묻는다(버틸 수 있는 최대 하락, 목표). "알아서 해"라고 하면 위험 단계 기본값(`profile.json`의 `assumptions_invest.portfolio`)을 쓰고 어떤 값을 썼는지 말한다.
+2. 기준: 후보(매수 가능 목록 안, 업종 지정, 넣기·빼기), 한 종목·한 업종 최대 비중, 종목 수, 최대 하락 한도, 목표(위험 대비 수익 최대, 수익 최대, 하락 최소).
+3. 10년 월말 가격 중 앞 7년으로 비중을 고르고, 고를 때 안 본 뒤 3년으로 검증한다. 두 기간 모두 S&P 500과 나란히 수익률, 변동성, 최대 하락, 샤프를 보여 준다. 매달 비중 맞추기, 비용·세금 0, 무위험 수익률 0 가정. 같은 자료와 기준이면 항상 같은 답(시드 고정 무작위 탐색 + 1%p씩 옮기는 국소 탐색, numpy 없이 순수 파이썬).
+4. 세부 조정: "엔비디아 10%로", "코카콜라 빼"는 지난 결과에서 종목은 그대로 두고 비중만 다시 맞추고, 전후를 보여 준다.
+5. 저장은 내 계획과 같은 길: `draft_user_plan {"use_portfolio": true}` → 사람 승인 → 다음 매수부터 이 비중대로 나눈다(여전히 승인 후 모의 매수). 목록에서 빠진 종목은 빼고 나머지를 100%로 다시 맞춘다.
+6. 가격 자료: `python tools/fetch_prices.py`를 내 PC에서 돌려 `data/prices/monthly.csv`를 만든다(yfinance가 있으면 배당 포함 수정주가, 없으면 Stooq, 또는 `--from-dir`로 직접 받은 CSV). 자료가 없으면 이 방법을 안내하고 계산하지 않는다. 점검: `tests/portfolio_check.py`(테스트용으로 만든 가짜 가격 사용).
+
 ## 이자 받기 vs 토큰화 주식 (idle_cash/stocks.py, data/stocks/day1.json)
 판단 순서. 매크로는 마지막이고, 방향이 아니라 속도만 정한다.
 1. **기간**: 사용자가 이 돈을 `money_horizon_days` 동안 안 쓴다고 했는데 그게 `min_hold_days`(기본 365일)보다 짧으면 계속 이자 받기(park).
@@ -129,8 +138,8 @@ xStocks는 미국인·미국·영국에서 살 수 없고 지역 제한이 있�
 - `idle_cash/signals.py` 신호 기준 고르기: 지표 목록, 초안(draft), 저장(승인 후)·거절, 잘못된 기준은 이유와 함께 거부(invalid).
 - `idle_cash/backtest.py` 신호 백테스트: 발표 지연 반영, 학습·검증 분리, 개수 조합 비교, 지표 하나씩 성적.
 - `idle_cash/alerts.py` 신호 알림: warn / entry / warn_off / silent / no_plan / no_data. 비슷했던 과거 3번과 과거 같은 알림 성적.
-- `idle_cash/agent.py` LangChain Deep Agents: 메인 에이전트 + 서브에이전트 3개(evidence-checker, why-not-explainer, market-analyst). 도구 26개 중 8개(`propose_move`, `cancel_last_move`, `propose_coin_move`, `cancel_coin_move`, `propose_stock_plan`, `cancel_stock_plan`, `save_signal_plan`, `save_user_plan`)는 `interrupt_on`으로 사람 승인 필수.
-- `mcp_server.py` MCP 도구 22개: `check_idle_cash`, `list_pools`, `get_status`, `answer_proposal`, `list_venues`, `recommend_venues`, `get_evidence`, `explain_why_not`, `check_idle_coins`, `answer_coin_proposal`, `compare_coin_options`, `check_invest`, `answer_invest_proposal`, `screen_stocks`, `list_signals`, `draft_signal_plan`, `answer_signal_plan`, `get_signal_plan`, `backtest_signal_plan`, `check_signal_alerts`, `draft_user_plan`, `answer_user_plan`.
+- `idle_cash/agent.py` LangChain Deep Agents: 메인 에이전트 + 서브에이전트 3개(evidence-checker, why-not-explainer, market-analyst). 도구 27개 중 8개(`propose_move`, `cancel_last_move`, `propose_coin_move`, `cancel_coin_move`, `propose_stock_plan`, `cancel_stock_plan`, `save_signal_plan`, `save_user_plan`)는 `interrupt_on`으로 사람 승인 필수.
+- `mcp_server.py` MCP 도구 23개: `check_idle_cash`, `list_pools`, `get_status`, `answer_proposal`, `list_venues`, `recommend_venues`, `get_evidence`, `explain_why_not`, `check_idle_coins`, `answer_coin_proposal`, `compare_coin_options`, `check_invest`, `answer_invest_proposal`, `screen_stocks`, `list_signals`, `draft_signal_plan`, `answer_signal_plan`, `get_signal_plan`, `backtest_signal_plan`, `check_signal_alerts`, `draft_user_plan`, `answer_user_plan`, `build_portfolio`.
 - `idle_cash/wallet_reader.py` 공개 주소로 잔액만 읽는다(솔라나 RPC, 이더리움 RPC). 개인키·복구 문구는 받지도 쓰지도 않고, 서명·전송 기능이 없다.
 - `idle_cash/live.py` DefiLlama 무료 yields API에서 실시간 풀 데이터 읽기(본인 컴퓨터에서 실행).
 - `data/pools/` 풀 스냅샷. day1~day3은 출처와 날짜가 붙은 실제 수치, day4만 일부러 숫자 하나를 바꾼 가정(what-if). 수수료·브리지 비용·페그는 가정값이고 파일에 그렇게 적어둠.

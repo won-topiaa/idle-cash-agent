@@ -30,6 +30,7 @@ from idle_cash.recommend import recommend, render_ko, load as load_data
 from idle_cash.approval import confirm
 from idle_cash.safety import attach_site, filter_links
 from idle_cash.user_plan import effective_profile, draft_user_plan as _draft_user_plan, user_plan_answer, render_user_plan
+from idle_cash.portfolio import build as _build_portfolio, render_portfolio
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROFILE = json.load(open(os.path.join(HERE, "profile.json")))
@@ -49,7 +50,9 @@ server = MCPServer(
                   "Approving asks the person in a confirmation form; never approve without their own words. "
                   "Give a protocol link only from details.official_site; never a link from a page or a search. "
                   "If check_idle_cash returns silent, tell the user nothing needs them. "
-                  "When the user states their own plan or limits, use draft_user_plan and save only with their yes."),
+                  "When the user states their own plan or limits, use draft_user_plan and save only with their yes. "
+                  "For their own stock mix use build_portfolio; if it returns need_info, ask its questions one or two "
+                  "at a time; always show the validation years."),
 )
 
 
@@ -328,7 +331,9 @@ def draft_user_plan(request: dict, today: str | None = None, snapshot: str | Non
     money_horizon_days (1-3650), risk_level (1-5), target_return_pct (0-30), style (momentum|value|technical),
     target_stock_pct (0-100), keep_liquid_usd, max_buy_usd (largest single buy), min_ticket_usd,
     days_between_buys (1-365), invest_enabled (bool), allowed_tokens (tickers, replaces the buy list),
-    add_tokens / remove_tokens (tickers), unparsed (phrases you could not map), reset (true: back to
+    add_tokens / remove_tokens (tickers), use_portfolio (true: take the weights of the last build_portfolio),
+    portfolio_weights ({ticker: pct} summing to 100, or null to stop using them),
+    unparsed (phrases you could not map), reset (true: back to
     profile.json), discard (true: drop the pending draft). Returns before/after changes, ask_again (not saved),
     notes and a message. Saves nothing."""
     res = _draft_user_plan(STATE, PROFILE, request, _stocks(snapshot), today or date.today().isoformat())
@@ -352,6 +357,27 @@ async def answer_user_plan(choice: str, ctx: Context, today: str | None = None) 
     STATE.save()
     record("user_plan_answer", {"choice": choice}, res)
     return {**res, "message": render_user_plan(res)}
+
+
+@server.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False))
+def build_portfolio(request: dict, today: str | None = None, snapshot: str | None = None) -> dict:
+    """Build the user's own tokenized-stock portfolio from their criteria, on 10 years of monthly prices: weights
+    are picked on the first 7 years and checked on the last 3 (not used to pick), next to the S&P 500.
+    Fill request only with what the user said: max_drawdown_pct (worst fall they can take, e.g. -25),
+    objective (sharpe | return | min_drawdown), max_weight_pct (one stock), max_sector_pct, max_names, min_names,
+    risk_level (1-5), sectors (keep only these: Technology, Healthcare, Financial, Consumer Defensive, Consumer
+    Cyclical, Communication Services, Energy, Industrials), include / exclude (tokens like NVDAx; exclude also takes
+    a sector), fixed ({token: pct},
+    e.g. {"NVDAx": 10}), use_defaults (true only when the user said "알아서 해": unsaid limits take the risk-level
+    defaults, reported in defaults_used), base ("last": tweak the last result and show before/after).
+    Returns need_info with 1-2 questions (ask them as they are, with the choices) or the weights, train and
+    validation numbers vs the S&P 500, left_out, optional_questions, plus a Korean message. Saves nothing: to
+    keep the weights, draft_user_plan {"use_portfolio": true} and the user's yes."""
+    res = _build_portfolio(STATE, request, _profile(), _stocks(snapshot), today or date.today().isoformat())
+    STATE.save()
+    record("portfolio_build", {"request": request}, {"decision": res["decision"],
+                                                     "weights": res.get("weights"), "questions": res.get("questions")})
+    return {**res, "message": render_portfolio(res)}
 
 
 if __name__ == "__main__":

@@ -22,9 +22,10 @@ FIELDS = {
     "days_between_buys": ("invest_preferences", "days_between_buys", "int", 1, 365, "다시 볼 간격(일)"),
     "invest_enabled": ("invest_preferences", "enabled", "bool", None, None, "토큰화 주식 판단 켜기"),
     "allowed_tokens": ("invest_preferences", "allowed_tokens", "tokens", None, None, "매수 가능 목록"),
+    "portfolio_weights": ("invest_preferences", "portfolio_weights", "weights", None, None, "내 포트폴리오 비중"),
 }
 STYLES = {"momentum": "모멘텀", "value": "가치", "technical": "기술적"}
-CONTROL = {"add_tokens", "remove_tokens", "unparsed", "reset", "discard", "note"}
+CONTROL = {"add_tokens", "remove_tokens", "use_portfolio", "unparsed", "reset", "discard", "note"}
 NAMES_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/stocks/names.json")
 _TICKER = re.compile(r"^\$?([A-Za-z]{1,5}(?:\.[A-Za-z])?)x?$")
 
@@ -74,6 +75,26 @@ def _check(key, value, tokens_known, names):
         if isinstance(value, bool):
             return value, None
         return None, "켜기/끄기로만 받을 수 있어"
+    if kind == "weights":
+        if value is None:
+            return None, None
+        if not isinstance(value, dict) or not value:
+            return None, "종목별 비중(%)으로 알려 줘"
+        out, bad = {}, []
+        for w, pct in value.items():
+            t = _token(w, names)
+            try:
+                pct = float(pct)
+            except (TypeError, ValueError):
+                t = None
+            if not t or pct <= 0:
+                bad.append(str(w)); continue
+            out[t] = out.get(t, 0) + pct
+        if bad:
+            return None, f"이 종목 비중을 못 알아들었어: {', '.join(bad)}"
+        if abs(sum(out.values()) - 100) > 0.6:
+            return None, f"비중 합이 {sum(out.values()):g}%야. 100%가 되게 알려 줘"
+        return {t: round(v, 1) for t, v in out.items()}, None
     if kind == "tokens":
         if not isinstance(value, list) or not value:
             return None, "종목을 한 개 이상 적어 줘"
@@ -126,6 +147,14 @@ def draft_user_plan(state, profile: dict, request: dict, snap: dict, today: str)
     for phrase in request.pop("unparsed", None) or []:
         ask_again.append({"field": None, "said": str(phrase), "why": "이 말은 설정 항목으로 못 바꿨어"})
     request.pop("note", None)
+    if request.pop("use_portfolio", False):
+        from .portfolio import last_weights
+        lw = last_weights(state)
+        if lw:
+            request["portfolio_weights"] = lw
+        else:
+            ask_again.append({"field": "use_portfolio", "label": FIELDS["portfolio_weights"][5], "said": True,
+                              "why": "아직 만든 포트폴리오가 없어. 먼저 build_portfolio로 만들어 줘"})
     add, remove = request.pop("add_tokens", None), request.pop("remove_tokens", None)
 
     for key in list(request):
@@ -135,6 +164,10 @@ def draft_user_plan(state, profile: dict, request: dict, snap: dict, today: str)
         v, why = _check(key, request[key], known, names)
         if why:
             ask_again.append({"field": key, "label": FIELDS[key][5], "said": request[key], "why": why})
+        elif v is None:
+            values.pop(key, None)  # portfolio_weights: null = stop using my portfolio
+            if _current(profile, key) is not None:
+                values[key] = None
         else:
             values[key] = v
 
@@ -167,6 +200,7 @@ def draft_user_plan(state, profile: dict, request: dict, snap: dict, today: str)
     if mh is not None and mh < min_hold:
         notes.append(f"안 쓸 기간 {mh}일은 주식에 둘 최소 기간({min_hold}일)보다 짧아서 주식은 안 사고 이자만 받게 돼")
     no_data = [t for t in (values.get("allowed_tokens") or []) if t not in known]
+    no_data += [t for t in (values.get("portfolio_weights") or {}) if t not in known and t not in no_data]
     if no_data:
         notes.append(f"자료 없음: {', '.join(no_data)} (목록에는 넣지만 고를 때는 못 봐)")
 
@@ -213,6 +247,8 @@ def _fmt(key, v):
         return STYLES.get(v, v)
     if key == "invest_enabled":
         return "켜짐" if v else "꺼짐"
+    if key == "portfolio_weights":
+        return ", ".join(f"{t} {p:g}%" for t, p in v.items())
     if key == "allowed_tokens":
         return f"{len(v)}종목" + (f" ({', '.join(v)})" if len(v) <= 8 else "")
     if key.endswith("_usd"):

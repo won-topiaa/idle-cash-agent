@@ -196,6 +196,30 @@ def _cash(wallet, prefs):
     return round(sum(b["amount"] for b in wallet["balances"] if b["asset"] in prefs["assets_allowed"]), 2)
 
 
+def portfolio_split(weights: dict, snap: dict, allowed=None) -> dict:
+    """The user's saved portfolio weights, minus tokens that can't be bought now, scaled back to 100%."""
+    info = {s["token"]: s for s in snap["stocks"]}
+    info.setdefault("SPYx", {"token": "SPYx", "xstock_listed": True})
+    keep, dropped = {}, []
+    for t, pct in weights.items():
+        s = info.get(t)
+        if not s:
+            dropped.append({"token": t, "reason": "종목 자료에 없음"})
+        elif not s.get("xstock_listed", True):
+            dropped.append({"token": t, "reason": "xStocks 목록에 없음"})
+        elif allowed is not None and t not in allowed:
+            dropped.append({"token": t, "reason": "매수 가능 목록에서 빠짐"})
+        else:
+            keep[t] = pct
+    tot = sum(keep.values())
+    scaled = {t: round(p * 100 / tot, 1) for t, p in keep.items()} if tot else {}
+    out = {"style": "portfolio", "style_ko": "내 포트폴리오 비중", "weights": scaled, "dropped": dropped, "picks": [],
+           "buy_list": buy_list(snap, allowed)}
+    if dropped and scaled:
+        out["note"] = "살 수 없는 종목을 빼고 남은 비중을 100%로 다시 맞춤"
+    return out
+
+
 def invest_check(state, wallet: dict, snap: dict, profile: dict, today: str) -> dict:
     s = _ns(state)
     prefs, ip = profile["preferences"], profile["invest_preferences"]
@@ -245,10 +269,26 @@ def invest_check(state, wallet: dict, snap: dict, profile: dict, today: str) -> 
     if amount < ip["min_ticket_usd"]:
         return park(f"시장 신호 {mac['count']}개라 이번에 살 금액이 최소 주문(${ip['min_ticket_usd']})보다 작음", macro=mac)
     risk = prefs.get("risk_level", 3)
-    sc = screen(snap, ip["style"], today, max_age, ip.get("max_picks", 3), risk, ip.get("allowed_tokens"))
-    spy_ok = sc["buy_list"]["spy_ok"]
-    plan = []
-    if risk <= 2 or not sc["picks"]:
+    pw = ip.get("portfolio_weights")
+    if pw:
+        sc = portfolio_split(pw, snap, ip.get("allowed_tokens"))
+        if not sc["weights"]:
+            return park("저장한 내 포트폴리오 종목이 지금 모두 살 수 없는 상태 (" + ", ".join(
+                f"{x['token']} {x['reason']}" for x in sc["dropped"]) + ")", screen=sc, macro=mac)
+        plan, left = [], amount
+        items = sorted(sc["weights"].items(), key=lambda kv: -kv[1])
+        for i, (t, pct) in enumerate(items):
+            a = round(left if i == len(items) - 1 else amount * pct / 100, 2)
+            left = round(left - a, 2)
+            plan.append({"token": t, "amount_usd": a, "why": f"내 포트폴리오 비중 {pct:g}%"})
+        spy_ok = True
+    else:
+        sc = screen(snap, ip["style"], today, max_age, ip.get("max_picks", 3), risk, ip.get("allowed_tokens"))
+        spy_ok = sc["buy_list"]["spy_ok"]
+        plan = []
+    if pw:
+        pass
+    elif risk <= 2 or not sc["picks"]:
         if not spy_ok:
             why = ("위험 1~2단계는 S&P 500 ETF(SPYx)만 사는데 SPYx가 매수 가능 목록에 없음" if risk <= 2
                    else "매수 가능 목록 안에서 기준에 맞는 종목이 없고 SPYx도 목록에 없음")
@@ -262,7 +302,7 @@ def invest_check(state, wallet: dict, snap: dict, profile: dict, today: str) -> 
         each = round((amount - core) / len(sc["picks"]), 2)
         plan += [{"token": p["token"], "amount_usd": each, "why": p["why"], "caution": p.get("caution")}
                  for p in sc["picks"]]
-    key = f"invest:{ip['style']}:{'+'.join(x['token'] for x in plan)}"
+    key = f"invest:{'portfolio' if pw else ip['style']}:{'+'.join(x['token'] for x in plan)}"
     d = s["declined"].get(key)
     if d and amount < d["amount"] + ip.get("reask_extra_usd", 100):
         return {"decision": "silent", "why": "거절한 제안과 같고 금액도 크게 안 늘어남", **base}
