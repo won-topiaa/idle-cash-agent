@@ -19,10 +19,13 @@
 | 4 | invest | 실행 | 2026-12-13 | `propose_stock_plan` 승인 | `run_invest_check` → `check_signal_alerts` → `task` → `propose_stock_plan` |
 | 5 | signal-reject | 거절 | 2026-12-13 | `save_signal_plan` 거절 | `list_signal_menu` → `get_user_profile` → `draft_signal_plan` → `save_signal_plan` → `record_signal_decline` |
 | 6 | why-not | 설명 | 2026-12-12 | 없음 | `task` |
+| 7 | act-recheck | 다시 확인 | 2026-12-12 | `propose_move` 승인 | `write_todos` → `run_daily_check` → `run_coin_check` → `run_invest_check` → `check_signal_alerts` → `task` → `propose_move` → `write_todos` |
+| 8 | coin-reject-recheck | 다시 확인 | 2026-12-12 | `propose_coin_move` 거절 | `run_coin_check` → `task` → `propose_coin_move` → `record_coin_decline` |
 
-이 실행에서 찾아서 그 뒤에 고친 점(기록은 고치기 전 그대로 둠):
-- 1, 2번의 `write_todos`는 "없는 도구" 오류로 끝났다. deepagents 0.7.49가 할 일 도구를 기본으로 넣지 않아서다. `TodoListMiddleware`를 직접 넣었고 `tests/run_agent_check.py`가 확인한다.
-- 근거 링크 읽기가 사용자 PC에서 모두 `URLError`로 실패했다. 에이전트는 숫자를 고치지 않고 "확인하지 못했다"고 말했다. macOS용 Python에 인증서 묶음이 없어서 생기는 문제로 보고 certifi 묶음을 쓰게 고쳤고, 이제 실패하면 이유도 기록한다(원인은 다음 실행에서 확인).
+1~6번에서 찾아서 고친 점과 7, 8번에서 다시 확인한 결과(기록은 그때 그대로 둠):
+- 1, 2번의 `write_todos`는 "없는 도구" 오류로 끝났다. deepagents 0.7.49가 할 일 도구를 기본으로 넣지 않아서다. `TodoListMiddleware`를 직접 넣었다. 7번에서 할 일 도구를 처음과 끝에 불렀고 오류가 없었다(8번은 모델이 부르지 않음, 오류 0번).
+- 근거 링크 읽기가 사용자 PC에서 모두 `URLError`로 실패했다. macOS용 Python에 인증서 묶음이 없어서로 보고 certifi를 쓰게 고쳤다. 7, 8번에는 `URLError`가 없었다. 7번은 저장된 Kamino 페이지를 실제로 읽어 3.17%를 봤고, 저장값 3.23%와 다르다고 승인 화면에 적었다.
+- 8번은 JitoSOL 근거로 스테이크 풀 페이지가 아니라 Jito 소개 페이지를 열어 5.05%를 찾지 못했다. `jitosol`과 `lido_steth`가 코인 선택지와 `venues.json`에 같은 이름으로 있는데, 링크 열기가 `venues.json`을 먼저 봤기 때문이다. `get_evidence`와 같은 순서(풀·코인 선택지 먼저)로 고쳤고 `tests/run_agent_check.py`가 확인한다. 고친 뒤 실제 모델로는 아직 다시 돌리지 않았다.
 
 ### 1. act: 제안을 근거 확인 뒤 승인 화면으로 묻고, 승인하자 모의 실행
 
@@ -158,6 +161,42 @@
 > - Aave v3: 2.73%
 
 기록 파일: `logs/real_run/20261216-155419-why-not.json`
+
+### 7. act-recheck: 할 일 도구와 근거 링크 읽기를 고친 뒤 1번을 다시 돌림
+
+사용자: "오늘(2026-12-12) 코인 지갑에 놀고 있는 돈 점검해줘. 제안이 있으면 근거 확인하고 모의 실행까지 진행해."
+
+승인 화면 (`propose_move`): 사람이 승인
+> USDC 2,000개가 며칠째 놀고 있어. Jupiter Lend (Solana)에 넣으면 (2026-12-11 기준 금리 3.23%) 비용 빼고 연 3.22% 예상, 한 달에 약 $5.36야. 근거 확인: 저장된 출처는 Jupiter 전용 페이지가 아니라 Kamino 페이지의 '비슷한 풀' 목록이고, 거기엔 지금 3.17%로 나와 저장값(3.23%)과 달라. 숫자는 내가 바꾸지 않았어. 모의 실행할까?
+
+에이전트의 마지막 답:
+> USDC 2,000개를 Jupiter Lend (Solana)에 넣는 모의 실행을 마쳤어. 실제 거래는 없어.
+>
+> - **예상 수익:** 2026-12-11 기준 금리 3.23%, 비용 빼고 연 3.22%, 한 달 약 $5.36야.
+> - **근거 확인에서 걸린 점:** 저장된 출처는 Jupiter 전용 페이지가 아니라 Kamino 페이지의 '비슷한 풀' 목록이야. 그 목록에는 지금 3.17%로 나와서 저장값 3.23%와 달라. 내가 숫자를 바꾸지는 않았어. 네트워크 수수료와 페그 1.0은 가정한 값이야.
+> - **다른 제안 두 개는 아직 대기 중이야.** 한 번에 하나씩 처리해서 이번엔 올리지 않았어.
+>   - **SOL:** 39.5개를 JitoSOL에 넣는 안이야. 연 5.05% (2026-12-12 기준), 한 달 약 $9.47야. 코인은 그대로 갖고 있는 방식이야.
+>   - **토큰화 주식:** $460을 SPYx, MRKx, LLYx, KOx로 옮기는 안이야. 시장 경고 신호가 2개 켜져 있어서 차이의 절반만 옮기는 거야.
+> - **ETH:** 놀고 있는데 SOL부터 정하고 볼게.
+> - **신호 알림:** 저장된 신호 기준이 없어서 확인할 게 없었어.
+>
+> 어느 쪽을 먼저 볼까?
+
+기록 파일: `logs/real_run/20261216-161144-act-recheck.json`
+
+### 8. coin-reject-recheck: 근거 링크 읽기를 고친 뒤 3번을 다시 돌림
+
+사용자: "(오늘 날짜: 2026-12-12) SOL이랑 ETH 놀고 있는 거 점검해줘"
+
+승인 화면 (`propose_coin_move`): 사람이 거절
+> SOL 39.5개가 7일째 지갑에서 놀고 있어 (바로 쓸 0.5개는 남겨둘게). JitoSOL (유동성 스테이킹)에 넣으면 연 5.05% (2026-12-12 기준), 비용 빼고 한 달 약 $9.47야. 뺄 때는 언스테이킹 1일. 다음은 Kamino Lend SOL 예치인데 한 달 $5.49로 덜 벌어. 코인은 그대로 갖고 있는 방식이야. 근거: 등급 '강함'(solanacompass, 2026-12-12)이지만, 저장된 링크 원문에서 5.05%는 확인하지 못했어(그 페이지엔 5.26%라는 다른 숫자만 보였음). 숫자는 바꾸지 않았어. ETH도 놀고 있는데 SOL 정하고 나서 볼게. 모의 실행할까?
+
+에이전트의 마지막 답:
+> SOL은 거절로 기록했어. 아무것도 옮기지 않았어.
+>
+> ETH도 놀고 있어. 지금 기준 Lido stETH가 한 달 약 $3.09야. ETH도 볼까?
+
+기록 파일: `logs/real_run/20261216-161207-coin-reject-recheck.json`
 
 첫 시도(2026-12-16, `logs/real_run/2026-12-16-first-try/`)에서는 승인 질문이 한 번도 뜨지 않았다. 에이전트가 승인 도구 대신 채팅으로 "진행할까?"를 묻고 끝냈고, 실행기가 한 턴뿐이었고, 모든 실행이 첫 실행의 대기 제안을 이어받았다. 시스템 프롬프트와 `run_agent.py`를 고친 뒤 다시 돌린 것이 위 기록이다.
 

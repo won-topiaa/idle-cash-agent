@@ -99,6 +99,16 @@ check("write_todos is a real tool (the first real run got 'not a valid tool')",
       bool(todo) and "not a valid tool" not in str(todo[-1].content))
 from idle_cash.evidence import _ssl_context
 check("evidence fetch uses a certificate bundle (macOS python.org has none)", _ssl_context() is not None)
+from idle_cash.evidence import source_url
+from idle_cash.agent import _pools, _coins
+_all = _pools() + _coins()["options"]
+_coin_refs = {o["id"]: o["refs"][0] for o in _coins()["options"] if o.get("refs")}
+check("check_source opens the coin option's own link for jitosol (not the Jito project page)",
+      source_url("jitosol", 0, _all) == _coin_refs["jitosol"] and "stake-pools" in _coin_refs["jitosol"])
+check("check_source opens the coin option's own link for lido_steth",
+      source_url("lido_steth", 0, _all) == _coin_refs["lido_steth"])
+check("a venue-only id still uses its venue link", source_url("sky_susds", 0, _all) is not None)
+check("an unknown id has no link", source_url("no-such-id", 0, _all) is None)
 
 real = os.path.join(ROOT, "logs/real_run")
 before = sorted(os.listdir(real)) if os.path.isdir(real) else []
