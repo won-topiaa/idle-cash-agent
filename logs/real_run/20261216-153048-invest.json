@@ -1,0 +1,53 @@
+{
+ "kind": "real_llm_run",
+ "ran_at": "2026-12-16T15:30:48",
+ "today": "2026-12-13",
+ "snapshot": "day1",
+ "langsmith_project": "idle-cash-agent",
+ "langgraph_thread": "4d61df3f-075d-4cad-8dac-e1c1a53091bc",
+ "user_message": "(오늘 날짜: 2026-12-13) 남는 스테이블코인으로 토큰화 주식 살지 점검해줘",
+ "approvals": [],
+ "tool_calls": [
+  "run_invest_check",
+  "check_signal_alerts"
+ ],
+ "final_answer": "[{\"signature\": \"CAQS7ggKEAgkGAI4AUIIdGhpbmtpbmcSDJhY6SEulSpG3xFkhxoMKEyfJqDq43cUIZrSIjA5CNWF4eCMcZ8UNnrMnBV63K1Q34B07eygq6wGsO2OLzmXNlGk9eIIqFlqTIDXv8gqiwj6NqCuUOhXSIIuMgs7FGpHb4w2N2YlH5GCZu47+teLXd7+HdeBVHIMIOcZmlCnWqg2U5HHrtXwhByma2ofbzotseCN5bdC7oxqh99rhPbyAmrZj7OZha335XYpa6NjTTMzuzgr8ST1kHatPSjbttgHFw5nn8Mj9b8/G/wZEpJBN+LkY7VVNqPL7IGk/YbVip+vkDOuwa6rGPfbIdOFMAO6d+Pqvxq3HjtzPFq91KzxJd7DDlVSW4jZJytMSvK+HfQgfdDoC2e4oQN8A1AGtxtPkf5GZZr7XEVejrCVegHi5LvwNXMioRe74TztQSR7mcMIBpKjwjEd3pvGedx7bn7d3oH+xa5aFQxPlzhZYwvtMaFX4R1wCSV1e2hFPUVC9mwd3cAzeG9TXNEJQAO8/H3ct+HXVfENzQWcvOM6scVXdHLxWY5STYU9c98rFKt0LaVWSAYUBRhrWo1JpapLBpMMshxZUSLWPUo+lE02uDgM0DnU3Y2H+mNGxHlSf61iobhYa/SYUP5gPc6lFlmQr3Ot2HBLxfp9DcQA/guNb1IuwA+/lLsWVf2W93Ztck6qdXkDDnEkP4MHeX7LrgNLatKP7qPZqQnf/ofT4kqDUqAx1IiADwP6wvSFe77yYdVUgirZFaWQC97GwNSatwB7LxAJ1Nl0o63GKHjhe3g2dDIssh64XPbuZzmlMRxRqXT/Mo7S0OeZDMz/0iWwZTgCb/y8FIFbqND04XGi06UfI2oFeE8dUUm4uYjJ0+MlI3ZyoLRiza1aR9awwC6MvoqoVewZr49jwMzv5fFduhVyeCRV8tuVU+43WhCLXLZuq5X8kQYZN4zhYX5udnsYByyABh2QHdooD4oKiYaS87sdEz53awNKylNjaSy8M9F9TW/52J8al7DWsTHxDhJMROfdVtah5bXKr7S43+Czsh49pMMYNMQNglollQ9A2oXhyM+MrwPL7Ze9n1vWcL7ddkyakg0eSaG6FmNeSsRTiZYpNfIHQtY7P/airmCQ4sWPTxSxURcGAR8Lq1hZ3bd9bPrkMPZ6jfYcHEHY2dPgStF+c6UDG+TJj10ue+B8lccofF15aE76P/aigu1YKlxZyx2WVIOVZ1ztLUZnvJ4RHumlVTIHuXMA4lNBiKHI1CHLt1MCT+Hv5bHfN3eY7JTLHF1gqK+23CbxpMyO/JDQDT8or7jabxJjsd63JLLAiIS+e58DyVc3+8sCCaAS1K/nv1MgzzPn+2YZfXzz+hi5yhFEkuado490MoRhrIqEOeeAlsVrCEOb8pk5WAP0WOnsnYkmUmrAJG58vvJAdENxwZj/yuDnj7YYYnEa/0PVeJkJlLMIyz/VtMXuRZt8MAUTYnxYlI/LqgdThGFe8DOXZTQYAQ==\", \"thinking\": \"\", \"type\": \"thinking\"}, {\"text\": \"지금 새로 낼 제안은 없어. 이미 답을 기다리는 토큰화 주식 제안이 하나 있어서 투자 점검 결과가 \\\"조용함(silent)\\\"으로 나왔어.\\n\\n- **대기 중인 제안:** 이번 점검에서는 그 제안의 내용(종목, 금액)을 가져오지 못했어. 내용을 추측해서 말하진 않을게.\\n- **신호 알림:** 저장된 경고·진입 신호 기준이 없어서 알림 점검은 건너뛰었어. 원하면 지표를 골라서 미리 정해둘 수 있어.\\n\\n대기 중인 제안은 승인하거나 거절해야 정리돼. 거절하면 같은 제안을 다시 묻지 않아. 어느 쪽으로 할지 알려줘. 아니면 모멘텀·가치·기술적 기준으로 주식 후보를 새로 살펴볼 수도 있어.\", \"type\": \"text\"}]",
+ "messages": [
+  {
+   "type": "human",
+   "content": "(오늘 날짜: 2026-12-13) 남는 스테이블코인으로 토큰화 주식 살지 점검해줘"
+  },
+  {
+   "type": "ai",
+   "content": "[{\"signature\": \"CAQS4ggKEAgkGAI4AUIIdGhpbmtpbmcSDCQuvUgpZK1bXJKzNBoMDq+gqzlkoBqxxKv2IjC0BOT4ov20YZZuBk6y9Q1dl0+sT7S61FsXleqNDYh8vQPd4C25DzjoqdOKyZDHpdgq/wfOasY1t6VbJERnaBsuny/yY7Nk3HxIAdB4Og2Ru3tnicbQDBXacTJZEAcFAV50/AKWQhqeFh7l0z7ITtQql/wB51ipPyIKP0EGQ5W+JN4adB4Djyfsfr/xJFfWY3vU6Rc91zNAWZIuevib5a2INHBbpLLFpCoyBRzf3Ni+MKNgUoCws0cBxEZE+vy+tNFTFlYCf8gG5kocmfFkB8pa2U7xOD7oe8ljDWvdQll8PRN8mXKQ4QBGvDa5dB6TglN8g5KjqNsEbESJzoaVmAgRSfEQWy8LKLjTdY1C3QDsApsRAlIUOPWX5QQrGIcUHwgmZYIvGkb06Yw3Hv8PoRmh94ch1eAphMxnFlCSvQ/67xZ/1rP/4W4e3Ps55H/vbMOPUrXnZnatER18Zgx8ULxOuBTkp8xAjKeVGM/Be9QsNR5GSKiIBrjVn+JtebxZOi48DD48IjCqigfGxMbjHy/HnJblHQYkjg7CU38PTYF0LT2MAfeaQj8MaNAF6OxYMzNwJ/NYVt1+Ja4aAMZ/RBB3rUaaT5XoAgAdIML0Ofm46bZw26VzLofOAEujYL4OswLTsArLdFtR1egrzi7vD1jASE+YkX6eEs4+5EuDcHkjKPivKnjtXxruDPCrKOiLew39yL77noq7qcsOzeYh/VSUGbfn9H6DgpAG3SHgRlf24Aw1vqm96tx8RtZINZG7p+wddLFqK2GlezA59cWPZ/bdaifto7bLRnM88R+Hq3T67LpNOwsZjRuKUvLRVapoNuTT4WvbWftl81zQ6zOOaCjsEwOU6Zfbqc1Rpb9XBnlpqg7DTkUxFX3esjO8kc8QlEaa27Z54wF4W8ka0sFhuc9TlqilVoqoQbyAITxQLlWTjKaH6nskcANUQac0fjKvMHNy+191seK7M4f9T0MasAH/6TAy86J5EHn1JpA5m6WcIVRs1awMrK0mrxqqL/c67Q7HuKi9XduMibMk5IhlcIq67ZjoC1Rs9ubXlf3XyPG5yTTFUjnD4rGQKTRfgO3MUHVXOy4Zd11r5msdegZfNDkiLYJbmuzSiCbya2j0T7fMeonORnIzgEVLNogWYsPSQIwZDkjHXmebFPMC9srNkLeyUAT8anXIhF5b42AslvW1hWg5Ra//cILyvg/FeRzoKIiLe2ptLEToi3gZmcj8HFOALXTUfepQ08hJXIWUAxJFGG/vN4VRj2123F4WDIZRMXUdRAQ5bLt/Xadb9GjzlnOwObuqKvhMkAyGoqOgAf9it+NGHR1Njd7RgOXt+YsX6NVwYAr/f+AtyT6jEdEE7Ufxd6dx8N1eMe2/d8B6lmzhdQPI7Uld2s/3zeQMU1sd96TDYf4iF9IjGxZVVP1oKC/E/asYAQ==\", \"thinking\": \"\", \"type\": \"thinking\"}, {\"id\": \"toolu_015HEYjapgXvWK7jCEaN1Z8X\", \"caller\": {\"type\": \"direct\"}, \"input\": {\"today\": \"2026-12-13\"}, \"name\": \"run_invest_check\", \"type\": \"tool_use\", \"toolset_name\": null}, {\"id\": \"toolu_01AoEWyva1sjqimGq5o9bj7o\", \"caller\": {\"type\": \"direct\"}, \"input\": {\"today\": \"2026-12-13\"}, \"name\": \"check_signal_alerts\", \"type\": \"tool_use\", \"toolset_name\": null}]",
+   "tool_calls": [
+    {
+     "name": "run_invest_check",
+     "args": {
+      "today": "2026-12-13"
+     }
+    },
+    {
+     "name": "check_signal_alerts",
+     "args": {
+      "today": "2026-12-13"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tool",
+   "content": "{\"decision\": \"silent\", \"why\": \"답을 기다리는 투자 제안이 있음\", \"draft_message\": null}",
+   "tool": "run_invest_check"
+  },
+  {
+   "type": "tool",
+   "content": "{\"decision\": \"no_plan\", \"draft_message\": \"저장된 신호 기준이 없어. 먼저 경고·진입 지표를 골라서 저장해줘.\"}",
+   "tool": "check_signal_alerts"
+  },
+  {
+   "type": "ai",
+   "content": "[{\"signature\": \"CAQS7ggKEAgkGAI4AUIIdGhpbmtpbmcSDJhY6SEulSpG3xFkhxoMKEyfJqDq43cUIZrSIjA5CNWF4eCMcZ8UNnrMnBV63K1Q34B07eygq6wGsO2OLzmXNlGk9eIIqFlqTIDXv8gqiwj6NqCuUOhXSIIuMgs7FGpHb4w2N2YlH5GCZu47+teLXd7+HdeBVHIMIOcZmlCnWqg2U5HHrtXwhByma2ofbzotseCN5bdC7oxqh99rhPbyAmrZj7OZha335XYpa6NjTTMzuzgr8ST1kHatPSjbttgHFw5nn8Mj9b8/G/wZEpJBN+LkY7VVNqPL7IGk/YbVip+vkDOuwa6rGPfbIdOFMAO6d+Pqvxq3HjtzPFq91KzxJd7DDlVSW4jZJytMSvK+HfQgfdDoC2e4oQN8A1AGtxtPkf5GZZr7XEVejrCVegHi5LvwNXMioRe74TztQSR7mcMIBpKjwjEd3pvGedx7bn7d3oH+xa5aFQxPlzhZYwvtMaFX4R1wCSV1e2hFPUVC9mwd3cAzeG9TXNEJQAO8/H3ct+HXVfENzQWcvOM6scVXdHLxWY5STYU9c98rFKt0LaVWSAYUBRhrWo1JpapLBpMMshxZUSLWPUo+lE02uDgM0DnU3Y2H+mNGxHlSf61iobhYa/SYUP5gPc6lFlmQr3Ot2HBLxfp9DcQA/guNb1IuwA+/lLsWVf2W93Ztck6qdXkDDnEkP4MHeX7LrgNLatKP7qPZqQnf/ofT4kqDUqAx1IiADwP6wvSFe77yYdVUgirZFaWQC97GwNSatwB7LxAJ1Nl0o63GKHjhe3g2dDIssh64XPbuZzmlMRxRqXT/Mo7S0OeZDMz/0iWwZTgCb/y8FIFbqND04XGi06UfI2oFeE8dUUm4uYjJ0+MlI3ZyoLRiza1aR9awwC6MvoqoVewZr49jwMzv5fFduhVyeCRV8tuVU+43WhCLXLZuq5X8kQYZN4zhYX5udnsYByyABh2QHdooD4oKiYaS87sdEz53awNKylNjaSy8M9F9TW/52J8al7DWsTHxDhJMROfdVtah5bXKr7S43+Czsh49pMMYNMQNglollQ9A2oXhyM+MrwPL7Ze9n1vWcL7ddkyakg0eSaG6FmNeSsRTiZYpNfIHQtY7P/airmCQ4sWPTxSxURcGAR8Lq1hZ3bd9bPrkMPZ6jfYcHEHY2dPgStF+c6UDG+TJj10ue+B8lccofF15aE76P/aigu1YKlxZyx2WVIOVZ1ztLUZnvJ4RHumlVTIHuXMA4lNBiKHI1CHLt1MCT+Hv5bHfN3eY7JTLHF1gqK+23CbxpMyO/JDQDT8or7jabxJjsd63JLLAiIS+e58DyVc3+8sCCaAS1K/nv1MgzzPn+2YZfXzz+hi5yhFEkuado490MoRhrIqEOeeAlsVrCEOb8pk5WAP0WOnsnYkmUmrAJG58vvJAdENxwZj/yuDnj7YYYnEa/0PVeJkJlLMIyz/VtMXuRZt8MAUTYnxYlI/LqgdThGFe8DOXZTQYAQ==\", \"thinking\": \"\", \"type\": \"thinking\"}, {\"text\": \"지금 새로 낼 제안은 없어. 이미 답을 기다리는 토큰화 주식 제안이 하나 있어서 투자 점검 결과가 \\\"조용함(silent)\\\"으로 나왔어.\\n\\n- **대기 중인 제안:** 이번 점검에서는 그 제안의 내용(종목, 금액)을 가져오지 못했어. 내용을 추측해서 말하진 않을게.\\n- **신호 알림:** 저장된 경고·진입 신호 기준이 없어서 알림 점검은 건너뛰었어. 원하면 지표를 골라서 미리 정해둘 수 있어.\\n\\n대기 중인 제안은 승인하거나 거절해야 정리돼. 거절하면 같은 제안을 다시 묻지 않아. 어느 쪽으로 할지 알려줘. 아니면 모멘텀·가치·기술적 기준으로 주식 후보를 새로 살펴볼 수도 있어.\", \"type\": \"text\"}]"
+  }
+ ]
+}
