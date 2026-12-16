@@ -84,6 +84,7 @@ for t, p in w.items():
         load[sector[t]] = load.get(sector[t], 0) + p
 check("weights add up to 100%", abs(sum(w.values()) - 100) <= 0.6)
 check("no stock over 30%", max(w.values()) <= 30.1)
+check("no tiny leftovers under 5%", min(w.values()) >= 4.9)
 check("no sector over 40%", max(load.values() or [0]) <= 40.1)
 check("at most 6 names", len(w) <= 6)
 check("training drawdown within -30%", r["decision"] == "built" and r["train"]["portfolio"]["max_drawdown_pct"] >= -30)

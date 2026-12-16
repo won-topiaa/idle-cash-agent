@@ -364,7 +364,8 @@ def build_portfolio(request: dict, today: str | None = None, snapshot: str | Non
     """Build the user's own tokenized-stock portfolio from their criteria, on 10 years of monthly prices: weights
     are picked on the first 7 years and checked on the last 3 (not used to pick), next to the S&P 500.
     Fill request only with what the user said: max_drawdown_pct (worst fall they can take, e.g. -25),
-    objective (sharpe | return | min_drawdown), max_weight_pct (one stock), max_sector_pct, max_names, min_names,
+    objective (sharpe | return | min_drawdown), max_weight_pct (one stock), min_weight_pct (default 5), max_sector_pct,
+    max_names, min_names,
     risk_level (1-5), sectors (keep only these: Technology, Healthcare, Financial, Consumer Defensive, Consumer
     Cyclical, Communication Services, Energy, Industrials), include / exclude (tokens like NVDAx; exclude also takes
     a sector), fixed ({token: pct},

@@ -84,7 +84,8 @@ python tests/run_all.py   # 재생 80단계 + 테스트 4종을 한 번에, 끝�
 3. 10년 월말 가격 중 앞 7년으로 비중을 고르고, 고를 때 안 본 뒤 3년으로 검증한다. 두 기간 모두 S&P 500과 나란히 수익률, 변동성, 최대 하락, 샤프를 보여 준다. 매달 비중 맞추기, 비용·세금 0, 무위험 수익률 0 가정. 같은 자료와 기준이면 항상 같은 답(시드 고정 무작위 탐색 + 1%p씩 옮기는 국소 탐색, numpy 없이 순수 파이썬).
 4. 세부 조정: "엔비디아 10%로", "코카콜라 빼"는 지난 결과에서 종목은 그대로 두고 비중만 다시 맞추고, 전후를 보여 준다.
 5. 저장은 내 계획과 같은 길: `draft_user_plan {"use_portfolio": true}` → 사람 승인 → 다음 매수부터 이 비중대로 나눈다(여전히 승인 후 모의 매수). 목록에서 빠진 종목은 빼고 나머지를 100%로 다시 맞춘다.
-6. 가격 자료: `python tools/fetch_prices.py`를 내 PC에서 돌려 `data/prices/monthly.csv`를 만든다(yfinance가 있으면 배당 포함 수정주가, 없으면 Stooq, 또는 `--from-dir`로 직접 받은 CSV). 자료가 없으면 이 방법을 안내하고 계산하지 않는다. 점검: `tests/portfolio_check.py`(테스트용으로 만든 가짜 가격 사용).
+6. 가격 자료: `python tools/fetch_prices.py`를 내 PC에서 돌려 `data/prices/monthly.csv`를 만든다(yfinance가 있으면 배당 포함 수정주가, 없으면 Stooq, 또는 `--from-dir`로 직접 받은 CSV). 자료가 없으면 이 방법을 안내하고 계산하지 않는다. 지금 저장소에는 2015-12~2026-11 월말 종가(yfinance, 배당 포함, 28종목 모두 성공)가 들어 있다. 점검: `tests/portfolio_check.py`(테스트용으로 만든 가짜 가격 사용).
+7. 실제 가격 실행 예시: `docs/portfolio_example.md` (`python tools/run_portfolio_example.py`). 후보가 지금 남아 있는 대형주라서 과거 성과가 좋게 나오는 쪽으로 치우친다(생존 편향). 그래서 검증 기간과 이 한계를 항상 같이 보여 준다.
 
 ## 이자 받기 vs 토큰화 주식 (idle_cash/stocks.py, data/stocks/day1.json)
 판단 순서. 매크로는 마지막이고, 방향이 아니라 속도만 정한다.

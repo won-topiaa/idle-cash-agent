@@ -38,7 +38,8 @@ OPTIONAL = [
 ]
 TRAIN_MONTHS, VALID_MONTHS = 84, 36
 LABELS = {"max_drawdown_pct": "최대 하락 한도(%)", "objective": "목표", "max_weight_pct": "한 종목 최대(%)",
-          "max_sector_pct": "한 업종 최대(%)", "max_names": "최대 종목 수", "min_names": "최소 종목 수"}
+          "max_sector_pct": "한 업종 최대(%)", "max_names": "최대 종목 수", "min_names": "최소 종목 수",
+          "min_weight_pct": "한 종목 최소(%)"}
 
 
 def _ns(state):
@@ -48,7 +49,8 @@ def _ns(state):
 
 
 # ---------- data ----------
-def load_prices(path: str = PRICES):
+def load_prices(path: str | None = None):
+    path = path or PRICES
     if not os.path.exists(path):
         return None
     rows = list(csv.reader(open(path)))
@@ -174,16 +176,18 @@ def build(state, request: dict, profile: dict, snap: dict, today: str, prices=No
     if req.get("sectors") and req.get("max_sector_pct") is None:
         req["max_sector_pct"] = 100  # "기술주로만": one sector may hold everything
     for key, dflt in (("max_weight_pct", lim["max_weight_pct"]), ("max_sector_pct", lim["max_sector_pct"]),
+                      ("min_weight_pct", 5),
                       ("max_names", 8), ("min_names", 4)):
         if req.get(key) is None:
             req[key] = dflt
-            defaults_used.append({"field": key, "value": dflt, "why": f"위험 {risk}단계 기본값" if "pct" in key else "기본값"})
+            defaults_used.append({"field": key, "value": dflt, "why": f"위험 {risk}단계 기본값" if key in ("max_weight_pct", "max_sector_pct") else "기본값"})
 
+    from_file = prices is None
     prices = prices or load_prices()
     if not prices:
         return {"decision": "no_prices", "message": ("종목별 과거 가격 자료가 아직 없어. 네 PC에서 python tools/fetch_prices.py 를 "
                                                      "돌리고 data/prices 를 저장소에 올리면 바로 계산할 수 있어.")}
-    meta = json.load(open(META)) if os.path.exists(META) else {}
+    meta = json.load(open(META)) if (from_file and os.path.exists(META)) else {"source": "prices passed in by the caller"}
 
     # universe: the user's buy list, plus include, minus exclude (tickers or sectors)
     info = {s["token"]: s for s in snap.get("stocks", [])}
@@ -297,6 +301,24 @@ def build(state, request: dict, profile: dict, snap: dict, today: str, prices=No
                         break
                 if not improved:
                     break
+    # tidy up: names under min_weight_pct are noise and below a sensible order size; drop them and re-weight the
+    # rest, kept only if every limit still holds
+    min_w = float(req.get("min_weight_pct", 5)) / 100
+    cur = best or best_any
+    if cur and free_total > 1e-9:
+        small = [t for t, v in cur[1].items() if t not in fixed and v < min_w - 1e-9]
+        if small:
+            kept = {t: v for t, v in cur[1].items() if t not in fixed and t not in small}
+            if kept and len(kept) * cap >= free_total - 1e-9:
+                w2 = _project(kept, fixed, cap, sectors, scap, free_total)
+                w2 = {t: v for t, v in w2.items() if v > 1e-6}
+                if _ok(w2, cap, sectors, scap, fixed) and abs(sum(w2.values()) - 1) <= 1e-6:
+                    m2 = metrics(_port(w2, rets, train))
+                    if best is None or m2["max_drawdown_pct"] >= mdd:
+                        if best is not None:
+                            best = (score(m2), w2, m2)
+                        else:
+                            best_any = ((m2["max_drawdown_pct"] >= mdd, score(m2)), w2, m2)
     if best is None and best_any is None:
         return {"decision": "infeasible", "message": "이 기준을 다 지키는 구성이 없어. 한 종목·업종 최대 비중을 늘리거나 빼는 종목을 줄여 줘."}
     feasible = best is not None
@@ -306,7 +328,7 @@ def build(state, request: dict, profile: dict, snap: dict, today: str, prices=No
                        "beta": info[t].get("beta"), "fixed": t in fixed} for t, v in w.items()), key=lambda x: -x["pct"])
     beta = round(sum(v * (info[t].get("beta") or 1.0) for t, v in w.items()), 2)
     criteria = {k: req[k] for k in ("max_drawdown_pct", "objective", "max_weight_pct", "max_sector_pct", "max_names",
-                                    "min_names") if k in req}
+                                    "min_names", "min_weight_pct") if k in req}
     criteria.update({k: req[k] for k in ("include", "exclude", "fixed", "sectors") if req.get(k)})
     criteria["risk_level"] = risk
     res = {"decision": "built" if feasible else "built_over_limit", "mode": "paper",
@@ -321,6 +343,7 @@ def build(state, request: dict, profile: dict, snap: dict, today: str, prices=No
            "data": {"source": meta.get("source", "data/prices/monthly.csv"), "fetched_at": meta.get("fetched_at"),
                     "dividends_included": meta.get("dividends_included")},
            "limits": ("비중은 학습 기간 성과로 골랐고, 검증 기간은 고를 때 안 본 기간이야. 과거가 미래를 보장하지 않아. "
+                      "후보가 지금 남아 있는 대형주라서 과거 성과가 좋게 나오는 쪽으로 치우쳐(생존 편향). "
                       "매달 비중 맞추기, 거래 비용·세금 0, 무위험 수익률 0 가정. 네 기준으로 계산한 결과일 뿐 투자 권유가 아님.")}
     if not feasible:
         res["over_limit"] = f"최대 하락 {mdd}% 안쪽인 구성이 없어서 가장 가까운 걸 보여 줘 (학습 기간 {mt['max_drawdown_pct']}%)."
