@@ -2,7 +2,7 @@
 logs/*.json (run_replay.py, deterministic engine) and traces/agent_offline.json (tests/agent_offline_test.py,
 the real Deep Agents graph with a scripted model). Nothing here is typed by hand except the short labels.
 Usage: python tests/run_all.py first (or run_replay.py + agent_offline_test.py), then python tools/make_run_log_bundle.py"""
-import json, os
+import glob, json, os
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -40,6 +40,60 @@ DECISION_KO = {"propose": "제안", "paper_executed": "모의 실행", "silent":
                "draft": "기준 초안", "saved": "기준 저장", "done": "백테스트 완료"}
 
 
+REAL_KIND = {"act": ("실행", "제안을 근거 확인 뒤 승인 화면으로 묻고, 승인하자 모의 실행"),
+             "silent": ("침묵", "전날 상태를 이어받아 새로 할 일이 없으면 승인 질문 없이 끝냄"),
+             "coin-reject": ("거절", "SOL 제안을 승인 화면에서 거절하자 실행하지 않고 거절을 기록"),
+             "invest": ("실행", "토큰화 주식 모의 매수 계획을 전망과 함께 묻고, 승인하자 모의 매수로 기록"),
+             "signal-reject": ("거절", "경고 신호 기준을 같이 정하고, 저장을 거절하자 저장하지 않음"),
+             "why-not": ("설명", "왜 그 풀을 안 골랐는지 엔진 결과로 설명")}
+
+
+def real_runs():
+    """Real-model runs from run_agent.py, newest set only (first try kept in a subfolder)."""
+    out = ["## 실제 모델 실행 기록 (사용자 PC, LangSmith 추적 포함)", "",
+           "사용자 PC에서 `.env`의 키로 실제 LLM을 돌린 기록이다(`docs/real_run.md` 순서). 승인 질문에 대한 답은 사람이 미리 정해 "
+           "`--answers`로 넣었다. 에이전트의 말은 기록 파일 그대로이고, 모든 실행은 모의(paper) 실행이다.", "",
+           "| # | 사례 | 종류 | 날짜 | 승인 질문과 사람의 답 | 도구 호출 순서 |", "|---|---|---|---|---|---|"]
+    files = sorted(glob.glob(os.path.join(HERE, "logs", "real_run", "*.json")))
+    runs = []
+    for f in files:
+        d = json.load(open(f))
+        label = os.path.basename(f).split("-", 2)[-1][:-5]
+        runs.append((f, label, d))
+        kind = REAL_KIND.get(label, ("", ""))[0]
+        appr = ", ".join(f"`{a.get('tool', '?')}` {'승인' if a['human'] == 'approve' else '거절'}" for a in d["approvals"]) or "없음"
+        calls = " → ".join(f"`{c}`" for c in d["tool_calls"])
+        out.append(f"| {len(runs)} | {label} | {kind} | {d.get('today')} | {appr} | {calls} |")
+    out += ["", "이 실행에서 찾아서 그 뒤에 고친 점(기록은 고치기 전 그대로 둠):",
+            "- 1, 2번의 `write_todos`는 \"없는 도구\" 오류로 끝났다. deepagents 0.7.49가 할 일 도구를 기본으로 넣지 않아서다. "
+            "`TodoListMiddleware`를 직접 넣었고 `tests/run_agent_check.py`가 확인한다.",
+            "- 근거 링크 읽기가 사용자 PC에서 모두 `URLError`로 실패했다. 에이전트는 숫자를 고치지 않고 \"확인하지 못했다\"고 말했다. "
+            "macOS용 Python에 인증서 묶음이 없어서 생기는 문제로 보고 certifi 묶음을 쓰게 고쳤고, 이제 실패하면 이유도 기록한다(원인은 다음 실행에서 확인).", ""]
+    for n, (f, label, d) in enumerate(runs, 1):
+        out += [f"### {n}. {label}: {REAL_KIND.get(label, ('', ''))[1]}", ""]
+        for t in d.get("turns") or [{"user": d["user_message"], "approvals": d["approvals"], "final_answer": d["final_answer"]}]:
+            out.append(f"사용자: \"{t['user']}\"")
+            out.append("")
+            for a in t["approvals"]:
+                try:
+                    summ = json.loads(a["asked"]).get("summary")
+                except ValueError:
+                    summ = None
+                out.append(f"승인 화면 (`{a['tool']}`): 사람이 {'승인' if a['human'] == 'approve' else '거절'}")
+                if summ:
+                    out += [">" + (" " + line if line else "") for line in summ.splitlines()]
+                out.append("")
+            out.append("에이전트의 마지막 답:")
+            out += [">" + (" " + line if line else "") for line in t["final_answer"].splitlines()]
+            out.append("")
+        out += [f"기록 파일: `logs/real_run/{os.path.basename(f)}`", ""]
+    if os.path.isdir(os.path.join(HERE, "logs", "real_run", "2026-12-16-first-try")):
+        out += ["첫 시도(2026-12-16, `logs/real_run/2026-12-16-first-try/`)에서는 승인 질문이 한 번도 뜨지 않았다. 에이전트가 승인 도구 대신 "
+                "채팅으로 \"진행할까?\"를 묻고 끝냈고, 실행기가 한 턴뿐이었고, 모든 실행이 첫 실행의 대기 제안을 이어받았다. 시스템 프롬프트와 "
+                "`run_agent.py`를 고친 뒤 다시 돌린 것이 위 기록이다.", ""]
+    return out if runs else []
+
+
 def load(step):
     return json.load(open(os.path.join(HERE, "logs", f"{step}.json")))
 
@@ -49,11 +103,13 @@ def main():
            "이 문서는 `python tools/make_run_log_bundle.py`가 저장소 안의 실행 기록 파일에서 그대로 뽑아 만든 것이다. "
            "사용자에게 간 말은 한 글자도 고치지 않았다. 모든 이동은 모의(paper) 실행이고 실제 거래는 없다.", "",
            "- 엔진 기록: `run_replay.py`가 80단계를 돌리고 단계마다 `logs/<단계>.json`에 상황, 기대값, 결과, 사용자에게 간 말, 그 뒤 기억을 남긴다.",
-           "- 에이전트 기록: `tests/agent_offline_test.py`가 실제 Deep Agents 그래프(도구 24개, 승인 게이트 7개, 서브에이전트 3개)를 돌려서 "
-           "`traces/agent_offline.json`에 남긴다. 모델의 말만 대본이고 도구와 승인 게이트는 실제 코드다. 실제 LLM으로 돌린 기록은 LangSmith 실행 뒤 추가한다.",
+           "- 실제 모델 기록: 사용자 PC에서 `run_agent.py`로 실제 LLM을 돌린 기록 `logs/real_run/*.json` (맨 앞 절). 같은 실행이 LangSmith 프로젝트 `idle-cash-agent`에도 남는다.",
+           "- 에이전트 기록: `tests/agent_offline_test.py`가 실제 Deep Agents 그래프(도구 27개, 승인 게이트 8개, 서브에이전트 3개)를 대본 모델로 돌려서 "
+           "`traces/agent_offline.json`에 남긴다. 모델의 말만 대본이고 도구와 승인 게이트는 실제 코드다.",
            "- 다시 만들기: `python tests/run_all.py` → `python tools/make_run_log_bundle.py`", ""]
+    out += real_runs()
     # summary table
-    out += ["## 한눈에 보기", "", "| # | 기록 | 종류 | 단계 | 결과 |", "|---|---|---|---|---|"]
+    out += ["## 엔진 기록 한눈에 보기", "", "| # | 기록 | 종류 | 단계 | 결과 |", "|---|---|---|---|---|"]
     for i, (title, kind, steps, _) in enumerate(RECORDS, 1):
         got = " → ".join(DECISION_KO.get(load(s)["got"], load(s)["got"]) for s in steps)
         ok = all(load(s)["pass"] for s in steps)

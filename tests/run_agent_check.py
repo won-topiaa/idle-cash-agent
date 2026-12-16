@@ -90,6 +90,16 @@ h = subprocess.run([sys.executable, os.path.join(ROOT, "run_agent.py"), "--help"
 check("run_agent.py --help lists --fresh, --answers, --then (no key needed)",
       h.returncode == 0 and all(x in h.stdout for x in ("--fresh", "--answers", "--then")))
 
+todo_agent = build_agent(model=Scripted(messages=iter([
+    call(("write_todos", {"todos": [{"content": "지갑 점검", "status": "in_progress"}]}), i=9),
+    AIMessage(content="계획 세웠어.")])))
+o = todo_agent.invoke({"messages": [{"role": "user", "content": "점검해줘"}]}, {"configurable": {"thread_id": "todo"}})
+todo = [m for m in o["messages"] if m.type == "tool" and m.name == "write_todos"]
+check("write_todos is a real tool (the first real run got 'not a valid tool')",
+      bool(todo) and "not a valid tool" not in str(todo[-1].content))
+from idle_cash.evidence import _ssl_context
+check("evidence fetch uses a certificate bundle (macOS python.org has none)", _ssl_context() is not None)
+
 real = os.path.join(ROOT, "logs/real_run")
 before = sorted(os.listdir(real)) if os.path.isdir(real) else []
 subprocess.run([sys.executable, os.path.join(ROOT, "run_replay.py")], cwd=ROOT, capture_output=True, text=True)

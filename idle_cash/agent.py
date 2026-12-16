@@ -514,8 +514,10 @@ GATED = {"propose_move": True, "cancel_last_move": True, "propose_coin_move": Tr
 
 def build_agent(model=None):
     from deepagents import create_deep_agent
+    from langchain.agents.middleware import TodoListMiddleware
     from langgraph.checkpoint.memory import InMemorySaver
     return create_deep_agent(
+        middleware=[TodoListMiddleware()],  # write_todos: deepagents 0.7.49 no longer adds it by default
         model=model or os.environ.get("IDLE_CASH_MODEL", "anthropic:claude-sonnet-5-5"),
         tools=TOOLS,
         system_prompt=SYSTEM_PROMPT,

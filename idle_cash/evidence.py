@@ -1,7 +1,17 @@
 """Evidence for every number the agent quotes: where it came from, how old it is, how strong it is,
 and what was assumed. Also answers "why not X?" from the same tables the engine used. No LLM."""
 from __future__ import annotations
-import json, os, re, urllib.request
+import json, os, re, ssl, urllib.request
+
+
+def _ssl_context():
+    """Python from python.org on macOS ships without root certificates, so every https page fails with
+    CERTIFICATE_VERIFY_FAILED. Use certifi's bundle when it is installed (it comes with httpx)."""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl.create_default_context()
 from datetime import date
 from .recommend import load
 
@@ -132,9 +142,10 @@ def fetch_source(venue_or_pool_id: str, ref_index: int = 0, pools: list | None =
         return {"url": url, "error": "skipped: run live.py on your own machine for this source"}
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "idle-cash-agent/0.1"})
-        html = urllib.request.urlopen(req, timeout=timeout).read(400_000).decode("utf-8", "ignore")
+        html = urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()).read(400_000).decode("utf-8", "ignore")
     except Exception as e:  # network errors are reported, never retried elsewhere
-        return {"url": url, "error": f"fetch failed: {type(e).__name__}"}
+        why = str(getattr(e, "reason", "") or getattr(e, "code", "") or "")[:120]
+        return {"url": url, "error": f"fetch failed: {type(e).__name__}" + (f" ({why})" if why else "")}
     text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", html, flags=re.S)
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"\s+", " ", text)
