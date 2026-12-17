@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idle Cash Agent</title>
+<style>
+  :root { --bg:#111318; --panel:#1b1e26; --line:#2b2f3a; --text:#e8eaf0; --dim:#9aa1b2; --acc:#3ccfb0;
+          --user:#3b6fe0; --warn:#f2b441; --ok:#5fd38a; --bad:#ef6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 15px/1.55 -apple-system, "Apple SD Gothic Neo",
+         "Noto Sans KR", "Malgun Gothic", sans-serif; height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:14px; padding:14px 22px; border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:18px; color:var(--acc); font-weight:600; }
+  .badge { font-size:12px; padding:3px 9px; border-radius:99px; border:1px solid var(--line); color:var(--dim); }
+  .badge.demo { color:var(--warn); border-color:var(--warn); }
+  .badge.real { color:var(--ok); border-color:var(--ok); }
+  header .sp { flex:1; }
+  header button { background:none; border:1px solid var(--line); color:var(--dim); border-radius:8px; padding:5px 12px; cursor:pointer; }
+  main { flex:1; display:grid; grid-template-columns: minmax(0,1.6fr) minmax(280px,1fr); gap:16px; padding:16px 22px; min-height:0; }
+  .panel { background:var(--panel); border-radius:14px; display:flex; flex-direction:column; min-height:0; }
+  .panel h2 { margin:0; padding:12px 18px; font-size:14px; color:var(--dim); font-weight:500; border-bottom:1px solid var(--line); }
+  #chat { flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+  .msg { max-width:86%; padding:10px 14px; border-radius:14px; white-space:pre-wrap; word-break:break-word; }
+  .msg.user { align-self:flex-end; background:var(--user); color:#fff; }
+  .msg.agent { align-self:flex-start; background:#2a2e39; }
+  .who { font-size:12px; color:var(--acc); margin-bottom:-8px; }
+  .msg.err { align-self:center; color:var(--bad); background:none; border:1px solid var(--bad); }
+  .gate { align-self:stretch; border:1px solid var(--warn); border-radius:14px; padding:12px 14px; }
+  .gate .title { color:var(--warn); font-weight:600; margin-bottom:6px; }
+  .gate .ask { margin:8px 0; padding:10px 12px; background:#23262f; border-radius:10px; white-space:pre-wrap; }
+  .gate .ask .tool { font-size:12px; color:var(--dim); }
+  .gate .btns { display:flex; gap:8px; margin-top:8px; }
+  .gate button { border:0; border-radius:8px; padding:7px 18px; font-size:14px; cursor:pointer; }
+  .gate .yes { background:var(--ok); color:#0b1a10; } .gate .no { background:#3a3f4c; color:var(--text); }
+  .gate .chosen { outline:2px solid #fff; } .gate button:disabled { opacity:.45; cursor:default; }
+  .gate .note { font-size:12px; color:var(--dim); margin-top:6px; }
+  form { display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); align-items:flex-end; }
+  textarea { flex:1; resize:none; height:52px; background:#23262f; color:var(--text); border:1px solid var(--line);
+             border-radius:10px; padding:8px 10px; font:inherit; }
+  input[type=date] { background:#23262f; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:7px; font:inherit; }
+  form button { background:var(--acc); color:#06201a; border:0; border-radius:10px; padding:0 18px; height:40px; font-weight:600; cursor:pointer; }
+  form button:disabled { opacity:.5; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; padding:0 12px 12px; }
+  .chips button { background:none; border:1px solid var(--line); color:var(--dim); border-radius:99px; padding:4px 10px; font-size:13px; cursor:pointer; }
+  #side { overflow-y:auto; padding:12px 18px; }
+  #side h3 { font-size:13px; color:var(--dim); margin:14px 0 6px; font-weight:500; }
+  #side ul { list-style:none; margin:0; padding:0; }
+  #side li { padding:4px 0; border-bottom:1px dashed var(--line); font-size:14px; }
+  #side li .d { display:block; font-size:12px; color:var(--dim); }
+  .st-completed { color:var(--ok); } .st-in_progress { color:var(--warn); } .st-pending { color:var(--dim); }
+  .safe { font-size:13px; color:var(--dim); border-top:1px solid var(--line); padding:10px 18px; }
+  .busy { color:var(--dim); font-size:13px; align-self:flex-start; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Idle Cash Agent</h1>
+  <span id="mode" class="badge"></span>
+  <span id="trace" class="badge"></span>
+  <span class="sp"></span>
+  <button id="reset" type="button">새 대화</button>
+</header>
+<main>
+  <section class="panel">
+    <h2>에이전트와 대화</h2>
+    <div id="chat"></div>
+    <div class="chips" id="chips"></div>
+    <form id="f">
+      <input type="date" id="today" title="에이전트가 기준으로 삼을 오늘 날짜">
+      <textarea id="text" placeholder="예: 코인 지갑에 놀고 있는 돈 점검해줘"></textarea>
+      <button id="go">보내기</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>에이전트가 한 일</h2>
+    <div id="side">
+      <h3>할 일 목록</h3><ul id="todos"><li class="st-pending">아직 없음</li></ul>
+      <h3>이번 답까지 거친 단계</h3><ul id="steps"><li class="st-pending">아직 없음</li></ul>
+      <h3>기록</h3><ul id="logs"><li class="st-pending">실제 모델로 대화하면 logs/real_run/ 에 저장돼요</li></ul>
+    </div>
+    <div class="safe">실제 돈은 움직이지 않습니다. 승인해도 모의 실행 기록만 남고, 실제로 옮기는 건 본인 지갑에서 직접 합니다. 개인키는 묻지 않습니다.</div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const chat = $("chat");
+const EXAMPLES = ["코인 지갑에 놀고 있는 돈 점검해줘. 제안이 있으면 근거 확인하고 모의 실행까지 진행해.",
+  "SOL이랑 ETH 놀고 있는 거 점검해줘", "왜 Ethena는 추천 안 해?", "경기침체 경고 신호 기준 같이 정하자",
+  "남는 현금 주식으로 돌릴 때야?"];
+let stepsSoFar = [];
+
+function add(cls, text, who) {
+  if (who) { const w = document.createElement("div"); w.className = "who"; w.textContent = who; chat.appendChild(w); }
+  const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = text;
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d;
+}
+function busy(on) {
+  $("go").disabled = on; $("text").disabled = on;
+  let b = document.querySelector(".busy");
+  if (on && !b) { b = document.createElement("div"); b.className = "busy"; b.textContent = "에이전트가 확인하는 중…"; chat.appendChild(b); }
+  if (!on && b) b.remove();
+  chat.scrollTop = chat.scrollHeight;
+}
+function list(id, items, render) {
+  const ul = $(id); ul.replaceChildren();
+  if (!items.length) { const li = document.createElement("li"); li.className = "st-pending"; li.textContent = "아직 없음"; ul.appendChild(li); return; }
+  for (const it of items) ul.appendChild(render(it));
+}
+function showSide(r) {
+  if (r.todos && r.todos.length) list("todos", r.todos, (t) => {
+    const li = document.createElement("li"); li.className = "st-" + t.status;
+    li.textContent = ({completed:"✓ ", in_progress:"▶ ", pending:"○ "}[t.status] || "") + t.content; return li; });
+  stepsSoFar = stepsSoFar.concat(r.steps || []);
+  list("steps", stepsSoFar, (s) => {
+    const li = document.createElement("li"); li.textContent = s.label;
+    if (s.detail) { const d = document.createElement("span"); d.className = "d"; d.textContent = s.detail; li.appendChild(d); }
+    return li; });
+  if (r.log) list("logs", [r.log], (p) => { const li = document.createElement("li"); li.textContent = "저장: " + p; return li; });
+}
+function gate(asks) {
+  const g = document.createElement("div"); g.className = "gate";
+  const t = document.createElement("div"); t.className = "title"; t.textContent = "승인 화면: 허락을 기다리는 중 (여기서 멈춤)"; g.appendChild(t);
+  const answers = new Array(asks.length).fill(null);
+  asks.forEach((a, i) => {
+    const box = document.createElement("div"); box.className = "ask";
+    const tool = document.createElement("div"); tool.className = "tool"; tool.textContent = a.label; box.appendChild(tool);
+    box.appendChild(document.createTextNode(a.summary));
+    const btns = document.createElement("div"); btns.className = "btns";
+    const yes = document.createElement("button"); yes.className = "yes"; yes.textContent = "승인";
+    const no = document.createElement("button"); no.className = "no"; no.textContent = "거절";
+    const pick = (v) => { answers[i] = v; yes.classList.toggle("chosen", v); no.classList.toggle("chosen", !v);
+      if (answers.every((x) => x !== null)) { g.querySelectorAll("button").forEach((b) => b.disabled = true); answer(answers); } };
+    yes.onclick = () => pick(true); no.onclick = () => pick(false);
+    btns.append(yes, no); box.appendChild(btns); g.appendChild(box);
+  });
+  const n = document.createElement("div"); n.className = "note"; n.textContent = "승인해도 실제 돈은 움직이지 않고 모의 실행 기록만 남아요. 거절하면 아무것도 실행하지 않아요."; g.appendChild(n);
+  chat.appendChild(g); chat.scrollTop = chat.scrollHeight;
+}
+function handle(r) {
+  busy(false);
+  if (r.status === "error") { add("err", r.error); return; }
+  showSide(r);
+  if (r.status === "approval") { busy(false); $("go").disabled = true; $("text").disabled = true; gate(r.asks); return; }
+  add("agent", r.answer, "에이전트");
+}
+async function post(url, body) {
+  const res = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
+  return res.json();
+}
+async function answer(answers) {
+  add("user", answers.map((v) => v ? "승인" : "거절").join(", "));
+  busy(true); handle(await post("/api/decide", {answers}).catch((e) => ({status:"error", error:String(e)})));
+}
+$("f").onsubmit = async (e) => {
+  e.preventDefault(); const text = $("text").value.trim(); if (!text) return;
+  add("user", text); $("text").value = ""; stepsSoFar = []; busy(true);
+  handle(await post("/api/send", {text, today: $("today").value}).catch((e) => ({status:"error", error:String(e)})));
+};
+$("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("f").requestSubmit(); } });
+$("reset").onclick = async () => { await post("/api/reset", {}); chat.replaceChildren(); stepsSoFar = [];
+  list("todos", [], null); list("steps", [], null); $("go").disabled = false; $("text").disabled = false; };
+for (const ex of EXAMPLES) { const b = document.createElement("button"); b.type = "button"; b.textContent = ex.length > 22 ? ex.slice(0, 22) + "…" : ex;
+  b.title = ex; b.onclick = () => { $("text").value = ex; $("text").focus(); }; $("chips").appendChild(b); }
+fetch("/api/info").then((r) => r.json()).then((i) => {
+  $("today").value = i.today || "";
+  $("mode").textContent = i.demo ? "연습 모드: 대본 모델 (키 없이 화면 확인용)" : "실제 모델";
+  $("mode").className = "badge " + (i.demo ? "demo" : "real");
+  $("trace").textContent = i.tracing ? "LangSmith 추적 켜짐" + (i.project ? " · " + i.project : "") : "LangSmith 추적 꺼짐";
+});
+</script>
+</body>
+</html>

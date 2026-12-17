@@ -15,7 +15,14 @@ LangChain Deep Agents로 만들었고, 같은 기능을 MCP 서버로도 열어�
 ```
 pip install -r requirements.txt
 python tests/run_all.py   # 재생 80단계 + 테스트 4종을 한 번에, 끝에 실행 기록 묶음을 다시 만든다
+python web_app.py --demo  # 화면으로 보기: http://127.0.0.1:8765 (연습 모드, 키 없이)
 ```
+
+## 화면으로 쓰기 (web_app.py)
+브라우저에서 에이전트와 대화하고, 에이전트가 멈추면 **승인·거절 버튼**으로 답한다. 오른쪽에는 할 일 목록(write_todos)과 에이전트가 거친 단계(도구·서브에이전트 호출)가 바로 보인다. 새로 설치할 것은 없다(MCP 서버가 쓰는 starlette·uvicorn 그대로).
+- `python web_app.py`: 실제 모델(.env 필요). 대화는 `logs/real_run/<시간>-web.json`에 run_agent.py와 같은 모양으로 저장되고, `LANGSMITH_TRACING=true`면 LangSmith에도 남는다.
+- `python web_app.py --demo`: 연습 모드. 키 없이 화면을 확인하는 용도로, 모델 대신 정해진 순서(달러 코인 점검 → 근거 확인 서브에이전트 → 승인 질문)를 따른다. 도구·서브에이전트·승인 단계는 진짜다. 화면에 연습 모드라고 표시되고, 실제 모델 기록으로 저장하지 않는다.
+- 이 컴퓨터(127.0.0.1)에서만 열린다. 거절하면 아무것도 실행하지 않고 거절 도구만 부른다(터미널 실행과 같은 `idle_cash/runner.py` 규칙). 링크는 확인된 공식 주소만 보여 준다.
 
 ## 제출 자료
 - [핵심 실행 기록 묶음](docs/run_logs.md): 맨 앞에 실제 모델 실행 9건(사용자 PC, LangSmith 추적, `logs/real_run/`), 그 뒤에 엔진 기록 12건(실행·침묵·거절·보류·취소·경고·신호 알림)과 승인·거절이 담긴 에이전트 그래프 실행 기록
@@ -168,6 +175,8 @@ python mcp_server.py             # stdio (Claude Desktop)
 python mcp_server.py --http      # streamable HTTP, 이 컴퓨터(127.0.0.1:8000)에서만
 python mcp_server.py --http --public  # 다른 컴퓨터에서 접속, .env의 MCP_HTTP_TOKEN(32자 이상) 필요
 python run_agent.py 2026-12-12 --fresh   # Deep Agent + 승인 프롬프트 (.env 필요), 기록은 logs/real_run/ (순서: docs/real_run.md)
+python web_app.py --fresh       # 같은 에이전트를 브라우저 화면으로, 승인·거절 버튼 (http://127.0.0.1:8765)
+python tests/web_app_check.py   # 화면 점검: 승인 카드에서 멈춤, 승인은 모의 실행만, 거절은 실행 안 함
 ```
 
 ## 실제 지갑으로 데모 (팬텀)
