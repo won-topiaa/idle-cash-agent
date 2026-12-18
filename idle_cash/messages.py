@@ -205,6 +205,8 @@ def render_backtest(r: dict) -> str | None:
     t = m["train"]
     lines.append(f"  (학습 기간에는 연 {_pct(t['strategy']['cagr'], False)}, 최대 낙폭 {_pct(t['strategy']['mdd'], False)}."
                  f" 들고 있었으면 연 {_pct(t['buy_hold']['cagr'], False)}, 최대 낙폭 {_pct(t['buy_hold']['mdd'], False)})")
+    lines.append(f"  (전체 기간에는 연 {_pct(a['strategy']['cagr'], False)}, 최대 낙폭 {_pct(a['strategy']['mdd'], False)}."
+                 f" 들고 있었으면 연 {_pct(a['buy_hold']['cagr'], False)}, 최대 낙폭 {_pct(a['buy_hold']['mdd'], False)})")
     if r["best_is_mine"]:
         lines.append(f"- 학습 기간에서 가장 나은 조합도 지금 설정({_combo(m)})과 같았어.")
     else:
