@@ -29,7 +29,7 @@ python web_app.py --demo  # 화면으로 보기: http://127.0.0.1:8765 (연습 �
 ## 제출 자료
 - [핵심 실행 기록 묶음](docs/run_logs.md): 맨 앞에 실제 모델 실행 9건(사용자 PC, LangSmith 추적, `logs/real_run/`), 그 뒤에 엔진 기록 12건(실행·침묵·거절·보류·취소·경고·신호 알림)과 승인·거절이 담긴 에이전트 그래프 실행 기록
 - [기술 노트](docs/tech_note.md): Deep Agents 구성 단계, 가져다 쓴 것과 직접 만든 것, 한계
-- [데모 영상 대본](docs/demo_script.md): 2분 56초, 실사 이야기 + 에이전트 화면, 장면마다 근거 기록 파일
+- [데모 영상 대본](docs/demo_script.md): 2분 58초, 실사 이야기 + 에이전트 화면, 장면마다 근거 기록 파일
 - [신호 백테스트 결과](docs/backtest.md)
 
 ## 돈 넣을 곳 (data/venues.json, 16종)
