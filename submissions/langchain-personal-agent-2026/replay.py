@@ -24,7 +24,7 @@ def child(path: str, state: str, trace: str) -> dict:
     rec = json.load(open(path))
     entry = next(r for r in json.load(open(os.path.join(REC, "index.json")))["records"]
                  if r["file"] == os.path.basename(path))
-    KNOWN = {k["tool"]: k["why"] for k in entry.get("known_differences", [])}
+    KNOWN = {k["tool"]: k for k in entry.get("known_differences", [])}
     os.environ["IDLE_CASH_AGENT_STATE"] = state
     os.environ["IDLE_CASH_TRACE"] = trace
     os.environ["IDLE_CASH_SNAPSHOT"] = rec.get("snapshot") or "day1"
@@ -73,22 +73,15 @@ def child(path: str, state: str, trace: str) -> dict:
         if rt == "task":
             compared.append({"tool": rt, "result": "from record (subagent)"})
             continue
-        if rc == nc[:len(rc)] or rc == nc:
+        # same text; or the record kept only the first 6,000 characters (older logs) and the rest matches
+        if rc == nc or (len(rc) >= 6000 and nc.startswith(rc)):
             compared.append({"tool": rt, "result": "same"})
             continue
-        if rt in KNOWN and rc.startswith("Error") and nc.startswith("Error"):
-            compared.append({"tool": rt, "result": "known difference (both errors)", "why": KNOWN[rt]})
+        k = KNOWN.get(rt)
+        if k and rc.startswith(k["recorded_starts"]) and nc.startswith("Error"):
+            compared.append({"tool": rt, "result": "known difference (both errors)", "why": k["why"]})
             continue
-        try:  # the record may hold a cut-off copy: compare the decision field then
-            rd = json.loads(rc).get("decision")
-        except ValueError:
-            rd = None
-        try:
-            nd = json.loads(nc).get("decision")
-        except ValueError:
-            nd = None
-        compared.append({"tool": rt, "result": "same decision, text differs" if rd is not None and rd == nd
-                         else "differs", "recorded": rc[:160], "replayed": nc[:160]})
+        compared.append({"tool": rt, "result": "differs", "recorded": rc[:160], "replayed": nc[:160]})
     profile = json.load(open(os.path.join(ROOT, "profile.json")))
     replayed_record = {"messages": msgs, "turns": replayed_turns}
     gates = [json.loads(l) for l in open(trace)] if os.path.exists(trace) else []
@@ -109,6 +102,11 @@ def child(path: str, state: str, trace: str) -> dict:
 def main():
     idx = json.load(open(os.path.join(REC, "index.json")))["records"]
     only = set(sys.argv[1:])
+    by_file = {r["file"]: r for r in idx}
+    for f in list(only):  # a record that continues another run needs that run first
+        while by_file.get(f, {}).get("continues_from"):
+            f = by_file[f]["continues_from"]
+            only.add(f)
     tmp = tempfile.mkdtemp()
     states, results = {}, []
     for r in idx:

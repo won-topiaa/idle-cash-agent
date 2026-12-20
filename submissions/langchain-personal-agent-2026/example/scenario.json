@@ -8,9 +8,9 @@
   "cases": [
     "개인화 A",
     "개인화 B",
+    "거절(작은 풀 제외)",
     "경고(가정)",
     "무변화",
-    "보류(근거 부족)",
     "승인",
     "승인 거절",
     "이미 해결",
@@ -66,7 +66,7 @@
       "event": "daily_check",
       "expect": "reject",
       "story": "The real Save USDC pool shows 3.77%, above what we earn, but holds only $4.6M. Say once why we skip it.",
-      "case": "보류(근거 부족)",
+      "case": "거절(작은 풀 제외)",
       "jimin": "더 높은 금리(3.77%)의 작은 풀($4.6M)은 기준 미달이라 이유를 한 번만 말하고 넘어감."
     },
     {

@@ -211,9 +211,11 @@ def _context(state) -> list:
     msgs = (state or {}).get("messages", []) if isinstance(state, dict) else getattr(state, "messages", [])
     out = []
     for m in msgs:
-        if getattr(m, "type", "") in ("tool", "human"):
+        kind = getattr(m, "type", "")
+        if kind in ("tool", "human"):
             c = m.content
-            out.append(c if isinstance(c, str) else json.dumps(c, ensure_ascii=False))
+            out.append((getattr(m, "name", None) if kind == "tool" else "human",
+                        c if isinstance(c, str) else json.dumps(c, ensure_ascii=False)))
     return out
 
 

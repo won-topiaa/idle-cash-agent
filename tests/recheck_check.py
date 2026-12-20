@@ -56,6 +56,9 @@ script = iter([
 agent = A.build_agent(model=Scripted(messages=script))
 cfg = {"configurable": {"thread_id": "recheck"}}
 out = agent.invoke({"messages": [{"role": "user", "content": "놀고 있는 돈 점검해줘"}]}, cfg)
+import copy
+saved = copy.deepcopy(A.STATE.data)  # the saved proposal at the first stop, for the loophole checks below
+ctx = A._context(out)
 req = out["__interrupt__"][0].value["action_requests"][0]
 check("stop shows the server's own sentence", "승인할 내용(서버 기록 기준): 스테이블코인 $2,000.00" in req["description"])
 check("stop shows the failed re-check and the wrong figure",
@@ -79,5 +82,27 @@ check("trace: fail, refused, pass, executed in that order",
       == [("gate_recheck", "fail"), ("gate_refused", "hold"), ("gate_recheck", "pass"),
           ("crypto_answer", "paper_executed")])
 check("check_gate with no saved proposal fails", not check_gate("propose_move", "x", {}, [])["ok"])
+
+# loopholes found in review, now closed
+coin = json.dumps(A.run_coin_check.invoke({"today": "2026-12-12"}), ensure_ascii=False)
+prof = A._profile()
+g = lambda text, extra=(): check_gate("propose_move", text, saved, list(ctx) + list(extra), prof)
+good = "USDC 2,000개를 Jupiter Lend (Solana)에 넣으면 비용 빼고 연 3.22%, 한 달 약 $5.36야"
+check("the correct sentence passes", g(good)["ok"])
+check("another pool's name with its real numbers fails (destination is the pool's name, not USDC)",
+      not g("USDC 2,000개를 Aave v3에 넣으면 연 3.34%야")["ok"])
+check("SOL's numbers in a stablecoin sentence fail even when the SOL check ran",
+      not g("USDC 2,000개를 Jupiter Lend에 넣으면 연 5.05%, 한 달 $9.47야", [("run_coin_check", coin)])["ok"])
+check("a number glued to Korean text is still checked", not g("USDC 2,000개 Jupiter Lend 연7.9%야")["ok"])
+check("a sentence without the amount fails", not g("Jupiter Lend에 넣으면 연 3.22%야")["ok"])
+from idle_cash.recheck import check_record
+fake = {"messages": [{"type": "human", "content": "점검해줘"},
+                     {"type": "ai", "content": "", "tool_calls": [{"name": "propose_move", "args": {"summary": "x"}}]},
+                     {"type": "tool", "tool": "propose_move",
+                      "content": '{"decision": "hold", "mode": "paper", "reason": "recheck_failed"}'},
+                     {"type": "ai", "content": "옮겼어"}],
+        "turns": [{"approvals": [{"tool": "propose_move", "human": "approve"}]}]}
+check("check_record: approved but held (not executed) is not reported as executed",
+      not check_record(fake)["approval_state"][0]["ok"])
 print("RECHECK CHECK PASS" if not fails else f"RECHECK CHECK FAILED: {fails}")
 sys.exit(1 if fails else 0)

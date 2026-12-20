@@ -18,7 +18,7 @@ LangChain Deep Agents로 만들었고, 같은 기능을 MCP 서버로도 열어�
 ## 바로 돌려보기 (API 키·네트워크 없이)
 ```
 pip install -r requirements.txt
-python tests/run_all.py   # 재생 80단계 + 테스트 4종을 한 번에, 끝에 실행 기록 묶음을 다시 만든다
+python tests/run_all.py   # 재생 80단계, 지민 시나리오, 테스트까지 15가지를 한 번에, 끝에 실행 기록 묶음을 다시 만든다
 python web_app.py --demo  # 화면으로 보기: http://127.0.0.1:8765 (연습 모드, 키 없이)
 ```
 

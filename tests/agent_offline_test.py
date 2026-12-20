@@ -42,7 +42,7 @@ script = iter([
     call("get_evidence", {"option_id": "macro", "today": "2026-12-13"}, 11),
     call("screen_stocks", {"style": "momentum", "today": "2026-12-13"}, 12),
     AIMessage(content="경고 2개(200일선 아래, VIX 26.23)라 속도만 절반. 강한 섹터 에너지·헬스케어. SPY가 200일선 위로 오면 전부."),
-    call("propose_stock_plan", {"summary": "SPYx 230 + MRKx LLYx KOx", "today": "2026-12-13"}, 13),
+    call("propose_stock_plan", {"summary": "$460: SPYx $230, MRKx $77, LLYx $77, KOx $77", "today": "2026-12-13"}, 13),
     AIMessage(content="모의 매수로 기록했어."),
     # fourth turn: set warning/entry signals ahead of time
     call("list_signal_menu", {}, 14),
