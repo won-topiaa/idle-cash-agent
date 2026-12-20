@@ -28,7 +28,8 @@
   .msg.err { align-self:center; color:var(--bad); background:none; border:1px solid var(--bad); }
   .gate { align-self:stretch; border:1px solid var(--warn); border-radius:14px; padding:12px 14px; }
   .gate .title { color:var(--warn); font-weight:600; margin-bottom:6px; }
-  .gate .ask { margin:8px 0; padding:10px 12px; background:#23262f; border-radius:10px; white-space:pre-wrap; }
+  .gate .ask .check{margin-top:6px;font-size:12px;opacity:.75;white-space:pre-line}
+.gate .ask { margin:8px 0; padding:10px 12px; background:#23262f; border-radius:10px; white-space:pre-wrap; }
   .gate .ask .tool { font-size:12px; color:var(--dim); }
   .gate .btns { display:flex; gap:8px; margin-top:8px; }
   .gate button { border:0; border-radius:8px; padding:7px 18px; font-size:14px; cursor:pointer; }
@@ -126,6 +127,7 @@ function gate(asks) {
     const box = document.createElement("div"); box.className = "ask";
     const tool = document.createElement("div"); tool.className = "tool"; tool.textContent = a.label; box.appendChild(tool);
     box.appendChild(document.createTextNode(a.summary));
+    if (a.check) { const c = document.createElement("div"); c.className = "check"; c.textContent = a.check; box.appendChild(c); }
     const btns = document.createElement("div"); btns.className = "btns";
     const yes = document.createElement("button"); yes.className = "yes"; yes.textContent = "승인";
     const no = document.createElement("button"); no.className = "no"; no.textContent = "거절";

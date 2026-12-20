@@ -416,7 +416,7 @@
   ],
   "decision_log": [
     {
-      "at": "2026-12-16T06:44:46+00:00",
+      "at": "2026-12-20T12:34:44+00:00",
       "event": "crypto_check",
       "inputs": {
         "today": "2026-12-10",
@@ -428,7 +428,25 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:46+00:00",
+      "at": "2026-12-20T12:34:44+00:00",
+      "event": "gate_recheck",
+      "inputs": {
+        "tool": "propose_move",
+        "model_summary": "USDC 2,000개 Jupiter Lend"
+      },
+      "decision": "pass",
+      "pick": null,
+      "reason": null,
+      "evidence": [
+        {
+          "server_text": "스테이블코인 $2,000.00 (USDC, solana)를 Jupiter Lend (Solana) USDC (solana)로 옮기는 모의 실행",
+          "ok": true,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T12:34:44+00:00",
       "event": "crypto_answer",
       "inputs": {
         "choice": "approve",
@@ -440,7 +458,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:46+00:00",
+      "at": "2026-12-20T12:34:44+00:00",
       "event": "coin_check",
       "inputs": {
         "today": "2026-12-12"
@@ -459,7 +477,25 @@
       ]
     },
     {
-      "at": "2026-12-16T06:44:46+00:00",
+      "at": "2026-12-20T12:34:44+00:00",
+      "event": "gate_recheck",
+      "inputs": {
+        "tool": "propose_coin_move",
+        "model_summary": "SOL 39.5개 JitoSOL"
+      },
+      "decision": "pass",
+      "pick": null,
+      "reason": null,
+      "evidence": [
+        {
+          "server_text": "SOL 39.5개를 JitoSOL (유동성 스테이킹)에 두는 모의 실행",
+          "ok": true,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T12:34:44+00:00",
       "event": "coin_answer",
       "inputs": {
         "choice": "approve",
@@ -471,7 +507,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:46+00:00",
+      "at": "2026-12-20T12:34:45+00:00",
       "event": "invest_check",
       "inputs": {
         "today": "2026-12-13"
@@ -514,7 +550,25 @@
       ]
     },
     {
-      "at": "2026-12-16T06:44:46+00:00",
+      "at": "2026-12-20T12:34:45+00:00",
+      "event": "gate_recheck",
+      "inputs": {
+        "tool": "propose_stock_plan",
+        "model_summary": "SPYx 230 + MRKx LLYx KOx"
+      },
+      "decision": "pass",
+      "pick": null,
+      "reason": null,
+      "evidence": [
+        {
+          "server_text": "토큰화 주식 모의 매수 $460.00: SPYx $230.00, MRKx $76.67, LLYx $76.67, KOx $76.67",
+          "ok": true,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T12:34:45+00:00",
       "event": "invest_answer",
       "inputs": {
         "choice": "approve",
@@ -526,7 +580,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:46+00:00",
+      "at": "2026-12-20T12:34:45+00:00",
       "event": "signal_draft",
       "inputs": {
         "request": {
@@ -553,7 +607,25 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:46+00:00",
+      "at": "2026-12-20T12:34:45+00:00",
+      "event": "gate_recheck",
+      "inputs": {
+        "tool": "save_signal_plan",
+        "model_summary": ""
+      },
+      "decision": "pass",
+      "pick": null,
+      "reason": null,
+      "evidence": [
+        {
+          "server_text": "경고·진입 신호 계획 저장 (4개 지표: S&P 500이 10개월 평균 위인가(월말 기준), Baa 회사채 - 10년 국채 금리차, VIX 공포지수, 삼의 법칙)",
+          "ok": true,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T12:34:45+00:00",
       "event": "signal_answer",
       "inputs": {
         "choice": "approve"
@@ -564,7 +636,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:46+00:00",
+      "at": "2026-12-20T12:34:45+00:00",
       "event": "signal_backtest",
       "inputs": {
         "which": "saved"
@@ -575,7 +647,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:47+00:00",
+      "at": "2026-12-20T12:34:45+00:00",
       "event": "signal_alert",
       "inputs": {
         "as_of": "2007-11-30"
@@ -586,7 +658,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:47+00:00",
+      "at": "2026-12-20T12:34:45+00:00",
       "event": "signal_draft",
       "inputs": {
         "request": {
@@ -607,7 +679,25 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:47+00:00",
+      "at": "2026-12-20T12:34:45+00:00",
+      "event": "gate_recheck",
+      "inputs": {
+        "tool": "save_signal_plan",
+        "model_summary": ""
+      },
+      "decision": "pass",
+      "pick": null,
+      "reason": null,
+      "evidence": [
+        {
+          "server_text": "경고·진입 신호 계획 저장 (4개 지표: S&P 500이 10개월 평균 위인가(월말 기준), 12-1개월 모멘텀, Baa 회사채 - 10년 국채 금리차, VIX 공포지수)",
+          "ok": true,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T12:34:45+00:00",
       "event": "user_plan_draft",
       "inputs": {
         "request": {
@@ -628,7 +718,25 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:47+00:00",
+      "at": "2026-12-20T12:34:45+00:00",
+      "event": "gate_recheck",
+      "inputs": {
+        "tool": "save_user_plan",
+        "model_summary": ""
+      },
+      "decision": "pass",
+      "pick": null,
+      "reason": null,
+      "evidence": [
+        {
+          "server_text": "내 투자 계획 저장 (한 번에 살 최대 금액($) 없음 → $100; 매수 가능 목록 28종목 → 4종목 (SPYx, AAPLx, NVDAx, KOx)). 저장하면 다음 점검부터 이 기준으로 판단",
+          "ok": true,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T12:34:45+00:00",
       "event": "user_plan_answer",
       "inputs": {
         "choice": "approve"
@@ -639,7 +747,7 @@
       "evidence": []
     },
     {
-      "at": "2026-12-16T06:44:47+00:00",
+      "at": "2026-12-20T12:34:45+00:00",
       "event": "portfolio_build",
       "inputs": {
         "request": {

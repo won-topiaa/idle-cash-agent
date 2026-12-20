@@ -36,10 +36,11 @@ def run_turn(agent, cfg, user_msg: str, decide, show=print) -> tuple[dict, dict]
     while out.get("__interrupt__"):
         decisions = []
         for req in requests_of(out["__interrupt__"][0]):
-            show(f"\n[승인 필요] {req['name']}\n{req['args'].get('summary') or json.dumps(req['args'], ensure_ascii=False)}")
+            show(f"\n[승인 필요] {req['name']}\n{req['description']}\n에이전트 설명: "
+                 f"{req['args'].get('summary') or json.dumps(req['args'], ensure_ascii=False)}")
             yes = bool(decide(req))
             approvals.append({"tool": req["name"], "asked": json.dumps(req["args"], ensure_ascii=False)[:2000],
-                              "human": "approve" if yes else "reject"})
+                              "server_check": req["description"][:1000], "human": "approve" if yes else "reject"})
             decisions.append({"type": "approve"} if yes else {"type": "reject", "message": reject_message(req["name"])})
         out = agent.invoke(Command(resume={"decisions": decisions}), cfg)
     final = filter_links(text_of(out["messages"][-1].content))
@@ -47,7 +48,7 @@ def run_turn(agent, cfg, user_msg: str, decide, show=print) -> tuple[dict, dict]
 
 
 def message_log(m) -> dict:
-    d = {"type": m.type, "content": text_of(m.content)[:6000]}
+    d = {"type": m.type, "content": text_of(m.content)[:20000]}
     if getattr(m, "tool_calls", None):
         d["tool_calls"] = [{"name": t["name"], "args": t["args"]} for t in m.tool_calls]
     if m.type == "tool":

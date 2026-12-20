@@ -167,7 +167,13 @@ from idle_cash.state import State
 saved = State(os.environ["IDLE_CASH_AGENT_STATE"]).data["signals"]["plan"]
 vix = [i for i in saved["items"] if i["id"] == "vix"][0]
 assert vix["warn"]["value"] == 30, vix  # still the plan the user approved earlier
-rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
+all_rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
+gates = [r for r in all_rows if r["event"] == "gate_recheck"]
+rows = [r for r in all_rows if r["event"] != "gate_recheck"]
+# every approval stop got one code re-check, built from the server's saved proposal, and all passed
+assert [g["inputs"]["tool"] for g in gates] == ["propose_move", "propose_coin_move", "propose_stock_plan",
+                                                 "save_signal_plan", "save_signal_plan", "save_user_plan"], gates
+assert all(g["decision"] == "pass" and g["evidence"][0]["server_text"] for g in gates), gates
 assert [r["event"] for r in rows] == ["crypto_check", "crypto_answer", "coin_check", "coin_answer",
                                       "invest_check", "invest_answer", "signal_draft", "signal_answer", "signal_backtest", "signal_alert", "signal_draft",
                                       "user_plan_draft", "user_plan_answer", "portfolio_build"], rows
@@ -177,7 +183,7 @@ assert rows[0]["decision"] == "propose" and rows[0]["pick"], rows[0]
 print("trace:", [(r["event"], r["decision"], r["pick"]) for r in rows])
 os.makedirs(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "traces"), exist_ok=True)
 json.dump({"note": "Real Deep Agents graph, real tools and approval gates; the model's words are scripted (no API key).",
-           "turns": TURNS, "decision_log": rows},
+           "turns": TURNS, "decision_log": all_rows},
           open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "traces", "agent_offline.json"), "w"),
           indent=2, ensure_ascii=False)
 print("AGENT OFFLINE PASS")

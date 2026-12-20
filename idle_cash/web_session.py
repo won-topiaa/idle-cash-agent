@@ -70,6 +70,7 @@ class Session:
         decisions = []
         for req, yes in zip(self.pending, answers):
             self.turn["approvals"].append({"tool": req["name"], "asked": json.dumps(req["args"], ensure_ascii=False)[:2000],
+                                           "server_check": req.get("description", "")[:1000],
                                            "human": "approve" if yes else "reject"})
             decisions.append({"type": "approve"} if yes else {"type": "reject", "message": reject_message(req["name"])})
         self.pending = []
@@ -85,7 +86,8 @@ class Session:
         if out.get("__interrupt__"):
             self.pending = requests_of(out["__interrupt__"][0])
             asks = [{"tool": r["name"], "label": LABELS.get(r["name"], r["name"]),
-                     "summary": filter_links(r["args"].get("summary") or json.dumps(r["args"], ensure_ascii=False))}
+                     "summary": filter_links(r["args"].get("summary") or json.dumps(r["args"], ensure_ascii=False)),
+                     "check": r.get("description", "")}
                     for r in self.pending]
             return {"status": "approval", "steps": steps, "todos": todos, "asks": asks}
         final = filter_links(text_of(out["messages"][-1].content))

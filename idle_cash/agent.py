@@ -28,6 +28,8 @@ from .evidence import venue_evidence, pool_evidence, why_not, fetch_source, coin
 from .coins import coin_check, coin_answer, rank as rank_coin_options
 from .messages import render_coin
 from .trace import record
+from .recheck import check_gate
+from .approval import pending_summary
 from .stocks import invest_check, invest_answer, screen, sector_momentum, macro_flags, stock_evidence
 from .messages import render_invest
 from .safety import attach_site
@@ -195,10 +197,61 @@ def screen_stocks(style: str = "momentum", ticker: str | None = None, today: str
     return out
 
 
+# ---------- code re-check at the approval stop (recheck.py) ----------
+# The approval text the person reads is built from the engine's saved proposal, and the model's own sentence is
+# checked against data once. LAST_GATE keeps that check, so a gated tool whose check failed does not run even if
+# it is approved (it returns "hold" with the reason, and the person is asked again with a corrected sentence).
+LAST_GATE: dict[str, dict] = {}
+_GATE_LOGGED: set[str] = set()
+_KIND = {"propose_move": "crypto", "propose_coin_move": "coin", "propose_stock_plan": "invest",
+         "save_signal_plan": "signal", "save_user_plan": "user_plan"}
+
+
+def _context(state) -> list:
+    msgs = (state or {}).get("messages", []) if isinstance(state, dict) else getattr(state, "messages", [])
+    out = []
+    for m in msgs:
+        if getattr(m, "type", "") in ("tool", "human"):
+            c = m.content
+            out.append(c if isinstance(c, str) else json.dumps(c, ensure_ascii=False))
+    return out
+
+
+def gate_description(tool_call, state, runtime) -> str:
+    """What the person sees at the approval stop: the server's own sentence, the model's sentence, the re-check."""
+    name, args = tool_call["name"], tool_call.get("args", {})
+    server = pending_summary(STATE, _KIND[name]) if name in _KIND else "직전 모의 실행 되돌리기"
+    if name in _KIND:
+        chk = check_gate(name, args.get("summary", ""), STATE.data, _context(state), _profile())
+    else:
+        chk = {"tool": name, "ok": True, "problems": []}
+    LAST_GATE[name] = chk
+    key = tool_call.get("id") or json.dumps(tool_call, sort_keys=True, ensure_ascii=False, default=str)
+    if key not in _GATE_LOGGED:  # the middleware can build the text more than once per stop
+        _GATE_LOGGED.add(key)
+        record("gate_recheck", {"tool": name, "model_summary": args.get("summary", "")},
+               {"decision": "pass" if chk["ok"] else "fail", "details": {"reason": "; ".join(chk["problems"]) or None}},
+               evidence=[{"server_text": server, "ok": chk["ok"], "problems": chk["problems"]}])
+    verdict = "재검증 통과" if chk["ok"] else "재검증 실패: " + "; ".join(chk["problems"]) + " (승인해도 실행하지 않음)"
+    return f"승인할 내용(서버 기록 기준): {server or '저장된 제안 없음'}\n코드 재검증: {verdict}"
+
+
+def _refused(name: str) -> dict | None:
+    chk = LAST_GATE.pop(name, None)
+    if chk and not chk["ok"]:
+        res = {"decision": "hold", "mode": "paper", "reason": "recheck_failed", "problems": chk["problems"],
+               "note": "모델이 쓴 승인 문장이 저장된 제안·자료와 맞지 않아 실행하지 않았어. 문장을 고쳐 다시 물어볼 것."}
+        record("gate_refused", {"tool": name}, res)
+        return res
+    return None
+
+
 # ---------- act (all gated by interrupt_on, paper mode) ----------
 @tool
 def propose_move(summary: str, today: str | None = None) -> dict:
     """Run the pending crypto proposal in PAPER mode. Only after the human approved it (interrupt)."""
+    if (r := _refused("propose_move")):
+        return r
     res = answer(STATE, "approve", _today(today))
     STATE.save()
     record("crypto_answer", {"choice": "approve", "summary": summary}, res)
@@ -226,6 +279,8 @@ def record_decline(today: str | None = None) -> dict:
 @tool
 def propose_coin_move(summary: str, today: str | None = None) -> dict:
     """Run the pending SOL/ETH proposal in PAPER mode. Only after the human approved it (interrupt)."""
+    if (r := _refused("propose_coin_move")):
+        return r
     res = coin_answer(STATE, "approve", _today(today))
     STATE.save()
     record("coin_answer", {"choice": "approve", "summary": summary}, res)
@@ -253,6 +308,8 @@ def record_coin_decline(today: str | None = None) -> dict:
 @tool
 def propose_stock_plan(summary: str, today: str | None = None) -> dict:
     """Record the pending tokenized-stock plan as a PAPER buy. Only after the human approved it (interrupt)."""
+    if (r := _refused("propose_stock_plan")):
+        return r
     res = invest_answer(STATE, "approve", _today(today))
     STATE.save()
     record("invest_answer", {"choice": "approve", "summary": summary}, res)
@@ -300,6 +357,8 @@ def draft_signal_plan(request: dict, today: str | None = None) -> dict:
 @tool
 def save_signal_plan(today: str | None = None) -> dict:
     """Save the pending draft signal plan. Only after the human approved it (interrupt)."""
+    if (r := _refused("save_signal_plan")):
+        return r
     res = signal_answer(STATE, "approve", _today(today))
     STATE.save()
     record("signal_answer", {"choice": "approve"}, res)
@@ -361,6 +420,8 @@ def draft_user_plan(request: dict, today: str | None = None) -> dict:
 def save_user_plan(today: str | None = None) -> dict:
     """Save the pending draft of the user's plan. Only after the human approved it (interrupt). Every later check
     uses it. If the human says no, call draft_user_plan with {"discard": true} instead."""
+    if (r := _refused("save_user_plan")):
+        return r
     res = user_plan_answer(STATE, "approve", _today(today))
     STATE.save()
     record("user_plan_answer", {"choice": "approve"}, res)
@@ -507,9 +568,9 @@ TOOLS = [get_wallet_balances, get_user_profile, run_daily_check, run_coin_check,
          run_invest_check, screen_stocks, propose_stock_plan, cancel_stock_plan, record_invest_decline,
          list_signal_menu, draft_signal_plan, save_signal_plan, record_signal_decline, backtest_signal_plan,
          check_signal_alerts, draft_user_plan, save_user_plan, build_portfolio]
-GATED = {"propose_move": True, "cancel_last_move": True, "propose_coin_move": True, "cancel_coin_move": True,
-         "propose_stock_plan": True, "cancel_stock_plan": True, "save_signal_plan": True,
-         "save_user_plan": True}
+_GATE = {"allowed_decisions": ["approve", "reject"], "description": gate_description}
+GATED = {name: _GATE for name in ("propose_move", "cancel_last_move", "propose_coin_move", "cancel_coin_move",
+                                  "propose_stock_plan", "cancel_stock_plan", "save_signal_plan", "save_user_plan")}
 
 
 def build_agent(model=None):
