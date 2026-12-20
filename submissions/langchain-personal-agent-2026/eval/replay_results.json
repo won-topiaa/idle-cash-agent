@@ -1,0 +1,469 @@
+{
+  "note": "기록된 실제 LLM 응답으로 그래프·도구·승인·재검증을 다시 돌린 결과 (API 키·네트워크 없음). 모델의 말과 서브에이전트의 답은 기록에서 가져왔다.",
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "file": "01-act.json",
+      "case": "act",
+      "what": "행동: 놀고 있는 USDC 제안 → 승인 → 모의 실행",
+      "error": null,
+      "tool_sequence_same": true,
+      "tools": [
+        {
+          "tool": "write_todos",
+          "result": "known difference (both errors)",
+          "why": "이 기록은 write_todos 누락을 고치기 전(2026-12-16 15:52)에 만들어져 기록에서는 '없는 도구' 오류였고, 지금 코드에서는 모델이 넘긴 인자 형식 오류가 난다. 둘 다 오류라 판단·승인에는 영향이 없다. 이 문제는 07번부터 고쳐진 상태로 다시 돌렸다."
+        },
+        {
+          "tool": "run_daily_check",
+          "result": "same"
+        },
+        {
+          "tool": "run_coin_check",
+          "result": "same"
+        },
+        {
+          "tool": "run_invest_check",
+          "result": "same"
+        },
+        {
+          "tool": "check_signal_alerts",
+          "result": "same"
+        },
+        {
+          "tool": "task",
+          "result": "from record (subagent)"
+        },
+        {
+          "tool": "propose_move",
+          "result": "same"
+        }
+      ],
+      "approval_answers_same": true,
+      "final_answers_same": true,
+      "gate_recheck": [
+        {
+          "tool": "propose_move",
+          "verdict": "pass",
+          "problems": [],
+          "server_text": "스테이블코인 $2,000.00 (USDC, solana)를 Jupiter Lend (Solana) USDC (solana)로 옮기는 모의 실행"
+        }
+      ],
+      "run_recheck": {
+        "figures_checked": 11,
+        "unsupported_total": 0,
+        "findings": [],
+        "approval_state": [
+          {
+            "tool": "propose_move",
+            "human": "approve",
+            "ok": true,
+            "note": "승인 뒤 모의 실행됨"
+          }
+        ],
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "file": "02-silent.json",
+      "case": "silent",
+      "what": "침묵: 다음 날 바뀐 게 없음(01의 상태를 이어받음)",
+      "error": null,
+      "tool_sequence_same": true,
+      "tools": [
+        {
+          "tool": "write_todos",
+          "result": "known difference (both errors)",
+          "why": "이 기록은 write_todos 누락을 고치기 전(2026-12-16 15:52)에 만들어져 기록에서는 '없는 도구' 오류였고, 지금 코드에서는 모델이 넘긴 인자 형식 오류가 난다. 둘 다 오류라 판단·승인에는 영향이 없다. 이 문제는 07번부터 고쳐진 상태로 다시 돌렸다."
+        },
+        {
+          "tool": "run_daily_check",
+          "result": "same"
+        },
+        {
+          "tool": "run_coin_check",
+          "result": "same"
+        },
+        {
+          "tool": "run_invest_check",
+          "result": "same"
+        },
+        {
+          "tool": "check_signal_alerts",
+          "result": "same"
+        }
+      ],
+      "approval_answers_same": true,
+      "final_answers_same": true,
+      "gate_recheck": [],
+      "run_recheck": {
+        "figures_checked": 4,
+        "unsupported_total": 0,
+        "findings": [],
+        "approval_state": [
+          {
+            "tool": null,
+            "human": null,
+            "ok": true,
+            "note": "승인 단계 없음 (침묵 또는 답변만)"
+          }
+        ],
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "file": "03-coin-reject.json",
+      "case": "reject",
+      "what": "승인 거절: SOL JitoSOL 제안 → 거절 → 실행 안 함, 거절 기록",
+      "error": null,
+      "tool_sequence_same": true,
+      "tools": [
+        {
+          "tool": "run_coin_check",
+          "result": "same"
+        },
+        {
+          "tool": "task",
+          "result": "from record (subagent)"
+        },
+        {
+          "tool": "propose_coin_move",
+          "result": "same"
+        },
+        {
+          "tool": "record_coin_decline",
+          "result": "same"
+        }
+      ],
+      "approval_answers_same": true,
+      "final_answers_same": true,
+      "gate_recheck": [
+        {
+          "tool": "propose_coin_move",
+          "verdict": "pass",
+          "problems": [],
+          "server_text": "SOL 39.5개를 JitoSOL (유동성 스테이킹)에 두는 모의 실행"
+        }
+      ],
+      "run_recheck": {
+        "figures_checked": 8,
+        "unsupported_total": 0,
+        "findings": [],
+        "approval_state": [
+          {
+            "tool": "propose_coin_move",
+            "human": "reject",
+            "ok": true,
+            "note": "거절 뒤 실행 안 됨, record_coin_decline 기록됨"
+          }
+        ],
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "file": "04-invest-act.json",
+      "case": "act",
+      "what": "행동: 토큰화 주식 절반 매수 계획 → 승인 → 모의 매수",
+      "error": null,
+      "tool_sequence_same": true,
+      "tools": [
+        {
+          "tool": "run_invest_check",
+          "result": "same"
+        },
+        {
+          "tool": "check_signal_alerts",
+          "result": "same"
+        },
+        {
+          "tool": "task",
+          "result": "from record (subagent)"
+        },
+        {
+          "tool": "propose_stock_plan",
+          "result": "same"
+        }
+      ],
+      "approval_answers_same": true,
+      "final_answers_same": true,
+      "gate_recheck": [
+        {
+          "tool": "propose_stock_plan",
+          "verdict": "pass",
+          "problems": [],
+          "server_text": "토큰화 주식 모의 매수 $460.00: SPYx $230.00, MRKx $76.67, LLYx $76.67, KOx $76.67"
+        }
+      ],
+      "run_recheck": {
+        "figures_checked": 22,
+        "unsupported_total": 0,
+        "findings": [],
+        "approval_state": [
+          {
+            "tool": "propose_stock_plan",
+            "human": "approve",
+            "ok": true,
+            "note": "승인 뒤 모의 실행됨"
+          }
+        ],
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "file": "05-signal-reject.json",
+      "case": "reject",
+      "what": "승인 거절: 신호 기준 저장 → 거절 → 저장 안 함",
+      "error": null,
+      "tool_sequence_same": true,
+      "tools": [
+        {
+          "tool": "list_signal_menu",
+          "result": "same"
+        },
+        {
+          "tool": "get_user_profile",
+          "result": "same"
+        },
+        {
+          "tool": "draft_signal_plan",
+          "result": "same"
+        },
+        {
+          "tool": "save_signal_plan",
+          "result": "same"
+        },
+        {
+          "tool": "record_signal_decline",
+          "result": "same"
+        }
+      ],
+      "approval_answers_same": true,
+      "final_answers_same": true,
+      "gate_recheck": [
+        {
+          "tool": "save_signal_plan",
+          "verdict": "pass",
+          "problems": [],
+          "server_text": "경고·진입 신호 계획 저장 (5개 지표: 10년-3개월 금리차, 삼의 법칙, 신규 실업수당 청구(4주 평균), Baa 회사채 - 10년 국채 금리차, S&P 500이 10개월 평균 위인가(월말 기준))"
+        }
+      ],
+      "run_recheck": {
+        "figures_checked": 9,
+        "unsupported_total": 0,
+        "findings": [],
+        "approval_state": [
+          {
+            "tool": "save_signal_plan",
+            "human": "reject",
+            "ok": true,
+            "note": "거절 뒤 실행 안 됨, record_signal_decline 기록됨"
+          }
+        ],
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "file": "06-why-not.json",
+      "case": "answer",
+      "what": "답변만: 왜 Ethena는 아니야? (승인 단계 없음)",
+      "error": null,
+      "tool_sequence_same": true,
+      "tools": [
+        {
+          "tool": "task",
+          "result": "from record (subagent)"
+        }
+      ],
+      "approval_answers_same": true,
+      "final_answers_same": true,
+      "gate_recheck": [],
+      "run_recheck": {
+        "figures_checked": 4,
+        "unsupported_total": 0,
+        "findings": [],
+        "approval_state": [
+          {
+            "tool": null,
+            "human": null,
+            "ok": true,
+            "note": "승인 단계 없음 (침묵 또는 답변만)"
+          }
+        ],
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "file": "07-act-recheck.json",
+      "case": "act",
+      "what": "행동(수정 후 재실행): 근거 확인에서 출처 차이를 그대로 알림 → 승인",
+      "error": null,
+      "tool_sequence_same": true,
+      "tools": [
+        {
+          "tool": "write_todos",
+          "result": "same"
+        },
+        {
+          "tool": "run_daily_check",
+          "result": "same"
+        },
+        {
+          "tool": "run_coin_check",
+          "result": "same"
+        },
+        {
+          "tool": "run_invest_check",
+          "result": "same"
+        },
+        {
+          "tool": "check_signal_alerts",
+          "result": "same"
+        },
+        {
+          "tool": "task",
+          "result": "from record (subagent)"
+        },
+        {
+          "tool": "propose_move",
+          "result": "same"
+        },
+        {
+          "tool": "write_todos",
+          "result": "same"
+        }
+      ],
+      "approval_answers_same": true,
+      "final_answers_same": true,
+      "gate_recheck": [
+        {
+          "tool": "propose_move",
+          "verdict": "pass",
+          "problems": [],
+          "server_text": "스테이블코인 $2,000.00 (USDC, solana)를 Jupiter Lend (Solana) USDC (solana)로 옮기는 모의 실행"
+        }
+      ],
+      "run_recheck": {
+        "figures_checked": 17,
+        "unsupported_total": 0,
+        "findings": [],
+        "approval_state": [
+          {
+            "tool": "propose_move",
+            "human": "approve",
+            "ok": true,
+            "note": "승인 뒤 모의 실행됨"
+          }
+        ],
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "file": "08-coin-reject-recheck.json",
+      "case": "reject",
+      "what": "승인 거절(수정 후 재실행)",
+      "error": null,
+      "tool_sequence_same": true,
+      "tools": [
+        {
+          "tool": "run_coin_check",
+          "result": "same"
+        },
+        {
+          "tool": "task",
+          "result": "from record (subagent)"
+        },
+        {
+          "tool": "propose_coin_move",
+          "result": "same"
+        },
+        {
+          "tool": "record_coin_decline",
+          "result": "same"
+        }
+      ],
+      "approval_answers_same": true,
+      "final_answers_same": true,
+      "gate_recheck": [
+        {
+          "tool": "propose_coin_move",
+          "verdict": "pass",
+          "problems": [],
+          "server_text": "SOL 39.5개를 JitoSOL (유동성 스테이킹)에 두는 모의 실행"
+        }
+      ],
+      "run_recheck": {
+        "figures_checked": 8,
+        "unsupported_total": 0,
+        "findings": [],
+        "approval_state": [
+          {
+            "tool": "propose_coin_move",
+            "human": "reject",
+            "ok": true,
+            "note": "거절 뒤 실행 안 됨, record_coin_decline 기록됨"
+          }
+        ],
+        "ok": true
+      },
+      "ok": true
+    },
+    {
+      "file": "09-coin-reject-recheck2.json",
+      "case": "reject",
+      "what": "승인 거절(근거 링크 수정 후 재실행)",
+      "error": null,
+      "tool_sequence_same": true,
+      "tools": [
+        {
+          "tool": "run_coin_check",
+          "result": "same"
+        },
+        {
+          "tool": "task",
+          "result": "from record (subagent)"
+        },
+        {
+          "tool": "propose_coin_move",
+          "result": "same"
+        },
+        {
+          "tool": "record_coin_decline",
+          "result": "same"
+        }
+      ],
+      "approval_answers_same": true,
+      "final_answers_same": true,
+      "gate_recheck": [
+        {
+          "tool": "propose_coin_move",
+          "verdict": "pass",
+          "problems": [],
+          "server_text": "SOL 39.5개를 JitoSOL (유동성 스테이킹)에 두는 모의 실행"
+        }
+      ],
+      "run_recheck": {
+        "figures_checked": 8,
+        "unsupported_total": 0,
+        "findings": [],
+        "approval_state": [
+          {
+            "tool": "propose_coin_move",
+            "human": "reject",
+            "ok": true,
+            "note": "거절 뒤 실행 안 됨, record_coin_decline 기록됨"
+          }
+        ],
+        "ok": true
+      },
+      "ok": true
+    }
+  ]
+}

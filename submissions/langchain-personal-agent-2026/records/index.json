@@ -1,0 +1,80 @@
+{
+  "note": "사용자 PC에서 실제 LLM으로 돌린 실행 기록 9건(2026-12-16). 파일 내용은 logs/real_run/의 원본과 바이트 단위로 같고, 이름만 사례 순서대로 붙였다. 재검증(recheck)은 이 기록이 만들어진 뒤에 추가되어 replay.py로 다시 검사한다.",
+  "records": [
+    {
+      "file": "01-act.json",
+      "original": "logs/real_run/20261216-155222-act.json",
+      "case": "act",
+      "what": "행동: 놀고 있는 USDC 제안 → 승인 → 모의 실행",
+      "continues_from": null,
+      "known_differences": [
+        {
+          "tool": "write_todos",
+          "why": "이 기록은 write_todos 누락을 고치기 전(2026-12-16 15:52)에 만들어져 기록에서는 '없는 도구' 오류였고, 지금 코드에서는 모델이 넘긴 인자 형식 오류가 난다. 둘 다 오류라 판단·승인에는 영향이 없다. 이 문제는 07번부터 고쳐진 상태로 다시 돌렸다."
+        }
+      ]
+    },
+    {
+      "file": "02-silent.json",
+      "original": "logs/real_run/20261216-155236-silent.json",
+      "case": "silent",
+      "what": "침묵: 다음 날 바뀐 게 없음(01의 상태를 이어받음)",
+      "continues_from": "01-act.json",
+      "known_differences": [
+        {
+          "tool": "write_todos",
+          "why": "이 기록은 write_todos 누락을 고치기 전(2026-12-16 15:52)에 만들어져 기록에서는 '없는 도구' 오류였고, 지금 코드에서는 모델이 넘긴 인자 형식 오류가 난다. 둘 다 오류라 판단·승인에는 영향이 없다. 이 문제는 07번부터 고쳐진 상태로 다시 돌렸다."
+        }
+      ]
+    },
+    {
+      "file": "03-coin-reject.json",
+      "original": "logs/real_run/20261216-155256-coin-reject.json",
+      "case": "reject",
+      "what": "승인 거절: SOL JitoSOL 제안 → 거절 → 실행 안 함, 거절 기록",
+      "continues_from": null
+    },
+    {
+      "file": "04-invest-act.json",
+      "original": "logs/real_run/20261216-155336-invest.json",
+      "case": "act",
+      "what": "행동: 토큰화 주식 절반 매수 계획 → 승인 → 모의 매수",
+      "continues_from": null
+    },
+    {
+      "file": "05-signal-reject.json",
+      "original": "logs/real_run/20261216-155400-signal-reject.json",
+      "case": "reject",
+      "what": "승인 거절: 신호 기준 저장 → 거절 → 저장 안 함",
+      "continues_from": null
+    },
+    {
+      "file": "06-why-not.json",
+      "original": "logs/real_run/20261216-155419-why-not.json",
+      "case": "answer",
+      "what": "답변만: 왜 Ethena는 아니야? (승인 단계 없음)",
+      "continues_from": null
+    },
+    {
+      "file": "07-act-recheck.json",
+      "original": "logs/real_run/20261216-161144-act-recheck.json",
+      "case": "act",
+      "what": "행동(수정 후 재실행): 근거 확인에서 출처 차이를 그대로 알림 → 승인",
+      "continues_from": null
+    },
+    {
+      "file": "08-coin-reject-recheck.json",
+      "original": "logs/real_run/20261216-161207-coin-reject-recheck.json",
+      "case": "reject",
+      "what": "승인 거절(수정 후 재실행)",
+      "continues_from": null
+    },
+    {
+      "file": "09-coin-reject-recheck2.json",
+      "original": "logs/real_run/20261216-163423-coin-reject-recheck2.json",
+      "case": "reject",
+      "what": "승인 거절(근거 링크 수정 후 재실행)",
+      "continues_from": null
+    }
+  ]
+}
