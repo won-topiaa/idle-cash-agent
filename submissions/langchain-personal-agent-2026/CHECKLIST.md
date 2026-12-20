@@ -4,8 +4,8 @@
 
 ## 1. 고정 커밋
 
-- 제출 기준은 태그 **`submission-2026-12-22`** 가 가리키는 커밋입니다. 이 파일은 그 커밋 안에 들어 있어 자기 해시를 적을 수 없으므로, 해시는 제출 ZIP의 `00_읽어주세요.txt`와 AIFactory 제출 메모에 적었습니다.
-- 확인: `git rev-parse submission-2026-12-22`
+- 제출 기준 커밋 해시는 제출 ZIP의 `00_읽어주세요.txt`와 AIFactory 제출 메모에 적었습니다. 이 파일은 그 커밋 안에 들어 있어 자기 해시를 적을 수 없습니다.
+- 그 커밋은 `main`에서 이 점검표가 마지막으로 바뀐 커밋입니다: `git log -1 --format=%h -- submissions/langchain-personal-agent-2026/CHECKLIST.md`
 
 ## 2. 대회 제출물 5가지
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | 10쪽 설명서: 작품명, 팀명, 문제, 사용 전후 | `description.pdf` (A4 10쪽, 팀 원토피아) | 준비됨 |
 | 3분 이내 영상: 사용자와 문제 → 정상 작동 → 중복·정정·거절 → 결과 | `demo.mp4` (2분 57초, 1080p, 영어 내레이션·한국어 자막). 0:00 지민 이야기, 0:36 정상 작동, 1:07 침묵, 1:26 거절 후 기억, 2:27 추적 기록과 재검증, 2:37 실제 LLM 기록 | 준비됨 |
-| 고정 커밋 또는 ZIP, README, 예제 데이터, 실행 방법 | 공개 저장소 github.com/won-topiaa/idle-cash-agent, 태그 위 1번, `README.md`, `example/scenario.json` | 준비됨 |
+| 고정 커밋 또는 ZIP, README, 예제 데이터, 실행 방법 | 공개 저장소 github.com/won-topiaa/idle-cash-agent, 고정 커밋(위 1번)과 같은 커밋의 코드 ZIP, `README.md`, `example/scenario.json` | 준비됨 |
 | 핵심 실행 기록 5건 이상 (행동, 침묵·보류·승인 거절) | `records/` 9건: 행동 3, 침묵 1, 답변 1, 승인 거절 4 | 준비됨 |
 | Deep Agents 단계, 기존 자산과 신규 범위, 알려진 한계 | `README.md`, `description.pdf` 6~9쪽, `docs/tech_note.md` | 준비됨 |
 
