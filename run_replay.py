@@ -1,5 +1,5 @@
 """Replay the sample events through the deterministic engine and write run logs.
-No LLM and no network needed. Usage: python run_replay.py"""
+No LLM and no network needed. Usage: python run_replay.py [--events FILE --logs DIR]"""
 import json, os
 from idle_cash.state import State
 from idle_cash.engine import daily_check, answer
@@ -16,14 +16,14 @@ from idle_cash.recommend import recommend, render_ko
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def main():
+def main(events_path=None, logs_dir=None):
     profile = json.load(open(os.path.join(HERE, "profile.json")))
     wallet = json.load(open(os.path.join(HERE, "data/wallet.json")))
-    steps = json.load(open(os.path.join(HERE, "events/replay.json")))["steps"]
-    state_path = os.path.join(HERE, "memory/replay_state.json")
+    steps = json.load(open(events_path or os.path.join(HERE, "events/replay.json")))["steps"]
+    state_path = os.path.join(HERE, "memory/replay_state.json" if not events_path else "memory/scenario_state.json")
     if os.path.exists(state_path):
         os.remove(state_path)
-    logs_dir = os.path.join(HERE, "logs")
+    logs_dir = logs_dir or os.path.join(HERE, "logs")
     os.makedirs(logs_dir, exist_ok=True)
     for f in os.listdir(logs_dir):  # only the replay's own files; logs/real_run/ (real model runs) is kept
         if f.endswith(".json") and os.path.isfile(os.path.join(logs_dir, f)):
@@ -147,4 +147,9 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import argparse
+    ap = argparse.ArgumentParser(description="Replay events through the engine (no LLM, no network).")
+    ap.add_argument("--events", help="another scenario file in the same format (default: events/replay.json)")
+    ap.add_argument("--logs", help="where to write the step logs (default: logs/)")
+    a = ap.parse_args()
+    raise SystemExit(main(a.events, a.logs))

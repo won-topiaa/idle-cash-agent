@@ -1,0 +1,40 @@
+{
+  "step": "C3",
+  "today": "2026-12-13",
+  "event": "coin_check",
+  "story": "Next day: SOL is placed and the ETH proposal was declined, nothing got better, so the agent stays quiet.",
+  "settings_changed": null,
+  "expected": "silent",
+  "got": "silent",
+  "pass": true,
+  "message_to_user": null,
+  "result": {
+    "decision": "silent",
+    "why": "새로 말할 것 없음"
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {
+      "coin:ETH->lido_steth": {
+        "gain": 3.09,
+        "date": "2026-12-12"
+      }
+    },
+    "positions": {
+      "SOL": {
+        "option": "jitosol",
+        "name": "JitoSOL (유동성 스테이킹)",
+        "amount": 39.5,
+        "since": "2026-12-12"
+      }
+    },
+    "noted": {},
+    "history": [
+      {
+        "date": "2026-12-12",
+        "event": "paper_executed",
+        "option": "jitosol"
+      }
+    ]
+  }
+}

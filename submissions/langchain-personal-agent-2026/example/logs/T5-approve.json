@@ -1,0 +1,52 @@
+{
+  "step": "T5-approve",
+  "today": "2026-12-10",
+  "event": "user_answer",
+  "story": null,
+  "expected": "paper_executed",
+  "got": "paper_executed",
+  "pass": true,
+  "message_to_user": "모의 실행 기록했어: jupiter-lend-sol-usdc에 2,000. 실제 거래는 없어.",
+  "result": {
+    "decision": "paper_executed",
+    "mode": "paper",
+    "kind": "enter",
+    "to": "jupiter-lend-sol-usdc",
+    "amount": 2000.0,
+    "note": "paper mode: no real transaction"
+  },
+  "state_after": {
+    "position": {
+      "pool": "jupiter-lend-sol-usdc",
+      "asset": "USDC",
+      "chain": "solana",
+      "amount": 2000.0,
+      "since": "2026-12-10",
+      "previous": null
+    },
+    "pending": null,
+    "declined": {},
+    "seen_rejected": [
+      "sky-susds",
+      "ethena-susde",
+      "ondo-usdy"
+    ],
+    "log": [],
+    "alerts": {},
+    "last_tvl": {
+      "aave-v3-eth-usdc": 2980000000.0,
+      "jupiter-lend-sol-usdc": 452320000.0,
+      "sky-susds": 2803000000.0,
+      "ethena-susde": 0.0,
+      "ondo-usdy": 2370000000.0
+    },
+    "stale_noted": null,
+    "history": [
+      {
+        "date": "2026-12-10",
+        "event": "paper_executed",
+        "pool": "jupiter-lend-sol-usdc"
+      }
+    ]
+  }
+}

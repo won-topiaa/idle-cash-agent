@@ -1,0 +1,126 @@
+{
+  "step": "S4",
+  "today": "2026-12-13",
+  "event": "daily_check",
+  "story": "WHAT-IF: Jupiter Lend falls to 1.0%. Is moving to Aave on Ethereum worth the bridge and fees?",
+  "expected": "revise",
+  "got": "revise",
+  "pass": true,
+  "message_to_user": "지금 풀 이율이 연 1.0%로 떨어졌어. Aave v3 (Ethereum)로 옮기면 옮기는 비용까지 빼고 연 2.11%라서 1.11%p 나아. 옮길까?",
+  "result": {
+    "today": "2026-12-13",
+    "decision": "revise",
+    "message": null,
+    "details": {
+      "current_pool": "jupiter-lend-sol-usdc",
+      "current_apy_base": 1.0,
+      "best_alternative": {
+        "pool": "aave-v3-eth-usdc",
+        "project": "Aave v3 (Ethereum)",
+        "symbol": "USDC",
+        "chain": "ethereum",
+        "bridge_cost_usd": 1.0,
+        "source": "aavescan.com/ethereum-v3/usdc: supply APR 3.34%, deposits $2.98B, utilization 83.59%",
+        "as_of": "2026-12-11",
+        "apy_base": 3.34,
+        "apy_reward_not_counted": 0.0,
+        "cost_usd": 2.0,
+        "cost_apy_pct": 1.22,
+        "net_apy": 2.12,
+        "tvl_usd": 2980000000.0,
+        "monthly_gain_usd": 3.54
+      },
+      "alt_net_after_switch": 2.11,
+      "improvement_pct": 1.11,
+      "key": "switch:jupiter-lend-sol-usdc->aave-v3-eth-usdc",
+      "kind": "switch",
+      "asset": "USDC",
+      "amount": 2000.0,
+      "from": "jupiter-lend-sol-usdc",
+      "from_apy_base": 1.0,
+      "to": {
+        "pool": "aave-v3-eth-usdc",
+        "project": "Aave v3 (Ethereum)",
+        "symbol": "USDC",
+        "chain": "ethereum",
+        "bridge_cost_usd": 1.0,
+        "source": "aavescan.com/ethereum-v3/usdc: supply APR 3.34%, deposits $2.98B, utilization 83.59%",
+        "as_of": "2026-12-11",
+        "apy_base": 3.34,
+        "apy_reward_not_counted": 0.0,
+        "cost_usd": 2.0,
+        "cost_apy_pct": 1.22,
+        "net_apy": 2.12,
+        "tvl_usd": 2980000000.0,
+        "monthly_gain_usd": 3.54
+      },
+      "gain": 1.11,
+      "asked_again": false,
+      "declined_gain": null
+    }
+  },
+  "state_after": {
+    "position": {
+      "pool": "jupiter-lend-sol-usdc",
+      "asset": "USDC",
+      "chain": "solana",
+      "amount": 2000.0,
+      "since": "2026-12-10",
+      "previous": null
+    },
+    "pending": {
+      "key": "switch:jupiter-lend-sol-usdc->aave-v3-eth-usdc",
+      "kind": "switch",
+      "asset": "USDC",
+      "amount": 2000.0,
+      "from": "jupiter-lend-sol-usdc",
+      "from_apy_base": 1.0,
+      "to": {
+        "pool": "aave-v3-eth-usdc",
+        "project": "Aave v3 (Ethereum)",
+        "symbol": "USDC",
+        "chain": "ethereum",
+        "bridge_cost_usd": 1.0,
+        "source": "aavescan.com/ethereum-v3/usdc: supply APR 3.34%, deposits $2.98B, utilization 83.59%",
+        "as_of": "2026-12-11",
+        "apy_base": 3.34,
+        "apy_reward_not_counted": 0.0,
+        "cost_usd": 2.0,
+        "cost_apy_pct": 1.22,
+        "net_apy": 2.12,
+        "tvl_usd": 2980000000.0,
+        "monthly_gain_usd": 3.54
+      },
+      "alt_net_after_switch": 2.11,
+      "improvement_pct": 1.11,
+      "gain": 1.11,
+      "asked_again": false,
+      "declined_gain": null
+    },
+    "declined": {},
+    "seen_rejected": [
+      "sky-susds",
+      "ethena-susde",
+      "ondo-usdy",
+      "save-sol-usdc"
+    ],
+    "log": [],
+    "alerts": {},
+    "last_tvl": {
+      "aave-v3-eth-usdc": 2980000000.0,
+      "jupiter-lend-sol-usdc": 452320000.0,
+      "sky-susds": 2803000000.0,
+      "ethena-susde": 0.0,
+      "ondo-usdy": 2370000000.0,
+      "save-sol-usdc": 4620000.0
+    },
+    "stale_noted": null,
+    "history": [
+      {
+        "date": "2026-12-10",
+        "event": "paper_executed",
+        "pool": "jupiter-lend-sol-usdc"
+      }
+    ]
+  }
+}

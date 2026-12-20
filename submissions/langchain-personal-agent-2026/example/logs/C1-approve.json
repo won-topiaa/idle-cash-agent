@@ -1,0 +1,40 @@
+{
+  "step": "C1-approve",
+  "today": "2026-12-12",
+  "event": "coin_answer",
+  "story": null,
+  "settings_changed": null,
+  "expected": "paper_executed",
+  "got": "paper_executed",
+  "pass": true,
+  "message_to_user": "모의 실행 기록했어: SOL 39.5개를 JitoSOL (유동성 스테이킹)에. 실제 거래는 없어.",
+  "result": {
+    "decision": "paper_executed",
+    "mode": "paper",
+    "coin": "SOL",
+    "to": "jitosol",
+    "to_name": "JitoSOL (유동성 스테이킹)",
+    "amount": 39.5,
+    "note": "paper mode: no real transaction"
+  },
+  "state_after": {
+    "pending": null,
+    "declined": {},
+    "positions": {
+      "SOL": {
+        "option": "jitosol",
+        "name": "JitoSOL (유동성 스테이킹)",
+        "amount": 39.5,
+        "since": "2026-12-12"
+      }
+    },
+    "noted": {},
+    "history": [
+      {
+        "date": "2026-12-12",
+        "event": "paper_executed",
+        "option": "jitosol"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "step": "S5",
+  "today": "2026-12-13",
+  "event": "user_answer",
+  "story": "The user says no. Hold, remember it, do not ask again for the same thing.",
+  "expected": "hold",
+  "got": "hold",
+  "pass": true,
+  "message_to_user": "알겠어, 그대로 둘게. 지금보다 확실히 나아지기 전엔 같은 제안 다시 안 할게.",
+  "result": {
+    "decision": "hold",
+    "declined": "switch:jupiter-lend-sol-usdc->aave-v3-eth-usdc"
+  },
+  "state_after": {
+    "position": {
+      "pool": "jupiter-lend-sol-usdc",
+      "asset": "USDC",
+      "chain": "solana",
+      "amount": 2000.0,
+      "since": "2026-12-10",
+      "previous": null
+    },
+    "pending": null,
+    "declined": {
+      "switch:jupiter-lend-sol-usdc->aave-v3-eth-usdc": {
+        "gain": 1.11,
+        "date": "2026-12-13"
+      }
+    },
+    "seen_rejected": [
+      "sky-susds",
+      "ethena-susde",
+      "ondo-usdy",
+      "save-sol-usdc"
+    ],
+    "log": [],
+    "alerts": {},
+    "last_tvl": {
+      "aave-v3-eth-usdc": 2980000000.0,
+      "jupiter-lend-sol-usdc": 452320000.0,
+      "sky-susds": 2803000000.0,
+      "ethena-susde": 0.0,
+      "ondo-usdy": 2370000000.0,
+      "save-sol-usdc": 4620000.0
+    },
+    "stale_noted": null,
+    "history": [
+      {
+        "date": "2026-12-10",
+        "event": "paper_executed",
+        "pool": "jupiter-lend-sol-usdc"
+      }
+    ]
+  }
+}

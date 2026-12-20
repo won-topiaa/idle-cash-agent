@@ -1,0 +1,85 @@
+{
+  "step": "S3",
+  "today": "2026-12-12",
+  "event": "daily_check",
+  "story": "The real Save USDC pool shows 3.77%, above what we earn, but holds only $4.6M. Say once why we skip it.",
+  "expected": "reject",
+  "got": "reject",
+  "pass": true,
+  "message_to_user": "연 3.77%짜리 새 풀이 보였는데 안 들어갔어: 풀 규모 $4.6M (기준 $50M 이상); 감사 여부 확인 안 됨.",
+  "result": {
+    "today": "2026-12-12",
+    "decision": "reject",
+    "message": null,
+    "details": {
+      "current_pool": "jupiter-lend-sol-usdc",
+      "current_apy_base": 3.23,
+      "best_alternative": {
+        "pool": "aave-v3-eth-usdc",
+        "project": "Aave v3 (Ethereum)",
+        "symbol": "USDC",
+        "chain": "ethereum",
+        "bridge_cost_usd": 1.0,
+        "source": "aavescan.com/ethereum-v3/usdc: supply APR 3.34%, deposits $2.98B, utilization 83.59%",
+        "as_of": "2026-12-11",
+        "apy_base": 3.34,
+        "apy_reward_not_counted": 0.0,
+        "cost_usd": 2.0,
+        "cost_apy_pct": 1.22,
+        "net_apy": 2.12,
+        "tvl_usd": 2980000000.0,
+        "monthly_gain_usd": 3.54
+      },
+      "alt_net_after_switch": 2.11,
+      "improvement_pct": -1.12,
+      "reason": "moving does not beat the current pool by enough after costs",
+      "rejected": [
+        {
+          "pool": "save-sol-usdc",
+          "project": "Save (Solana)",
+          "headline_apy": 3.77,
+          "reasons": [
+            "풀 규모 $4.6M (기준 $50M 이상)",
+            "감사 여부 확인 안 됨"
+          ]
+        }
+      ]
+    }
+  },
+  "state_after": {
+    "position": {
+      "pool": "jupiter-lend-sol-usdc",
+      "asset": "USDC",
+      "chain": "solana",
+      "amount": 2000.0,
+      "since": "2026-12-10",
+      "previous": null
+    },
+    "pending": null,
+    "declined": {},
+    "seen_rejected": [
+      "sky-susds",
+      "ethena-susde",
+      "ondo-usdy",
+      "save-sol-usdc"
+    ],
+    "log": [],
+    "alerts": {},
+    "last_tvl": {
+      "aave-v3-eth-usdc": 2980000000.0,
+      "jupiter-lend-sol-usdc": 452320000.0,
+      "sky-susds": 2803000000.0,
+      "ethena-susde": 0.0,
+      "ondo-usdy": 2370000000.0,
+      "save-sol-usdc": 4620000.0
+    },
+    "stale_noted": null,
+    "history": [
+      {
+        "date": "2026-12-10",
+        "event": "paper_executed",
+        "pool": "jupiter-lend-sol-usdc"
+      }
+    ]
+  }
+}
