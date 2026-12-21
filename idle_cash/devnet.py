@@ -50,7 +50,7 @@ def http_rpc(url: str | None = None):
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or []}).encode()
         req = urllib.request.Request(url, body, {"content-type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=30, context=_ssl_context()) as r:
                 out = json.load(r)
         except (OSError, ValueError) as e:  # HTTP 429 from the faucet, timeouts, bad JSON
             raise DevnetError(f"{method}: {e}") from e
@@ -58,6 +58,16 @@ def http_rpc(url: str | None = None):
             raise DevnetError(f"{method}: {out['error'].get('message', out['error'])}")
         return out["result"]
     return call
+
+
+def _ssl_context():
+    """Use certifi's CA list: python.org builds on macOS ship without system certificates."""
+    import ssl
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
 
 
 def check_devnet(rpc) -> None:
