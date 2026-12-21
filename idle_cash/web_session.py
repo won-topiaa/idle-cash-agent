@@ -7,7 +7,7 @@ the screen (safety.filter_links)."""
 import json, os, uuid
 from datetime import datetime
 from langgraph.types import Command
-from .runner import requests_of, reject_message, text_of, message_log
+from .runner import requests_of, reject_message, text_of, message_log, devnet_results
 from .safety import filter_links
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -92,9 +92,12 @@ class Session:
             return {"status": "approval", "steps": steps, "todos": todos, "asks": asks}
         final = filter_links(text_of(out["messages"][-1].content))
         self.turn["final_answer"] = final
+        sent = devnet_results({"messages": new})
+        if sent:
+            self.turn["devnet"] = sent
         self.turns.append(self.turn)
         path = self._save()
-        return {"status": "done", "steps": steps, "todos": todos, "answer": final,
+        return {"status": "done", "steps": steps, "todos": todos, "answer": final, "devnet": sent,
                 "log": os.path.relpath(path, HERE) if path else None}
 
     def _save(self):

@@ -80,7 +80,7 @@
       <h3>이번 답까지 거친 단계</h3><ul id="steps"><li class="st-pending">아직 없음</li></ul>
       <h3>기록</h3><ul id="logs"><li class="st-pending">실제 모델로 대화하면 logs/real_run/ 에 저장돼요</li></ul>
     </div>
-    <div class="safe">실제 돈은 움직이지 않습니다. 승인해도 모의 실행 기록만 남고, 실제로 옮기는 건 본인 지갑에서 직접 합니다. 개인키는 묻지 않습니다.</div>
+    <div class="safe">실제 돈은 움직이지 않습니다. 승인해야만 실행되고, 기본은 모의 실행 기록입니다. 테스트넷 모드(IDLE_CASH_EXECUTION=devnet)에서는 테스트 토큰 tUSDC를 Solana 테스트넷에서 실제로 보냅니다. 실제 지갑 개인키는 묻지 않습니다.</div>
   </section>
 </main>
 <script>
@@ -145,6 +145,13 @@ function handle(r) {
   showSide(r);
   if (r.status === "approval") { busy(false); $("go").disabled = true; $("text").disabled = true; gate(r.asks); return; }
   add("agent", r.answer, "에이전트");
+  for (const d of (r.devnet || [])) {
+    if (!d.ok) { add("err", "테스트넷 전송 실패: " + d.error + " (모의 기록만 남음)"); continue; }
+    const m = add("agent", "테스트넷 전송: tUSDC " + d.amount.toLocaleString() + "개를 보냈어 (테스트 토큰, 실제 돈 아님) ", "테스트넷");
+    if (/^https:\/\/explorer\.solana\.com\/tx\/[1-9A-HJ-NP-Za-km-z]+\?cluster=devnet$/.test(d.explorer)) {
+      const a = document.createElement("a"); a.href = d.explorer; a.target = "_blank"; a.rel = "noopener"; a.textContent = "거래 기록 보기"; m.appendChild(a);
+    }
+  }
 }
 async function post(url, body) {
   const res = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});

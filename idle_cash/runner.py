@@ -44,7 +44,28 @@ def run_turn(agent, cfg, user_msg: str, decide, show=print) -> tuple[dict, dict]
             decisions.append({"type": "approve"} if yes else {"type": "reject", "message": reject_message(req["name"])})
         out = agent.invoke(Command(resume={"decisions": decisions}), cfg)
     final = filter_links(text_of(out["messages"][-1].content))
-    return out, {"user": user_msg, "approvals": approvals, "final_answer": final}
+    turn = {"user": user_msg, "approvals": approvals, "final_answer": final}
+    sent = devnet_results(out)
+    for d in sent:
+        show(f"\n[테스트넷 전송] tUSDC {d['amount']:,.2f}개 보냄 → {d['explorer']}" if d.get("ok")
+             else f"\n[테스트넷 전송 실패] {d.get('error')} (모의 기록만 남음)")
+    if sent:
+        turn["devnet"] = sent
+    return out, turn
+
+
+def devnet_results(out) -> list[dict]:
+    """Devnet transfers made in this turn (the link comes from the tool result, not from the model's words)."""
+    res = []
+    for m in out.get("messages", []):
+        if getattr(m, "type", "") == "tool" and getattr(m, "name", "") == "propose_move":
+            try:
+                d = json.loads(text_of(m.content)).get("devnet")
+            except (ValueError, AttributeError):
+                d = None
+            if d:
+                res.append(d)
+    return res
 
 
 def message_log(m) -> dict:

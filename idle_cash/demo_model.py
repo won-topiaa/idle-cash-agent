@@ -55,6 +55,9 @@ class DemoModel(BaseChatModel):
             return self._call("propose_move", {"summary": self.draft or "USDC 모의 실행", "today": today})
         if name == "propose_move":
             if "paper_executed" in str(last.content):
+                d = (json.loads(last.content) if isinstance(last.content, str) else {}).get("devnet") or {}
+                if d.get("ok"):
+                    return AIMessage(content=f"승인대로 테스트넷에서 tUSDC {d['amount']:,.2f}개를 실제로 보냈어. 테스트 토큰이라 실제 돈은 아니야.")
                 return AIMessage(content="모의 실행으로 기록했어. 실제 거래는 없어. 실제로 옮기려면 네 지갑에서 직접 하면 돼.")
             return self._call("record_decline", {"today": today})
         if name == "record_decline":

@@ -8,7 +8,8 @@ The Deep Agent does what a rule engine can't:
 
   analyze    market-analyst writes a data-only outlook for a tokenized-stock plan (what would change the plan)
 
-propose_move, cancel_last_move and the coin/stock equivalents are gated with interrupt_on: a human approves first, paper mode only.
+propose_move, cancel_last_move and the coin/stock equivalents are gated with interrupt_on: a human approves first, paper mode by default;
+with IDLE_CASH_EXECUTION=devnet an approved USDC move also sends test tUSDC on Solana devnet (idle_cash/devnet.py).
 """
 from __future__ import annotations
 import json, os
@@ -28,6 +29,7 @@ from .evidence import venue_evidence, pool_evidence, why_not, fetch_source, coin
 from .coins import coin_check, coin_answer, rank as rank_coin_options
 from .messages import render_coin
 from .trace import record
+from . import devnet
 from .recheck import check_gate
 from .approval import pending_summary
 from .stocks import invest_check, invest_answer, screen, sector_momentum, macro_flags, stock_evidence
@@ -234,6 +236,8 @@ def gate_description(tool_call, state, runtime) -> str:
         record("gate_recheck", {"tool": name, "model_summary": args.get("summary", "")},
                {"decision": "pass" if chk["ok"] else "fail", "details": {"reason": "; ".join(chk["problems"]) or None}},
                evidence=[{"server_text": server, "ok": chk["ok"], "problems": chk["problems"]}])
+    if name == "propose_move" and devnet.enabled() and server:
+        server += " / 승인하면 같은 금액의 테스트 토큰 tUSDC를 Solana 테스트넷에서 실제로 보냅니다(실제 돈 아님)"
     verdict = "재검증 통과" if chk["ok"] else "재검증 실패: " + "; ".join(chk["problems"]) + " (승인해도 실행하지 않음)"
     return f"승인할 내용(서버 기록 기준): {server or '저장된 제안 없음'}\n코드 재검증: {verdict}"
 
@@ -257,7 +261,22 @@ def propose_move(summary: str, today: str | None = None) -> dict:
     res = answer(STATE, "approve", _today(today))
     STATE.save()
     record("crypto_answer", {"choice": "approve", "summary": summary}, res)
+    if res.get("decision") == "paper_executed" and devnet.enabled():
+        res["devnet"] = _devnet_send(res)
     return res
+
+
+def _devnet_send(res: dict) -> dict:
+    """After approval only: really send the same amount of test tUSDC on Solana devnet."""
+    try:
+        tx = devnet.transfer(float(res["amount"]))
+        out = {"ok": True, **tx}
+    except Exception as e:  # network down, no wallet yet, not devnet: the move stays a paper record
+        out = {"ok": False, "network": "devnet", "error": str(e)[:300]}
+    record("devnet_transfer", {"amount": res.get("amount"), "to_pool": res.get("to")},
+           {"decision": "devnet_sent" if out["ok"] else "devnet_failed", "details": {"reason": out.get("error")}},
+           evidence=[{k: out.get(k) for k in ("signature", "explorer", "from", "to", "confirmed") if out.get(k)}])
+    return out
 
 
 @tool
@@ -470,7 +489,9 @@ Daily run:
 6. Then call propose_move (stablecoins) or propose_coin_move (SOL, ETH) right away, with that message as summary.
    That call is the question: it stops for the human's yes or no on the approval screen. Don't end your turn by
    asking "진행할까?" in chat instead. Paper mode only. If the human declines, call record_decline or
-   record_coin_decline, and say in one line that nothing was moved.
+   record_coin_decline, and say in one line that nothing was moved. If propose_move's result has devnet.ok
+   true, say in one line that the same amount of test token tUSDC was really sent on Solana devnet (a test
+   token, not real money; the screen shows the transaction link). If devnet.ok is false, say it stayed a paper record.
 7. For a stock plan (run_invest_check proposes), first ask the market-analyst subagent for the outlook, and put
    its 2-3 lines under the draft_message. Always keep the disclaimer: candidates by the user's own rules, not
    investment advice; xStocks are not for U.S. persons. Then call propose_stock_plan right away with that message
