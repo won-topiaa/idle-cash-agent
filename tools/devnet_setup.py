@@ -64,6 +64,12 @@ def main(rpc=None, sleep=time.sleep) -> dict:
             return {"ok": False, "need_sol": cfg["wallet"]}
 
     if not cfg.get("mint_ready"):
+        acct = rpc("getAccountInfo", [cfg["mint"], {"encoding": "base64", "commitment": "confirmed"}])["value"]
+        if acct and acct.get("owner") == D.TOKEN_PROGRAM:  # an earlier run's mint transaction landed late
+            cfg["mint_ready"] = True
+            cfg.pop("mint_secret", None)
+            save(cfg)
+    if not cfg.get("mint_ready"):
         from solders.system_program import create_account, CreateAccountParams
         mint_kp = Keypair.from_bytes(bytes(cfg["mint_secret"]))
         rent = rpc("getMinimumBalanceForRentExemption", [82])

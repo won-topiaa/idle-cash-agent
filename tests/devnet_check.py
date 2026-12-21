@@ -50,6 +50,8 @@ class FakeDevnet:
             return 1461600
         if method == "getSignatureStatuses":
             return {"value": [{"confirmationStatus": "confirmed", "err": None}]}
+        if method == "getAccountInfo":
+            return {"value": {"owner": D.TOKEN_PROGRAM} if self.sent else None}
         if method == "getTokenAccountBalance":
             return {"value": {"uiAmountString": "10000"}}
         if method == "sendTransaction":
@@ -115,6 +117,16 @@ try:
 except D.DevnetError:
     check("a wallet file without the devnet mark is refused", True)
 json.dump(cfg, open(os.path.join(tmp, "devnet", "config.json"), "w"))
+
+half = dict(cfg, mint_ready=False)
+json.dump(half, open(os.path.join(tmp, "devnet", "config.json"), "w"))
+try:
+    D.transfer(5, rpc=FakeDevnet(), sleep=lambda s: None)
+    check("transfer before tUSDC exists is refused with a clear message", False)
+except D.DevnetError as e:
+    check("transfer before tUSDC exists is refused with a clear message", "setup not finished" in str(e))
+check("setup run again finds the token that landed late and does not create it twice",
+      devnet_setup.main(rpc=net, sleep=lambda s: None)["ok"] and len(net.sent) == 1)
 
 # 3. transfer
 net.sent.clear()

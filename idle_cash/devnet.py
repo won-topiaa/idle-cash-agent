@@ -163,6 +163,8 @@ def transfer(amount: float, rpc=None, sleep=time.sleep) -> dict:
     """Send `amount` tUSDC from the devnet wallet to the stand-in pool address. Call only after approval."""
     rpc = rpc or http_rpc()
     cfg = load_config()
+    if not cfg.get("mint_ready"):
+        raise DevnetError("devnet setup not finished (no tUSDC yet): run python tools/devnet_setup.py again")
     check_devnet(rpc)
     units = to_units(amount)
     kp = load_keypair(cfg)
