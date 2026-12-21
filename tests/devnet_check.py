@@ -197,6 +197,11 @@ rows = [json.loads(l) for l in open(os.environ["IDLE_CASH_TRACE"])]
 check("trace: devnet_transfer row with the signature as evidence",
       any(r["event"] == "devnet_transfer" and r["decision"] == "devnet_sent"
           and r["evidence"][0].get("signature") == sent[0]["signature"] for r in rows))
+c = A.cancel_last_move.invoke({"today": "2026-12-11"})
+check("cancel after a devnet send: the record is undone and the result says the test tokens stay sent",
+      c["decision"] == "paper_cancelled" and "not sent back" in c.get("devnet_note", "") and len(live.sent) == 1)
+check("cancel approval text says the devnet tokens are not returned",
+      "돌려받지 않습니다" in A.gate_description({"name": "cancel_last_move", "args": {}}, {}, None))
 live = FakeDevnet(genesis="5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d")
 req, out = flow("approve", "dn-mainnet")
 sent = devnet_results(out)

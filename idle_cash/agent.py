@@ -238,6 +238,8 @@ def gate_description(tool_call, state, runtime) -> str:
                evidence=[{"server_text": server, "ok": chk["ok"], "problems": chk["problems"]}])
     if name == "propose_move" and devnet.enabled() and server:
         server += " / 승인하면 같은 금액의 테스트 토큰 tUSDC를 Solana 테스트넷에서 실제로 보냅니다(실제 돈 아님)"
+    if name == "cancel_last_move" and devnet.enabled():
+        server += " / 모의 기록만 되돌리고, 테스트넷으로 이미 보낸 테스트 토큰은 돌려받지 않습니다"
     verdict = "재검증 통과" if chk["ok"] else "재검증 실패: " + "; ".join(chk["problems"]) + " (승인해도 실행하지 않음)"
     return f"승인할 내용(서버 기록 기준): {server or '저장된 제안 없음'}\n코드 재검증: {verdict}"
 
@@ -287,6 +289,9 @@ def cancel_last_move(today: str | None = None) -> dict:
     """Undo the last paper move. Only after the human approved it (interrupt)."""
     res = answer(STATE, "cancel", _today(today))
     STATE.save()
+    if res.get("decision") == "paper_cancelled" and devnet.enabled():
+        res["devnet_note"] = ("only the paper record was undone; test tUSDC already sent on Solana devnet is not sent "
+                              "back (test token, not real money)")
     record("crypto_answer", {"choice": "cancel"}, res)
     return res
 
@@ -495,6 +500,8 @@ Daily run:
    record_coin_decline, and say in one line that nothing was moved. If propose_move's result has devnet.ok
    true, say in one line that the same amount of test token tUSDC was really sent on Solana devnet (a test
    token, not real money; the screen shows the transaction link). If devnet.ok is false, say it stayed a paper record.
+   If cancel_last_move's result has devnet_note, say in one line that only the record was undone and the test
+   tokens already sent on devnet stay sent.
 7. For a stock plan (run_invest_check proposes), first ask the market-analyst subagent for the outlook, and put
    its 2-3 lines under the draft_message. Always keep the disclaimer: candidates by the user's own rules, not
    investment advice; xStocks are not for U.S. persons. Then call propose_stock_plan right away with that message
