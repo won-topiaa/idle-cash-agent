@@ -1,6 +1,6 @@
 # 핵심 실행 기록 묶음
 
-이 문서는 `python tools/make_run_log_bundle.py`가 저장소 안의 실행 기록 파일에서 그대로 뽑아 만든 것이다. 사용자에게 간 말은 한 글자도 고치지 않았다. 모든 이동은 모의(paper) 실행이고 실제 거래는 없다.
+이 문서는 `python tools/make_run_log_bundle.py`가 저장소 안의 실행 기록 파일에서 그대로 뽑아 만든 것이다. 사용자에게 간 말은 한 글자도 고치지 않았다. 12-16 기록의 이동은 모두 모의(paper) 실행이다. 12-21 `devnet-act` 기록은 테스트넷 모드로, 승인하자 테스트 토큰 tUSDC를 Solana 테스트넷에서 실제로 보냈다(실제 돈 아님, 첫 시도는 준비 전이라 실패하고 모의 기록만 남음).
 
 - 엔진 기록: `run_replay.py`가 80단계를 돌리고 단계마다 `logs/<단계>.json`에 상황, 기대값, 결과, 사용자에게 간 말, 그 뒤 기억을 남긴다.
 - 실제 모델 기록: 사용자 PC에서 `run_agent.py`로 실제 LLM을 돌린 기록 `logs/real_run/*.json` (맨 앞 절). 같은 실행이 LangSmith 프로젝트 `idle-cash-agent`에도 남는다.

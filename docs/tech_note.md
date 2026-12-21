@@ -68,6 +68,7 @@ write_todos → run_daily_check / run_coin_check / run_invest_check / check_sign
 | evidence.py | 근거 등급, 저장된 출처 대조, "왜 X는 아니야" 답 |
 | messages.py | 모든 사용자 메시지(한국어) 생성 |
 | run_replay.py, events/replay.json | 80단계 재생 시나리오와 기대값 |
+| devnet.py, tools/devnet_setup.py | 테스트넷 모드: 승인 뒤 같은 금액의 테스트 토큰 tUSDC를 Solana 테스트넷에서 전송. genesis hash로 테스트넷만 허용, 이 프로젝트가 만든 지갑 파일만 읽음 |
 | recheck.py | 승인 문장 코드 재검증: 숫자가 저장된 제안·같은 점검의 도구 결과에 있는지, 행선지 이름과 금액이 맞는지. 실패하면 승인해도 실행하지 않음 |
 | submissions/…/replay.py | 실제 LLM 기록을 키 없이 다시 돌려 도구 결과·승인 답·최종 답을 기록과 대조하고 재검증 |
 | tests/ | `run_all.py` 16가지: 재생 2종, MCP 연결, 보안, 에이전트 그래프, 백테스트, 알림, 매수 목록, 내 계획, 나만의 ETF, 실행기, 화면, 재검증, 기록 재생, 테스트넷 전송, 기록 묶음 |

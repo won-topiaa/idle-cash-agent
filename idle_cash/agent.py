@@ -263,6 +263,9 @@ def propose_move(summary: str, today: str | None = None) -> dict:
     record("crypto_answer", {"choice": "approve", "summary": summary}, res)
     if res.get("decision") == "paper_executed" and devnet.enabled():
         res["devnet"] = _devnet_send(res)
+        if res["devnet"].get("ok"):
+            res["note"] = ("paper record saved, and the same amount of test token tUSDC was sent on Solana devnet "
+                           "to a stand-in test address (test token, not real money)")
     return res
 
 

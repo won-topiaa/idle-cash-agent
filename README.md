@@ -152,7 +152,7 @@ xStocks는 미국인·미국·영국에서 살 수 없고 지역 제한이 있�
 - `idle_cash/alerts.py` 신호 알림: warn / entry / warn_off / silent / no_plan / no_data. 비슷했던 과거 3번과 과거 같은 알림 성적.
 - `idle_cash/agent.py` LangChain Deep Agents: 메인 에이전트 + 서브에이전트 3개(evidence-checker, why-not-explainer, market-analyst). 도구 27개 중 8개(`propose_move`, `cancel_last_move`, `propose_coin_move`, `cancel_coin_move`, `propose_stock_plan`, `cancel_stock_plan`, `save_signal_plan`, `save_user_plan`)는 `interrupt_on`으로 사람 승인 필수.
 - `mcp_server.py` MCP 도구 23개: `check_idle_cash`, `list_pools`, `get_status`, `answer_proposal`, `list_venues`, `recommend_venues`, `get_evidence`, `explain_why_not`, `check_idle_coins`, `answer_coin_proposal`, `compare_coin_options`, `check_invest`, `answer_invest_proposal`, `screen_stocks`, `list_signals`, `draft_signal_plan`, `answer_signal_plan`, `get_signal_plan`, `backtest_signal_plan`, `check_signal_alerts`, `draft_user_plan`, `answer_user_plan`, `build_portfolio`.
-- `idle_cash/wallet_reader.py` 공개 주소로 잔액만 읽는다(솔라나 RPC, 이더리움 RPC). 개인키·복구 문구는 받지도 쓰지도 않고, 서명·전송 기능이 없다.
+- `idle_cash/wallet_reader.py` 공개 주소로 잔액만 읽는다(솔라나 RPC, 이더리움 RPC). 개인키·복구 문구는 받지도 쓰지도 않고, 이 모듈에는 서명·전송 기능이 없다(테스트넷 전송은 `idle_cash/devnet.py`).
 - `idle_cash/live.py` DefiLlama 무료 yields API에서 실시간 풀 데이터 읽기(본인 컴퓨터에서 실행).
 - `data/pools/` 풀 스냅샷. day1~day3은 출처와 날짜가 붙은 실제 수치, day4만 일부러 숫자 하나를 바꾼 가정(what-if). 수수료·브리지 비용·페그는 가정값이고 파일에 그렇게 적어둠.
 - `data/wallet.json` 예시 지갑(솔라나 USDC 2,300, SOL 40, 이더리움 ETH 1.5). 실제 주소가 아니다. `events/replay.json` 재생 이벤트.
@@ -180,7 +180,7 @@ python mcp_server.py --http      # streamable HTTP, 이 컴퓨터(127.0.0.1:8000
 python mcp_server.py --http --public  # 다른 컴퓨터에서 접속, .env의 MCP_HTTP_TOKEN(32자 이상) 필요
 python run_agent.py 2026-12-12 --fresh   # Deep Agent + 승인 프롬프트 (.env 필요), 기록은 logs/real_run/ (순서: docs/real_run.md)
 python web_app.py --fresh       # 같은 에이전트를 브라우저 화면으로, 승인·거절 버튼 (http://127.0.0.1:8765)
-python tests/web_app_check.py   # 화면 점검: 승인 카드에서 멈춤, 승인은 모의 실행만, 거절은 실행 안 함
+python tests/web_app_check.py   # 화면 점검: 승인 카드에서 멈춤, 승인은 모의 실행(기본 모드), 거절은 실행 안 함
 ```
 
 ## 실제 지갑으로 데모 (팬텀)
@@ -249,7 +249,7 @@ cp .env.example .env    # 그다음 .env를 열어 ANTHROPIC_API_KEY, LANGSMITH_
 | H12 | 저장한 기준 없음 | no_plan |
 
 ## 주의
-투자 권유가 아니다. 신호 알림은 사용자가 미리 정한 기준이 맞았다는 사실과 과거 비슷한 때의 결과를 보여줄 뿐 예측이 아니고, 검증 기간(2013년~)에는 '경고 땐 현금' 규칙이 그냥 들고 있기보다 수익이 낮았다(`docs/backtest.md`). 주식 후보는 사용자가 정한 스타일 규칙으로 거른 목록이고, 주가·지표는 적힌 날짜의 스냅샷이다(실시간 아님). 금리는 적힌 날짜의 실제 자료지만 계속 바뀐다. 예상손실·수수료·브리지 비용·스왑 비용은 가정값이다. 비영구적 손실 계산은 전체 구간 풀 기준이라 좁은 구간 풀의 실제 손실은 더 크다. 실제 거래 기능은 없다(모의 실행만).
+투자 권유가 아니다. 신호 알림은 사용자가 미리 정한 기준이 맞았다는 사실과 과거 비슷한 때의 결과를 보여줄 뿐 예측이 아니고, 검증 기간(2013년~)에는 '경고 땐 현금' 규칙이 그냥 들고 있기보다 수익이 낮았다(`docs/backtest.md`). 주식 후보는 사용자가 정한 스타일 규칙으로 거른 목록이고, 주가·지표는 적힌 날짜의 스냅샷이다(실시간 아님). 금리는 적힌 날짜의 실제 자료지만 계속 바뀐다. 예상손실·수수료·브리지 비용·스왑 비용은 가정값이다. 비영구적 손실 계산은 전체 구간 풀 기준이라 좁은 구간 풀의 실제 손실은 더 크다. 실제 돈을 쓰는 거래 기능은 없다(기본은 모의 실행 기록, 테스트넷 모드에서는 테스트 토큰만 실제로 보냄).
 
 ## 딥에이전트가 하는 일
 
