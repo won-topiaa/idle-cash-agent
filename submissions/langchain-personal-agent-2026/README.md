@@ -1,6 +1,6 @@
 # Idle Cash Agent · 팀 원토피아
 
-**쉬는 돈 없이, 흔들림 없이.** 지갑에서 놀고 있는 코인은 수수료와 위험까지 따져 일할 곳을 찾아 주고, 투자는 미리 정한 기준과 과거 기록으로 오래 이어가게 돕는 자산 모으기 에이전트입니다. 돈을 옮길지는 언제나 사람이 정하고, 실제 돈은 움직이지 않습니다(모의 실행).
+**쉬는 돈 없이, 흔들림 없이.** 지갑에서 놀고 있는 코인은 수수료와 위험까지 따져 일할 곳을 찾아 주고, 투자는 미리 정한 기준과 과거 기록으로 오래 이어가게 돕는 자산 모으기 에이전트입니다. 돈은 사람이 승인해야만 옮기고, 지금은 Solana 테스트넷에서 테스트 토큰으로 실제 전송까지 합니다.
 
 > 2026 LangChain Personal Agent Hackathon 제출물입니다. 이 폴더는 제출물만 모아 둔 곳이고, 코드는 저장소 전체(`idle_cash/`, `run_agent.py`, `mcp_server.py` 등)에 있습니다.
 
@@ -38,7 +38,7 @@
 2. **읽기 도구로 원문·이전 상태 조회**: `run_daily_check`, `run_coin_check`, `run_invest_check`, `check_signal_alerts`. 각 도구는 지갑, 저장된 금리 자료, 이전 제안·거절 기억(`memory/agent_state.json`)을 읽고 엔진 판정을 돌려줍니다.
 3. **근거 확인**: 제안이 있으면 `task`로 서브에이전트 `evidence-checker`를 불러 출처, 날짜, 등급, 저장된 링크의 숫자와 대조합니다(`get_evidence`, `check_source`). 주식 계획이면 `market-analyst`가 자료만으로 3줄 전망을 씁니다.
 4. **승인 요청**: 돈을 옮기거나 기준을 저장하는 도구 8개는 `interrupt_on`으로 그래프가 멈춥니다. 승인 화면 문장은 서버에 저장된 제안으로 만들고, 모델이 쓴 문장은 코드로 한 번 재검증합니다(아래). 이 두 가지는 2026-12-20에 넣었고, 기록 9건(12-16)에서는 사용자가 모델이 쓴 문장만 보고 승인했습니다.
-5. **실행 또는 보류**: 승인하면 모의 실행만 기록하고, 거절하면 실행하지 않고 `record_*_decline`으로 기억합니다. 같은 제안은 차이가 0.5%p 넘게 벌어지기 전에는 다시 묻지 않습니다.
+5. **실행 또는 보류**: 승인하면 모의 실행을 기록하고, 테스트넷 모드(`IDLE_CASH_EXECUTION=devnet`)에서는 같은 금액의 테스트 토큰 tUSDC를 Solana 테스트넷에서 실제로 보낸 뒤 거래 링크를 남깁니다. 거절하면 실행하지 않고 `record_*_decline`으로 기억합니다. 같은 제안은 차이가 0.5%p 넘게 벌어지기 전에는 다시 묻지 않습니다.
 6. **기록**: 모든 점검, 재검증, 답이 `memory/decisions.jsonl`에 입력·결정·근거와 함께 남습니다. 실제 모델 실행은 LangSmith에도 남습니다.
 
 ### 침묵·승인 통제가 코드로 어떻게 지켜지나
@@ -98,7 +98,7 @@ git clone https://github.com/won-topiaa/idle-cash-agent && cd idle-cash-agent
 pip install -r requirements.txt
 
 # API 키 없이
-python tests/run_all.py                                            # 전체 점검 15종
+python tests/run_all.py                                            # 전체 점검 16종
 python submissions/langchain-personal-agent-2026/replay.py         # 실제 LLM 기록 9건 재생 + 재검증
 python run_replay.py --events submissions/langchain-personal-agent-2026/example/scenario.json \
        --logs submissions/langchain-personal-agent-2026/example/logs   # 지민 시나리오 24단계
@@ -107,11 +107,15 @@ python mcp_server.py                                               # MCP 앱에 
 
 # 실제 LLM (본인 .env에 ANTHROPIC_API_KEY)
 python run_agent.py 2026-12-12 --fresh
+
+# 테스트넷 실제 전송 (테스트 토큰, 실제 돈 아님)
+python tools/devnet_setup.py                                       # 테스트넷 전용 지갑 + tUSDC 10,000
+IDLE_CASH_EXECUTION=devnet python run_agent.py 2026-12-12 --fresh  # 승인하면 tUSDC 전송, 거래 링크 출력
 ```
 
 ## 알려진 한계
 
-- **모의 실행만 합니다.** 서명·전송 코드가 없고, 승인해도 결정 기록만 남습니다. 실제로 옮기는 것은 사용자가 자기 지갑에서 합니다.
+- **실제 돈은 옮기지 않습니다.** 서명·전송은 테스트넷 전용 지갑으로 테스트 토큰만 하고, 받는 쪽도 실제 풀이 아닌 테스트 주소입니다. SOL·주식 이동은 아직 모의 실행이고, 실제 돈을 옮기는 것은 사용자가 자기 지갑에서 합니다.
 - **시나리오와 기대값은 우리가 만들었습니다.** 80단계 재생과 지민 시나리오가 모두 기대와 같다는 것은 우리가 정한 사례에서 그렇다는 뜻이고, 실제 시장에서의 판단 정확도를 잰 것이 아닙니다.
 - **실제 LLM 기록은 9건, 6가지 사례뿐입니다.** 승인 답은 사람이 미리 정해 넣었습니다(`--answers`). 같은 사례를 여러 번 돌려 일관성을 잰 것은 아닙니다.
 - **재생은 모델의 말을 기록에서 가져옵니다.** 다시 실행되는 것은 그래프, 도구, 엔진, 승인 단계, 재검증입니다. 서브에이전트는 최종 답만 기록에 있어서, 서브에이전트 안의 도구 호출과 웹 읽기는 재생되지 않습니다.
