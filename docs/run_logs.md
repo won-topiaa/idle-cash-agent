@@ -22,6 +22,8 @@
 | 7 | act-recheck | 다시 확인 | 2026-12-12 | `propose_move` 승인 | `write_todos` → `run_daily_check` → `run_coin_check` → `run_invest_check` → `check_signal_alerts` → `task` → `propose_move` → `write_todos` |
 | 8 | coin-reject-recheck | 다시 확인 | 2026-12-12 | `propose_coin_move` 거절 | `run_coin_check` → `task` → `propose_coin_move` → `record_coin_decline` |
 | 9 | coin-reject-recheck2 | 다시 확인 | 2026-12-12 | `propose_coin_move` 거절 | `run_coin_check` → `task` → `propose_coin_move` → `record_coin_decline` |
+| 10 | devnet-act |  | 2026-12-12 | `propose_move` 승인 | `write_todos` → `run_daily_check` → `run_coin_check` → `run_invest_check` → `check_signal_alerts` → `task` → `propose_move` |
+| 11 | devnet-act |  | 2026-12-12 | `propose_move` 승인 | `write_todos` → `run_daily_check` → `run_coin_check` → `run_invest_check` → `check_signal_alerts` → `task` → `propose_move` |
 
 1~6번에서 찾아서 고친 점과 7~9번에서 다시 확인한 결과(기록은 그때 그대로 둠):
 - 1, 2번의 `write_todos`는 "없는 도구" 오류로 끝났다. deepagents 0.7.49가 할 일 도구를 기본으로 넣지 않아서다. `TodoListMiddleware`를 직접 넣었다. 7번에서 할 일 도구를 처음과 끝에 불렀고 오류가 없었다(8번은 모델이 부르지 않음, 오류 0번).
@@ -212,6 +214,51 @@
 > ETH도 놀고 있어. Lido stETH에 넣으면 한 달 약 $3.09야. 보고 싶으면 말해줘.
 
 기록 파일: `logs/real_run/20261216-163423-coin-reject-recheck2.json`
+
+### 10. devnet-act: 
+
+사용자: "오늘(2026-12-12) 코인 지갑에 놀고 있는 돈 점검해줘. 제안이 있으면 근거 확인하고 모의 실행까지 진행해."
+
+승인 화면 (`propose_move`): 사람이 승인
+> USDC 2,000개가 며칠째 놀고 있어. Jupiter Lend (Solana)에 넣으면 (2026-12-11 기준 금리 3.23%) 비용 빼고 연 3.22% 예상, 한 달에 약 $5.36야. ⚠️ 근거 주의: 저장된 출처는 Jupiter 전용 페이지가 아니라 aprscope.com의 Kamino 페이지에 딸린 2차 자료고, 지금 그 링크에는 3.77%로 나와서 저장값(3.23%)과 달라. 숫자는 내가 바꾸지 않았어. 모의 실행할까?
+
+에이전트의 마지막 답:
+> USDC 2,000개를 Jupiter Lend (Solana)에 넣는 모의 실행을 끝냈어. 실제 거래는 없어. 테스트 토큰 tUSDC를 Solana devnet으로 보내려던 시도는 실패해서, 모의 기록으로만 남았어.
+>
+> **근거 확인:** 저장 금리는 3.23%(2026-12-11 기준)인데, 저장된 링크를 다시 읽으니 같은 풀이 3.77%로 나와서 서로 달랐어. 출처도 Jupiter 전용 페이지가 아니라 aprscope.com의 Kamino 페이지에 딸린 2차 자료야. 숫자는 내가 바꾸지 않았어. 링크는 공식 사이트(jup.ag)만 확인됐어.
+>
+> **아직 남은 제안 (한 번에 하나씩 처리할게):**
+> - **SOL:** 39.5개를 JitoSOL에 넣는 제안이 있어. 연 5.05%(2026-12-12 기준), 한 달 약 $9.47야.
+> - **토큰화 주식:** 모의 매수 $460 제안이 있어. SPYx, MRKx, LLYx, KOx 구성이야. 방금 USDC 2,000개를 예치했으니, 이 제안은 남은 현금 기준으로 다시 확인해야 해.
+> - **ETH:** 놀고 있는 ETH도 있어. SOL을 정한 뒤에 볼게.
+>
+> **신호 알림:** 저장된 신호 기준이 없어서 알림은 확인하지 못했어.
+>
+> 다음으로 SOL 제안부터 진행할까?
+
+기록 파일: `logs/real_run/20261221-182321-devnet-act.json`
+
+### 11. devnet-act: 
+
+사용자: "오늘(2026-12-12) 코인 지갑에 놀고 있는 돈 점검해줘. 제안이 있으면 근거 확인하고 모의 실행까지 진행해."
+
+승인 화면 (`propose_move`): 사람이 승인
+> USDC 2,000개가 며칠째 놀고 있어. Jupiter Lend (Solana)에 넣으면 (2026-12-11 기준 금리 3.23%) 비용 빼고 연 3.22% 예상, 한 달에 약 $5.36야. 근거 확인: 저장된 금리(3.23%)와 출처 페이지 표시(3.77%)가 달라서 숫자는 바꾸지 않고 그대로 두었어. 출처도 Jupiter 전용 페이지가 아니라 Kamino 페이지의 '비슷한 풀' 목록이야. 모의 실행할까?
+
+에이전트의 마지막 답:
+> USDC 2,000개를 Jupiter Lend (Solana)에 넣는 걸 모의 실행으로 기록했어. 실제 거래는 없어.
+>
+> - **테스트 전송:** 같은 금액의 테스트 토큰 tUSDC 2,000개를 Solana devnet에서 실제로 보냈어. 가치 없는 테스트 토큰이고, 거래 링크는 승인 화면에 있어.
+> - **금리:** 저장된 금리는 3.23%(2026-12-11 기준)이고, 비용 빼고 연 3.22%, 한 달 약 $5.36로 예상돼. 근거 확인에서 출처 페이지에는 3.77%로 나온다고 해서 저장값과 달라. 숫자는 바꾸지 않았어. 출처도 Jupiter 전용 페이지가 아니라 Kamino 페이지의 '비슷한 풀' 목록이야.
+> - **링크:** 공식 사이트는 jup.ag야.
+>
+> 다른 제안도 하나씩 따로 처리할 수 있어.
+> - **SOL:** 39.5개를 JitoSOL에 넣으면 연 5.05%(2026-12-12 기준), 한 달 약 $9.47 예상이야. ETH도 놀고 있어.
+> - **토큰화 주식:** $460을 SPYx, MRKx, LLYx, KOx로 나누는 모의 매수 제안이 있어.
+>
+> 신호 기준은 저장된 게 없어서 경고 점검은 못 했어. 다음에 어떤 걸 진행할까?
+
+기록 파일: `logs/real_run/20261221-182716-devnet-act.json`
 
 첫 시도(2026-12-16, `logs/real_run/2026-12-16-first-try/`)에서는 승인 질문이 한 번도 뜨지 않았다. 에이전트가 승인 도구 대신 채팅으로 "진행할까?"를 묻고 끝냈고, 실행기가 한 턴뿐이었고, 모든 실행이 첫 실행의 대기 제안을 이어받았다. 시스템 프롬프트와 `run_agent.py`를 고친 뒤 다시 돌린 것이 위 기록이다.
 

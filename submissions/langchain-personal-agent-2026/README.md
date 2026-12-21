@@ -68,6 +68,10 @@
 
 `python submissions/langchain-personal-agent-2026/replay.py`로 다시 돌리면 9건 모두 도구 순서, 도구 결과, 승인 답, 최종 답이 기록과 같고 재검증을 통과합니다. 01·02의 `write_todos`만 기록과 다르고, 이유는 [records/index.json](records/index.json)에 적었습니다(그 기록은 도구 누락을 고치기 전에 만들어져 둘 다 오류이고, 판단에는 영향이 없음).
 
+### 테스트넷 실제 전송 (사용자 PC, 실제 LLM, 2026-12-21)
+
+`IDLE_CASH_EXECUTION=devnet`으로 실제 LLM을 돌려 승인하자, 같은 금액의 테스트 토큰 tUSDC 2,000개가 Solana 테스트넷의 테스트 주소로 전송되고 확인됐습니다. 기록: `logs/real_run/20261221-182716-devnet-act.json`, [거래 기록](https://explorer.solana.com/tx/2gyFYDdW16cYVsjfgofwk78RfoqwPBkcsQdPqU8HEEnPSWGKjbCQufiLXR5Qnjxuat23pCnm7uo8r5VQaHNsBM4t?cluster=devnet). 바로 앞 시도(`20261221-182321-devnet-act.json`)는 테스트 토큰 준비가 끝나기 전에 돌려 전송이 실패했고, 그때는 모의 기록만 남았다고 사용자에게 알렸습니다. 테스트넷 기록은 실제 전송이 들어 있어 키 없는 재생(replay.py) 대상 9건에는 넣지 않았습니다.
+
 ### 지민 시나리오 24단계 (엔진, LLM 없음)
 
 정상 변화 → 중복 이벤트(침묵) → 승인 → 무변화(침묵) → 작은 풀 제외(이유 한 번) → 조건 변화 제안 → 거절 → 같은 상황(침묵) → 사용자가 직접 옮김(조용히 정리) → 승인 직후 취소(정정) → 위험 경고 → 같은 경고(침묵) → SOL·ETH → 개인화 비교. 24단계 모두 기대 결정과 같습니다.
